@@ -71,9 +71,9 @@ const items = computed(() => {
   justify-content: center;
   inline-size: 44px;
   block-size: 44px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background-color: transparent;
   color: var(--color-text-muted);
   transition:
     background-color var(--transition-fast),

@@ -1,18 +1,19 @@
 @use '../abstracts' as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Buttons — 8px radius, visible hover + focus states, 44–48px touch targets
+// Buttons — editorial pill buttons, monochrome by default (ink on paper,
+// paper on ink), teal accent on hover/focus. 50px touch targets.
 // ─────────────────────────────────────────────────────────────────────────────
 .btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-block-size: 48px;
-  padding: 0 24px;
+  gap: 10px;
+  min-block-size: 50px;
+  padding: 0 26px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1;
@@ -57,24 +58,23 @@
     transition: transform var(--transition-base);
   }
 
-  // Primary: accent fill, high-contrast label.
+  // Primary: solid ink on paper sections, solid paper on ink sections.
   &--primary {
-    background-color: var(--color-accent);
-    color: var(--color-accent-contrast);
-    box-shadow: var(--shadow-accent);
+    background-color: var(--color-text);
+    color: var(--color-bg);
 
     @include hover {
-      background-color: var(--color-accent-hover);
+      background-color: var(--color-accent);
+      color: var(--color-accent-contrast);
       transform: translateY(-2px);
     }
   }
 
-  // Secondary: quiet surface button with a thin border.
+  // Secondary: quiet outlined button.
   &--secondary {
-    background-color: var(--color-surface);
+    background-color: transparent;
     border-color: var(--color-border-strong);
     color: var(--color-text);
-    box-shadow: var(--shadow-xs);
 
     @include hover {
       border-color: var(--color-accent);
@@ -90,14 +90,13 @@
     color: var(--color-text);
 
     @include hover {
-      background-color: var(--color-surface-muted);
       color: var(--color-accent);
     }
   }
 
   &--sm {
     min-block-size: 44px;
-    padding-inline: 16px;
+    padding-inline: 18px;
     font-size: 0.875rem;
   }
 

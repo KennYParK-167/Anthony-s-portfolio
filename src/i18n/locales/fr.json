@@ -41,6 +41,8 @@
   },
   "hero": {
     "greeting": "Bonjour, je suis",
+    "presentation": "Portfolio personnel",
+    "scroll": "Défiler",
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
     "role": "Développeur web junior & Designer UI/UX",
@@ -75,6 +77,9 @@
     "title": "Des idées devenues réalité.",
     "lead": "Cinq projets personnels, appris en les construisant : pour le web, pour le mobile et comme outils utiles.",
     "count": "{count} projets",
+    "indexLabel": "Index des projets",
+    "indexAria": "Index des projets",
+    "goTo": "Voir le projet {project}",
     "techLabel": "Technologies utilisées",
     "techPlaceholder": "Stack à compléter",
     "demo": "Démo",

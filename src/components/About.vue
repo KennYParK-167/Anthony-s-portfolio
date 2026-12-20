@@ -1,6 +1,7 @@
 <script setup>
 /**
- * About — short bio + three key facts (location, studies, self-taught).
+ * About — editorial "Hello" spread: oversized heading, large bio statement on
+ * the left and a numbered index of key facts on the right.
  * All copy lives in src/i18n/locales/{fr,en}.json → about.*
  */
 import { useI18n } from 'vue-i18n'
@@ -20,36 +21,42 @@ const facts = [
 
 <template>
   <section id="about" class="section about" aria-labelledby="about-title">
-    <div class="container about__grid">
-      <div class="about__content">
-        <SectionHeading
-          index="01"
-          :eyebrow="t('about.eyebrow')"
-          :title="t('about.title')"
-          title-id="about-title"
-        />
+    <div class="container">
+      <SectionHeading
+        index="01"
+        :eyebrow="t('about.eyebrow')"
+        :title="t('about.title')"
+        title-id="about-title"
+      />
 
-        <p v-reveal="{ delay: 80 }" class="about__bio">
+      <div class="about__grid">
+        <p v-reveal="{ y: 40 }" class="about__bio">
           {{ t('about.bio') }}
         </p>
+
+        <aside
+          v-reveal="{ delay: 140, y: 40 }"
+          class="about__facts"
+          :aria-label="t('about.factsLabel')"
+        >
+          <h3 class="about__facts-title">{{ t('about.factsLabel') }}</h3>
+
+          <ul class="facts" role="list">
+            <li v-for="(fact, index) in facts" :key="fact.id" class="fact">
+              <span class="fact__index" aria-hidden="true">0{{ index + 1 }}</span>
+
+              <span class="fact__icon" aria-hidden="true">
+                <component :is="fact.icon" :size="18" :stroke-width="1.8" />
+              </span>
+
+              <span class="fact__body">
+                <span class="fact__label">{{ t(`about.facts.${fact.id}.label`) }}</span>
+                <span class="fact__value">{{ t(`about.facts.${fact.id}.value`) }}</span>
+              </span>
+            </li>
+          </ul>
+        </aside>
       </div>
-
-      <aside v-reveal="{ delay: 160 }" class="about__facts card" :aria-label="t('about.factsLabel')">
-        <h3 class="about__facts-title">{{ t('about.factsLabel') }}</h3>
-
-        <ul class="facts" role="list">
-          <li v-for="fact in facts" :key="fact.id" class="fact">
-            <span class="fact__icon">
-              <component :is="fact.icon" :size="20" :stroke-width="1.8" aria-hidden="true" />
-            </span>
-
-            <span class="fact__body">
-              <span class="fact__label">{{ t(`about.facts.${fact.id}.label`) }}</span>
-              <span class="fact__value">{{ t(`about.facts.${fact.id}.value`) }}</span>
-            </span>
-          </li>
-        </ul>
-      </aside>
     </div>
   </section>
 </template>
@@ -57,48 +64,55 @@ const facts = [
 <style scoped lang="scss">
 @use '../assets/styles/abstracts' as *;
 
+.about {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
 .about__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
+  gap: clamp(2.5rem, 5vw, 4rem);
 
   @include respond(lg) {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     align-items: start;
-    gap: clamp(3rem, 6vw, 5rem);
+    column-gap: clamp(3rem, 7vw, 8rem);
   }
 }
 
-.about__content {
-  :deep(.section-heading) {
-    margin-block-end: 24px;
-  }
-}
-
+// Large editorial statement — the exact, approved bio copy.
 .about__bio {
-  max-inline-size: 60ch;
-  color: var(--color-text-muted);
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
-  line-height: 1.8;
+  max-inline-size: 28ch;
+  color: var(--color-text);
+  font-size: clamp(1.25rem, 0.95rem + 1.35vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
   text-wrap: pretty;
+
+  @include respond(lg) {
+    max-inline-size: 26ch;
+  }
 }
 
 .about__facts {
-  padding: clamp(24px, 3vw, 32px);
+  min-inline-size: 0;
 
   @include respond(lg) {
-    margin-block-start: 8px;
+    padding-block-start: 10px;
   }
 }
 
 .about__facts-title {
   margin-block-end: 8px;
-  padding-block-end: 16px;
-  border-block-end: 1px solid var(--color-border);
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--color-border-strong);
   color: var(--color-text-muted);
-  font-size: 0.8125rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 650;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -109,43 +123,51 @@ const facts = [
 }
 
 .fact {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding-block: 20px;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding-block: 18px;
   border-block-end: 1px solid var(--color-border);
 
   &:last-child {
-    padding-block-end: 4px;
     border-block-end: 0;
   }
+}
+
+.fact__index {
+  padding-block-start: 3px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
 }
 
 .fact__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: none;
-  inline-size: 44px;
-  block-size: 44px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-accent-soft);
+  inline-size: 32px;
+  block-size: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
   color: var(--color-accent);
 }
 
 .fact__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-inline-size: 0;
-  padding-block-start: 1px;
 }
 
 .fact__label {
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -153,7 +175,7 @@ const facts = [
 .fact__value {
   color: var(--color-text);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 550;
   line-height: 1.5;
   text-wrap: pretty;
 }

@@ -2,11 +2,13 @@
 
 One-page portfolio of **RINDRANIRINA Anthony Stephano** — *Junior Web Developer & UI/UX Designer*, based in Madagascar.
 
-Built with **Vue 3**, **Vite** and **SCSS**, fully bilingual (**French** by default, **English** available), with a light/dark theme that follows the system preference, real project screenshots captured with Playwright, and a working contact form (Formspree).
+Built with **Vue 3**, **Vite**, **SCSS** and **GSAP + ScrollTrigger**, fully bilingual (**French** by default, **English** available), with a light/dark theme that follows the system preference, real project screenshots captured with Playwright, and a working contact form (Formspree).
 
-- Minimal, airy layout with a single teal accent colour
-- Mobile-first, responsive from 320px up to wide desktops (container max. 1200px)
-- Accessible: keyboard navigation, skip link, focus management, AA contrast, `prefers-reduced-motion` support
+- Editorial black / warm-cream design inspired by modern 2026 portfolio showcases: full-bleed alternating near-black and paper sections, oversized tightly-tracked **Inter Tight** display headings, hairline rules, numbered index rows and large rounded media cards
+- Motion with **GSAP + ScrollTrigger**: zoom-in hero entrance, masked word-by-word text reveals (`SplitText.vue`), scroll-triggered fade/blur reveals (`v-reveal`), scroll-scrubbed screenshot zoom-out on project cards, drawn hand-drawn arrow, animated nav progress line and staggered lists
+- Two fixed tones (`data-tone="ink"` / `data-tone="cream"`) guarantee readable black/cream contrast in both themes; one teal accent is reserved for micro-details
+- Mobile-first, responsive from 320px up to wide desktops (container max. 1280px)
+- Accessible: keyboard navigation, skip link, focus management, AA contrast, full `prefers-reduced-motion` support (every GSAP animation is skipped and all content stays visible)
 - SEO-ready: localized title/description, Open Graph + Twitter card, generated 1200×630 social image, dynamic `<html lang>`
 - No tracking, no cookies, no backend. Only two `localStorage` keys remember your choices (`anthony-theme`, `anthony-locale`)
 
@@ -21,7 +23,8 @@ Built with **Vue 3**, **Vite** and **SCSS**, fully bilingual (**French** by defa
 | Styles | SCSS (simplified 7-1 architecture) with CSS custom properties for theming |
 | Translations | [vue-i18n 11](https://vue-i18n.intlify.dev/) (FR default, EN) |
 | Icons | [Lucide](https://lucide.dev/) (`@lucide/vue`) for UI icons, [Simple Icons](https://simpleicons.org/) for brand marks |
-| Typography | Inter variable, self-hosted via `@fontsource-variable/inter` (no external font request) |
+| Motion | [GSAP 3](https://gsap.com/) + **ScrollTrigger** (bundled free plugins), wrapped in `src/motion/` composables |
+| Typography | Inter Tight (display) + Inter (text), self-hosted via `@fontsource-variable/inter-tight` and `@fontsource-variable/inter` (no external font request) |
 | Screenshots & OG image | [Playwright](https://playwright.dev/) (Chromium) + [sharp](https://sharp.pixelplumbing.com/) |
 | Contact form | [Formspree](https://formspree.io/) via `fetch` (optional, graceful fallback when not configured) |
 | Hosting | [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) with Static Assets (free plan) |
@@ -84,7 +87,7 @@ npm run preview
 ├── .gitignore
 ├── public/                         # Copied as-is to the site root
 │   ├── _headers                    # Cloudflare custom headers: security headers + cache rules
-│   ├── favicon.svg                 # "A" monogram in the accent colour
+│   ├── favicon.svg                 # Editorial "A" monogram — cream on ink with a teal dot
 │   ├── robots.txt
 │   ├── og-image.jpg                # 1200×630 social preview (generated)
 │   └── projects/                   # Real screenshots, 1200×750 WebP, each < 150 KB
@@ -97,30 +100,35 @@ npm run preview
 │   ├── capture.mjs                 # Playwright + sharp screenshot pipeline (npm run capture)
 │   └── generate-og.mjs             # Builds public/og-image.jpg (npm run generate:og)
 └── src/
-    ├── main.js                     # App bootstrap: font, global SCSS, i18n, v-reveal directive
-    ├── App.vue                     # Shell: skip link, Navbar, sections, Footer
+    ├── main.js                     # App bootstrap: fonts, global SCSS, i18n, v-reveal directive
+    ├── App.vue                     # Shell: skip link, ink Navbar, paper/ink sections, ink Footer
     ├── components/
-    │   ├── Navbar.vue              # Sticky nav, scroll-spy, FR/EN, theme toggle, mobile burger
-    │   ├── Hero.vue                # Name, role, tagline, CTAs, socials (CV + photo placeholders)
-    │   ├── HeroIllustration.vue    # Original SVG hero visual (code + design motif)
-    │   ├── About.vue               # Bio + 3 key facts
-    │   ├── Projects.vue            # Project grid (2 columns from 768px, last card full-width)
-    │   ├── ProjectCard.vue         # Screenshot w/ fallback chain, badges, Demo/Code buttons
+    │   ├── Navbar.vue              # Ink sticky nav, scroll-spy, GSAP progress line, FR/EN, theme, burger
+    │   ├── Hero.vue                # Ink hero: giant split name, zoom-in visual, role, CTAs, socials
+    │   ├── HeroIllustration.vue    # Original SVG hero visual (code + design motif) on a cream frame
+    │   ├── About.vue               # Paper spread: oversized heading, bio statement, numbered facts
+    │   ├── Projects.vue            # Ink index rows + staggered grid, ScrollTrigger zoom-out scrub
+    │   ├── ProjectCard.vue         # Rounded media card w/ fallback chain, badges, Demo/Code buttons
     │   ├── ProjectFallback.vue     # Elegant placeholder if no screenshot can be loaded
-    │   ├── Skills.vue              # Badge groups + extensible "Other tools" strip
-    │   ├── Journey.vue             # Short vertical timeline
-    │   ├── Contact.vue             # Contact channels + validated Formspree form
-    │   ├── Footer.vue              # Socials, dynamic copyright year, back to top
+    │   ├── Skills.vue              # Paper toolkit rows with badge pills + "Other tools" strip
+    │   ├── Journey.vue             # Ink rows (studies + self-learning) with drawn arrow + hairline rules
+    │   ├── Contact.vue             # Paper channels + validated Formspree form card
+    │   ├── Footer.vue              # Ink closing block: giant wordmark, socials, year, back to top
     │   ├── ThemeToggle.vue         # Light/dark switch
-    │   ├── LangSwitch.vue          # FR/EN switch
+    │   ├── LangSwitch.vue          # FR/EN pill switch
     │   ├── SocialLinks.vue         # GitHub, Instagram, WhatsApp (+ optional email)
     │   ├── BrandIcon.vue           # Renders a Simple Icons brand path
-    │   └── SectionHeading.vue      # Numbered eyebrow + title + optional lead paragraph
+    │   ├── SplitText.vue           # Masked word-by-word GSAP text reveal (hero + section titles)
+    │   ├── ArrowMark.vue           # Hand-drawn SVG arrow with ScrollTrigger stroke-draw
+    │   └── SectionHeading.vue      # Meta row (eyebrow / 0X — 05) + huge display title + lead
     ├── composables/
     │   ├── useTheme.js             # Theme state, system preference, localStorage, colour transition
-    │   └── useLocale.js            # <html lang>, title/description, OG/Twitter meta, canonical URL
+    │   └── useLocale.js            # <html lang>, meta tags, canonical URL, ScrollTrigger refresh
     ├── directives/
-    │   └── reveal.js               # v-reveal: subtle fade-up on scroll (IntersectionObserver)
+    │   └── reveal.js               # v-reveal: GSAP ScrollTrigger fade/slide/blur/scale reveal
+    ├── motion/
+    │   ├── gsap.js                 # Registers ScrollTrigger once, shared config, reduced-motion helper
+    │   └── useGsap.js              # Scoped gsap.context() lifecycle (auto-revert, skipped if reduced motion)
     ├── data/
     │   ├── projects.js             # Project list: urls, images, tech badges, wide flag
     │   ├── skills.js               # Skill groups + "other tools" list
@@ -132,10 +140,10 @@ npm run preview
     │       └── en.json             # ALL English copy
     └── assets/styles/
         ├── main.scss
-        ├── abstracts/              # _variables (breakpoints, z-index), _mixins (respond, hover, focus-ring…)
-        ├── themes/                 # _tokens (CSS custom properties, light + dark), _transitions
-        ├── base/                   # _reset, _typography, _animations
-        ├── layout/                 # _container, _section
+        ├── abstracts/              # _variables (breakpoints, header height, z-index), _mixins (respond, hover, focus-ring…)
+        ├── themes/                 # _tokens (paper/ink/cream tones, light + dark, motion durations), _transitions
+        ├── base/                   # _reset, _typography (display scale, split-text masks), _animations
+        ├── layout/                 # _container (1280px), _section (fluid vertical rhythm)
         └── components/             # _buttons, _badges, _card, _forms, _icon-button, _section-heading
 ```
 
@@ -228,9 +236,9 @@ You can also replace a screenshot manually: drop a 1200×750 (16:10) WebP named 
 
 ### 4.4 Hero illustration, photo & CV
 
-- **Visual:** `src/components/HeroIllustration.vue` is an original inline SVG (code window + design card, accent monogram) with subtle floating/blinking animations that are disabled under `prefers-reduced-motion`. It has no external image dependency.
-- **Swapping in a photo:** open `src/components/Hero.vue`; the block above `<HeroIllustration />` explains exactly what to do: put your image in `public/images/anthony.webp`, replace the `<HeroIllustration … />` tag with the commented `<img>` snippet, add a `hero.photoAlt` key to both locale files, and add the provided `.hero__photo` CSS rule.
-- **CV / résumé:** no "Download CV" button is displayed because no résumé file exists yet. A commented placeholder in `src/components/Hero.vue` shows the exact steps: save your PDF as `public/cv/anthony-s-cv.pdf`, add `"ctaCv"` to `hero` in both locale files (e.g. `"Télécharger mon CV"` / `"Download my CV"`), and uncomment the `<a class="btn btn--ghost" …>` block.
+- **Visual:** `src/components/HeroIllustration.vue` is an original inline SVG (code window + design card, accent monogram) with subtle floating/blinking animations that are disabled under `prefers-reduced-motion`. It sits on a fixed-cream rounded frame (`data-tone="cream"`) that zooms in on page load and parallaxes slightly on scroll; it has no external image dependency.
+- **Swapping in a photo:** open `src/components/Hero.vue`; the block above `<HeroIllustration />` explains exactly what to do: put your image in `public/images/anthony.webp`, replace the `<HeroIllustration … />` tag with the commented `<img class="hero__photo" …>` snippet (sized 1000×1000), add a `hero.photoAlt` key to both locale files. `.hero__photo` is already styled to fill the rounded frame.
+- **CV / résumé:** no "Download CV" button is displayed because no résumé file exists yet. A commented placeholder in `src/components/Hero.vue` shows the exact steps: save your PDF as `public/cv/anthony-s-cv.pdf`, add `"ctaCv"` to `hero` in both locale files (e.g. `"Télécharger mon CV"` / `"Download my CV"`), and uncomment the `<a class="btn btn--secondary" …>` block (outlined pill that fits the editorial buttons).
 
 ### 4.5 Skills & "Other tools"
 
@@ -256,15 +264,55 @@ The neutral availability message ("Ouvert aux échanges et aux collaborations fu
 
 ### 4.8 Colours, spacing, theme
 
-- Design tokens are CSS custom properties in **`src/assets/styles/themes/_tokens.scss`** (`:root` for light, `[data-theme='dark']` for dark).
-- Accent teal: `#0f766e` (light, hover `#0b5f59`) and `#5eead4` (dark, hover `#8ff2e2`, text contrast `#04211f`).
-- Breakpoints and SCSS helpers (mixins) are in `abstracts/_variables.scss` and `abstracts/_mixins.scss`. Spacing uses multiples of 8px; buttons have an 8px radius; the container max-width is 1200px.
+- Design tokens are CSS custom properties in **`src/assets/styles/themes/_tokens.scss`**. Three palettes are mixed onto selectors:
+  - **paper** (default sections: About, Skills, Contact, Footer-adjacent paper blocks) — warm cream `#f2efe7` with near-black ink `#0b0b0a` text in light mode, warm charcoal `#121211` with off-white text in dark mode.
+  - **ink** (`[data-tone='ink']`: Navbar, Hero, Projects, Journey, Footer) — always near-black `#0b0b0a` with warm off-white `#f4f1e8` text, in both themes.
+  - **cream** (`[data-tone='cream']`: the Hero visual frame) — fixed paper palette so the illustration card stays cream even on the dark ink hero.
+- Accent teal is intentionally rare: `#0f766e` (light) / `#5eead4` (dark) for small dots, the greeting, icons, focus rings and hover highlights. Buttons are monochrome (`--color-text` on `--color-bg`).
+- Breakpoints and SCSS helpers (mixins) are in `abstracts/_variables.scss` and `abstracts/_mixins.scss`. Display type uses **Inter Tight Variable** (`--font-display`), body copy uses **Inter Variable** (`--font-sans`); section titles use `clamp(2.4rem, … 7.5rem)` with tight tracking, and the container max-width is 1280px (`$container-max`).
 - Theme behaviour: saved choice in `localStorage` (`anthony-theme`) wins; otherwise the OS `prefers-color-scheme` is used and followed live. An inline script in `index.html` applies the theme before first paint to avoid flashing. If you rename the storage keys, update `index.html`, `useTheme.js` and `useLocale.js` together.
-- Theme changes animate colour transitions for ~360ms unless the visitor prefers reduced motion.
+- Theme changes animate colour transitions (~360ms) unless the visitor prefers reduced motion. `--header-height` is 64px on mobile and 72px from 1024px; anchor scrolling uses `scroll-padding-top: calc(var(--header-height) + 16px)`.
 
 ---
 
-## 5. Contact form (Formspree)
+## 5. Design system & animations (GSAP + ScrollTrigger)
+
+The redesign takes cues from the “Portfolio 2026” editorial showcase: alternating full-bleed ink and cream sections, giant display headings, tiny meta rows with index counters (`01 / 05`) and hairline rules, numbered project index rows, hand-drawn arrow marks, pill badges, and big rounded (28–32px) media cards.
+
+### 5.1 How the motion layer is organised
+
+| File | Role |
+| --- | --- |
+| `src/motion/gsap.js` | Imports `gsap` and `ScrollTrigger` from `gsap`, registers the plugin once, sets `ScrollTrigger.config({ ignoreMobileResize: true })`, refreshes after webfonts/`load`, and exports `gsap`, `ScrollTrigger` and `prefersReducedMotion()`. **Always import from here**, never directly from `gsap`. |
+| `src/motion/useGsap.js` | `useGsap(scopeRef, setup)` runs `setup({ gsap, ScrollTrigger, root }, context)` inside `gsap.context()` in `onMounted`, and reverts the context in `onBeforeUnmount` (killing tweens and ScrollTriggers). When `prefersReducedMotion()` is true the setup is skipped entirely. |
+| `src/components/SplitText.vue` | Splits a string into words wrapped in overflow-hidden masks and animates the inner spans (`yPercent: 118 → 0`, slight rotation, `expo.out`, configurable `stagger`, `delay`, `duration`). `mode="mount"` plays on load (hero name); default `mode="scroll"` uses a `ScrollTrigger` (`top 88%`, `once: true`). Re-splits and replays when the translation changes. Under reduced motion (or with JS disabled) the plain text renders immediately. |
+| `src/components/ArrowMark.vue` | Inline hand-drawn SVG arrow; its stroke is drawn with `stroke-dashoffset` via `useGsap` when scrolled into view. Decorative (`aria-hidden`). |
+| `src/directives/reveal.js` | `v-reveal` global directive. Adds `.reveal`, then runs `gsap.fromTo` (`y: 44`, `opacity: 0`, `scale: 0.985`, `blur(5px)` → settled) with a `ScrollTrigger` (`top 90%`, `once: true`). Options: `v-reveal="{ delay: 120, y: 40, scale: 0.96, blur: 4, duration: 0.9 }"` (`delay` in ms). If already above the fold on mount it still animates in; content is never hidden by CSS, only by GSAP once JS runs. Under reduced motion it just adds `.is-visible`. Cleanup runs on unmount. |
+
+Do **not** pin section roots with `ScrollTrigger` — anchor navigation and scroll-spy rely on the natural document flow, so all effects are non-pinning transforms/scrubs.
+
+### 5.2 What animates where
+
+- **Hero (`Hero.vue`)** — timeline on mount: topbar, greeting, role/tagline/actions/meta fade-up; the cream visual frame zooms in (`scale: 1.22 → 1`, slight rotation `2.5° → 0`, `clip-path` inset/radius opening, `1.55s`, `expo.out`); the name reveals word by word through `SplitText` (`mode="mount"`). A scrubbed ScrollTrigger then parallaxes the illustration (`yPercent: 0 → -9`) and gently scales the frame down as you scroll away.
+- **Navbar (`Navbar.vue`)** — a 2px teal scroll-progress line at the bottom of the sticky header is scaled `0 → 1` with `scrub: true` across the whole document.
+- **Section headings (`SectionHeading.vue`)** — eyebrow/index meta row + `SplitText` title reveal on scroll; the lead paragraph uses `v-reveal` with a short delay.
+- **About / Skills / Contact / Footer** — `v-reveal` on the bio, facts, badges, channel rows, form card and footer blocks; `Skills.vue` adds a back-out stagger on each `.skill-badge`, `Contact.vue` staggers the channel rows, `Footer.vue` raises the giant wordmark.
+- **Projects (`Projects.vue` + `ProjectCard.vue`)** — index rows rise with a stagger; every screenshot starts at `scale: 1.28` and zooms out to `1` while its card travels up the viewport (`scrub: true`, `start: 'top bottom'`, `end: 'center 42%'`), clipped by the rounded `.project-card__media` frame. Hovering the card smoothly scales the image inside the frame.
+- **Journey (`Journey.vue`)** — each row’s hairline rule draws from left to right (`scaleX: 0 → 1`) while its meta, text and arrow rise with a stagger; `ArrowMark` draws itself above the list.
+- **Locale switch (`useLocale.js`)** — calls `ScrollTrigger.refresh()` after the DOM updates so trigger positions follow the new text lengths. `SplitText` re-splits its words automatically.
+
+### 5.3 Tuning or adding animations
+
+- Prefer `useGsap(rootRef, ({ gsap, ScrollTrigger, root }) => { … })` in components; select elements inside `root`, and let the context handle cleanup.
+- Remember ScrollTrigger calls `window.scrollTo(0, 0)` while refreshing — **avoid calling `ScrollTrigger.refresh()` while the visitor may be scrolling** (e.g. from lazy-image `load` handlers): it cancels native smooth scrolling. Layout here is fixed by aspect-ratio boxes, so no image-load refresh is needed.
+- Keep `once: true` for entrances so content does not disappear again when scrolling back up. Scrubbed effects (project zoom, hero parallax, progress line) are the only reversible ones.
+- Reuse `SplitText` for new display headings: `<SplitText :text="myTitle" tag="span" :stagger="0.055" />`. Each word gets its own overflow-clipped mask; the mask has a little breathing room so descenders (g, p, y, accented letters) are not cut off.
+- **Reduced motion:** `prefers-reduced-motion: reduce` disables GSAP setup, `v-reveal` tweens, CSS transitions/animations and the icon bob in the hero (`@include motion-safe`), sets `scroll-behavior: auto`, and leaves every element fully visible (no transforms, no inline opacity, no hidden masks). The mobile menu falls back to instant scrolling.
+- Interactive controls keep enlarged hit areas (`.btn::after { inset: -4px }`, 44px icon buttons) even though most pills are visually 38–44px tall.
+
+---
+
+## 6. Contact form (Formspree)
 
 The form in `src/components/Contact.vue` validates fields client-side (name ≥ 2 characters, valid email, message ≥ 10 characters), shows localized inline errors with `aria-invalid` / `aria-describedby`, includes a honeypot field, and displays success/error states.
 
@@ -291,9 +339,9 @@ Formspree is an external service; you can swap the submit handler in `Contact.vu
 
 ---
 
-## 6. Social preview image (Open Graph)
+## 7. Social preview image (Open Graph)
 
-`public/og-image.jpg` (1200×630) is generated from an HTML card that reuses the site's colours, Inter font and hero illustration motifs:
+`public/og-image.jpg` (1200×630) is generated from an HTML card that follows the site's editorial hero: ink background, meta row with teal dot and year, oversized Inter Tight **Anthony Stephano** wordmark with a teal full stop, role/tagline and contact line separated by hairlines:
 
 ```bash
 npm run generate:og
@@ -303,10 +351,10 @@ If your title, tagline or contact details change, edit the text at the top of `s
 
 ---
 
-## 7. Before going live — SEO checklist
+## 8. Before going live — SEO checklist
 
-- [ ] **Replace the placeholder domain** `https://your-site.workers.dev` in `index.html` (canonical link, `og:url`, `og:image`, `twitter:image`) with your deployed URL, e.g. `https://anthony-s-portfolio.<your-subdomain>.workers.dev` or `https://your-domain.com`. Runtime JavaScript keeps `og:url`, `og:image` and the canonical URL in sync with the real origin for browsers, but crawlers that do not execute JS read the static tags. (Search for `your-site` in `index.html`.)
-- [ ] Set `VITE_FORMSPREE_ENDPOINT` in Cloudflare Workers Builds and redeploy (section 5).
+- [x] **Production domain set** — the static canonical, `og:url`, `og:image` and `twitter:image` in `index.html` point to `https://anthony-s-portfolio.net-s.workers.dev`. Runtime JavaScript also keeps `og:url`, `og:image` and the canonical URL in sync with the browser origin (previews / future custom domain). If you move to a custom domain, update the four static tags in `index.html` and redeploy.
+- [ ] Set `VITE_FORMSPREE_ENDPOINT` in Cloudflare Workers Builds and redeploy (section 6).
 - [ ] Optionally add a `Sitemap:` line to `public/robots.txt` once you have a sitemap; for a single-page site this is optional.
 - [ ] Verify the sharing preview with a social-card debugger (e.g. OpenGraph.xyz, opengraphcheck.com); social platforms cache old previews, so allow a refresh.
 - [ ] Review the titles/descriptions in `meta.*` of both locale files. The static HTML defaults are French; English visitors get English meta at runtime.
@@ -314,7 +362,7 @@ If your title, tagline or contact details change, edit the text at the top of `s
 
 ---
 
-## 8. Deploying for free on Cloudflare Workers
+## 9. Deploying for free on Cloudflare Workers
 
 This is a **static-assets-only Worker**: there is no server code. Vite builds the site into `dist/`, and `wrangler deploy` uploads that folder as Worker static assets. Cloudflare serves the files from its edge network and handles HTTPS, caching and the `workers.dev` subdomain for free.
 
@@ -339,7 +387,7 @@ The repository already contains everything Wrangler needs:
    - **Root directory:** leave empty if the portfolio is at the repository root, otherwise point to the subfolder.
    - Do **not** set the deploy command to `npm run deploy` in Workers Builds: that script also runs `npm run build`, so the project would be built twice.
 4. Under **Settings → Build → Build variables and secrets**, add `VITE_FORMSPREE_ENDPOINT` with your Formspree endpoint (it is a build-time variable only; Vite inlines it during `npm run build`). You can add it now or after the first deploy — just rebuild afterwards.
-5. Save and deploy. The first deployment is available at `https://anthony-s-portfolio.<your-subdomain>.workers.dev` (the subdomain is the one from your Cloudflare account; you can change it under **Settings → Domains & Routes**).
+5. Save and deploy. The site is served at `https://anthony-s-portfolio.net-s.workers.dev` (the `net-s` subdomain is the one from the Cloudflare account; it can be changed under **Settings → Domains & Routes**), and any new deploy will replace it automatically.
 6. Every push to the production branch triggers a new build and deploy automatically. You can optionally enable preview builds for other branches in the build settings.
 
 ### Option B — Wrangler CLI (deploy from your machine)
@@ -369,28 +417,29 @@ To use a different Worker name, edit `name` in `wrangler.jsonc` (lowercase lette
 
 ### After the first deploy
 
-1. Copy your real URL (`https://anthony-s-portfolio.<your-subdomain>.workers.dev` or your custom domain), replace `your-site` in `index.html` (section 7), then push or run `npm run deploy` again so static HTML tags (canonical, OG/Twitter image URLs) point to the live domain.
+1. The site is live at `https://anthony-s-portfolio.net-s.workers.dev` (already used for the static canonical and OG/Twitter URLs in `index.html`). If you attach a custom domain, update those static tags (section 8), push or run `npm run deploy` again so crawlers see the new domain, then re-scrape the URL with a social-card debugger.
 2. Open the site in both languages and both themes, and send a test message from the contact form.
 3. Optional: add a custom domain via **Workers & Pages → your Worker → Settings → Domains & Routes → Add → Custom domain** (the DNS record and TLS certificate are handled automatically when the domain is on Cloudflare).
 
 ---
 
-## 9. Accessibility, performance & quality notes
+## 10. Accessibility, performance & quality notes
 
 - **Semantics:** one `<h1>`, landmark elements (`header`, `nav`, `main`, `footer`), labelled sections, lists for lists of items, skip link to `#main-content`.
 - **Keyboard:** visible focus rings on all interactive elements; the mobile menu traps initial focus on its first link, closes with `Escape` (restoring focus to the burger), and unlocks scrolling; form errors move focus to the first invalid field; success/reset states move focus to the new panel/field; the status region is announced (`role="status"` + `aria-live`).
-- **Reduced motion:** `scroll-behavior: auto`, `v-reveal` content is shown immediately without transforms, hero/SVG/card/button animations and transitions are disabled, and the theme cross-fade is skipped.
-- **Contrast:** text/background pairs across both themes were measured and meet at least 4.5:1 (AA for normal text), including muted text, badges, primary buttons and form fields.
+- **Reduced motion:** `scroll-behavior: auto`, every GSAP setup (`useGsap`, `SplitText`, `ArrowMark`, project scrub, nav progress) is skipped, `v-reveal` simply marks content visible, hero/SVG/card/button CSS animations and transitions are disabled, and the theme cross-fade is skipped. All content is present and readable with zero motion.
+- **Contrast:** text/background pairs across both themes and all three tones (paper, ink, cream) were measured and meet at least 4.5:1 (AA for normal text), including muted text, badges, primary buttons, project overlays and form fields. Ink sections are always near-black with warm off-white text in both themes.
 - **Images:** every project screenshot has descriptive, localized `alt` text, explicit `width`/`height` (1200×750), `loading="lazy"` and `decoding="async"`; decorative illustrations are `aria-hidden`.
-- **Responsive:** tested at 320, 375, 768, 1024 and 1440px with no horizontal overflow; project grid goes 1 → 2 columns at 768px; the Linux App card becomes horizontal at 1024px.
-- **Motion:** subtle fade-up on scroll via `IntersectionObserver` (elements become visible once and stay visible; content is never hidden if JavaScript fails to observe it).
-- **Performance:** no external font requests, no UI framework, a single JS bundle (~71 KB gzip) and one CSS file (~9 KB gzip); project images are 8–54 KB WebP.
-- **Expected automated check result:** 52/52 Playwright checks passing on the production build served through the Workers runtime (`wrangler dev`) (layout overflow, content integrity, i18n meta, theme + locale persistence, form validation/states, fallback chain, keyboard/mobile menu, reduced motion, contrast), with no console errors. These checks were run locally during development; no test suite is bundled in this repo.
+- **Responsive:** tested at 320, 375, 768, 1024 and 1440px with no horizontal overflow; the navbar collapses to the burger below 1024px (compact controls at 320px); project cards go 1 → 2 columns at 768px, with the even card offset on desktop and the Linux App card horizontal at 1024px.
+- **Motion:** GSAP + ScrollTrigger reveals (see section 5). Content is never hidden by CSS — elements are only animated once JS runs, entrances run `once: true`, and the page remains fully usable if JavaScript is slow or motion is reduced.
+- **Performance:** no external font requests, no UI framework; production bundles are roughly **118 KB gzip JS** and **10 KB gzip CSS**, plus two self-hosted variable fonts (Inter Tight + Inter, latin subsets ≈ 93 KB); project images are 8–54 KB WebP. GSAP and ScrollTrigger are tree-shaken into the single app bundle (no extra network request).
+- **Expected automated check result:** 52/52 Playwright checks passing on the production build (layout overflow at 5 breakpoints, content integrity, i18n meta, theme + locale persistence, form validation/states, fallback chain, keyboard/mobile menu, reduced motion, contrast, lazy 1200px screenshots), with no console errors. These checks were run locally during development; no test suite is bundled in this repo.
+- **Note on smooth scrolling:** ScrollTrigger refresh calls `window.scrollTo(0, 0)` internally, so the app avoids refreshing triggers during user scrolling (see section 5.3); the mobile menu closes before driving the anchor scroll itself so navigation is never cancelled mid-flight.
 - **Workers behaviour verified locally:** HTML revalidates on every visit, `/assets/*` is served with the immutable cache header, `/projects/*` uses the one-day cache header, security headers are present on all responses, `_headers` is not publicly served, and unknown paths fall back to `index.html`.
 
 ---
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
@@ -403,15 +452,16 @@ To use a different Worker name, edit `name` in `wrangler.jsonc` (lowercase lette
 | Security/cache headers missing after deploy | Make sure `public/_headers` (no extension, exact name) is copied to `dist/_headers` by the build and that you deployed with `wrangler deploy` from the project root. Headers are not applied to responses generated by custom Worker code, only to static assets. |
 | A custom path returns the home page instead of a 404 | Expected: `not_found_handling` is set to `"single-page-application"` in `wrangler.jsonc`. Change it to `"none"` if you prefer real 404s for unknown paths. |
 | Wrangler warns that `cf` is the recommended CLI | Informational only; Wrangler remains supported and is what `npm run deploy` and Workers Builds use here. No action needed. |
-| Old social preview after deploying | Update the placeholder domain in `index.html` (section 7) and re-scrape the URL with the platform's debugger. |
+| Old social preview after deploying | Update the static canonical/OG/Twitter URLs in `index.html` (section 8) if the domain changed, then re-scrape the URL with the platform's debugger. |
 | `npm run capture` reports a file over 150 KB | Lower the starting quality in `scripts/capture.mjs` (`encodeWebp`) or simplify the captured page; the loop normally drops quality until the file fits. |
 | Capture/OG scripts need the browser | Both `scripts/capture.mjs` and `scripts/generate-og.mjs` use the Playwright Chromium installed by `npx playwright install chromium`. |
 
 ---
 
-## 11. Credits & license
+## 12. Credits & license
 
 - Design & content: **RINDRANIRINA Anthony Stephano** — content and images belong to their author; project trademarks and screenshots belong to their respective owners.
 - Icons: [Lucide](https://lucide.dev/) (ISC license) and [Simple Icons](https://simpleicons.org/) (CC0).
-- Font: [Inter](https://rsms.me/inter/) (SIL Open Font License).
+- Fonts: [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) and [Inter](https://rsms.me/inter/) (SIL Open Font License).
+- Animation: [GSAP](https://gsap.com/) + ScrollTrigger (bundled under GSAP's standard license, free for this use). `SplitText.vue` is a small custom Vue component (it does not use GSAP's Club SplitText plugin).
 - Screenshot fallback service: [thum.io](https://image.thum.io/) (only contacted in the browser if a local screenshot fails to load and the project has a demo URL).

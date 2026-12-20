@@ -1,38 +1,27 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Scroll & entrance animations are powered by GSAP + ScrollTrigger
+// (src/motion/useScrollMotion.js, src/components/SplitWords.vue and the
+// v-reveal directive). They only set inline styles at runtime and are skipped
+// when the visitor prefers reduced motion, so content is always visible by
+// default without JavaScript or with motion disabled.
+// ─────────────────────────────────────────────────────────────────────────────
 @use '../abstracts' as *;
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Motion: fade-up on scroll (paired with src/directives/reveal.js)
-// ─────────────────────────────────────────────────────────────────────────────
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0);
-  }
-
-  to {
+@keyframes pulse-dot {
+  0%,
+  100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition:
-    opacity 700ms var(--ease-out) var(--reveal-delay, 0ms),
-    transform 700ms var(--ease-out) var(--reveal-delay, 0ms);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-// Without motion, content is shown immediately (the directive also skips observing).
-@include reduced-motion {
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+@include motion-safe {
+  .pulse-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
   }
 }

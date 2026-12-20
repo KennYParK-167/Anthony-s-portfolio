@@ -31,8 +31,24 @@ import { siGithub, siInstagram, siWhatsapp } from 'simple-icons'
 import BrandIcon from './BrandIcon.vue'
 import SectionHeading from './SectionHeading.vue'
 import { contactDetails } from '@/data/socials'
+import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
+const root = ref(null)
+
+useGsap(root, ({ gsap, root }) => {
+  const list = root.querySelector('.channels')
+  if (!list) return
+
+  gsap.from(list.querySelectorAll('.channel'), {
+    y: 26,
+    opacity: 0,
+    duration: 0.8,
+    ease: 'expo.out',
+    stagger: 0.08,
+    scrollTrigger: { trigger: list, start: 'top 86%', once: true },
+  })
+})
 
 /* ── Direct contact channels (data lives in src/data/socials.js) ───────────── */
 const channels = [
@@ -193,7 +209,7 @@ async function resetForm() {
 </script>
 
 <template>
-  <section id="contact" class="section contact" aria-labelledby="contact-title">
+  <section id="contact" ref="root" class="section contact" aria-labelledby="contact-title">
     <div class="container">
       <SectionHeading
         index="05"
@@ -205,7 +221,7 @@ async function resetForm() {
 
       <div class="contact__layout">
         <!-- Direct channels -->
-        <div v-reveal="{ delay: 60 }" class="contact__info">
+        <div v-reveal="{ delay: 40, y: 38 }" class="contact__info">
           <!-- Neutral message — intentionally NOT an "available for work" badge -->
           <p class="contact__notice">
             <Info :size="18" :stroke-width="1.9" aria-hidden="true" />
@@ -233,8 +249,8 @@ async function resetForm() {
                 <component
                   :is="channel.external ? ArrowUpRight : ArrowRight"
                   class="channel__arrow"
-                  :size="18"
-                  :stroke-width="1.8"
+                  :size="20"
+                  :stroke-width="1.7"
                   aria-hidden="true"
                 />
 
@@ -245,7 +261,7 @@ async function resetForm() {
         </div>
 
         <!-- Message form -->
-        <div v-reveal="{ delay: 120 }" class="contact__form-card card">
+        <div v-reveal="{ delay: 120, y: 46, scale: 0.96 }" class="contact__form-card card">
           <!-- Persistent live region for status announcements -->
           <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
 
@@ -421,19 +437,19 @@ async function resetForm() {
 @use '../assets/styles/abstracts' as *;
 
 .contact {
-  background:
-    radial-gradient(46% 48% at 6% 88%, var(--color-accent-soft) 0%, transparent 72%);
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 .contact__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  gap: clamp(2.5rem, 5vw, 4rem);
 
   @include respond(lg) {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: start;
-    gap: clamp(2rem, 4vw, 4rem);
+    column-gap: clamp(3rem, 6vw, 6rem);
   }
 }
 
@@ -443,10 +459,10 @@ async function resetForm() {
   align-items: flex-start;
   gap: 12px;
   margin-block-end: 24px;
-  padding: 16px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-muted);
+  padding: 14px 18px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
   color: var(--color-text);
   font-size: 0.9375rem;
   font-weight: 550;
@@ -455,43 +471,38 @@ async function resetForm() {
   svg {
     flex: none;
     margin-block-start: 2px;
-    color: var(--color-text-muted);
+    color: var(--color-accent);
   }
 }
 
 .channels {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  border-block-start: 1px solid var(--color-border-strong);
 }
 
 .channel {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  min-block-size: 72px;
-  padding: 12px 16px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-xs);
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-base),
-    transform var(--transition-base);
+  gap: 14px;
+  min-block-size: 76px;
+  padding: 14px 4px;
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition: color var(--transition-fast);
 
   @include focus-ring(3px);
 
   @include hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    transform: translateY(-2px);
+    color: var(--color-accent);
 
     .channel__arrow {
       color: var(--color-accent);
-      transform: translate(2px, -2px);
+      transform: translate(3px, -3px);
+    }
+
+    .channel__icon {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
     }
   }
 }
@@ -503,14 +514,16 @@ async function resetForm() {
   flex: none;
   inline-size: 44px;
   block-size: 44px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-accent-soft);
-  color: var(--color-accent);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .channel__body {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: 2px;
   min-inline-size: 0;
@@ -518,18 +531,19 @@ async function resetForm() {
 
 .channel__label {
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
 .channel__value {
-  color: var(--color-text);
-  font-size: 0.9375rem;
+  color: inherit;
+  font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.125rem);
   font-weight: 600;
   line-height: 1.4;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
@@ -543,22 +557,20 @@ async function resetForm() {
 
 // ── Right column: form card ──────────────────────────────────────────────────
 .contact__form-card {
-  padding: 24px;
-
-  @include respond(md) {
-    padding: 32px;
-  }
+  padding: clamp(22px, 3.5vw, 40px);
+  border-radius: var(--radius-2xl);
 }
 
 .contact-form__title {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2rem);
   font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .contact-form__subtitle {
-  margin-block-start: 4px;
+  margin-block-start: 6px;
   color: var(--color-text-muted);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -603,7 +615,7 @@ async function resetForm() {
   margin-block-start: 16px;
   padding: 12px 16px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-size: 0.875rem;
   line-height: 1.55;
 
@@ -624,7 +636,7 @@ async function resetForm() {
 
   &--info {
     border-color: var(--color-border-strong);
-    background-color: var(--color-surface-muted);
+    background-color: var(--color-bg);
     color: var(--color-text);
   }
 }
@@ -710,7 +722,8 @@ async function resetForm() {
     }
   }
 
-  .channel__arrow {
+  .channel__arrow,
+  .channel__icon {
     transition: none;
   }
 

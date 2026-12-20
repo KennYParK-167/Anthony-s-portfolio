@@ -1,6 +1,7 @@
-import { watch } from 'vue'
+import { nextTick, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LOCALE_STORAGE_KEY } from '@/i18n'
+import { ScrollTrigger } from '../motion/gsap'
 
 const OG_LOCALES = { fr: 'fr_FR', en: 'en_US' }
 
@@ -87,6 +88,8 @@ export function useLocale() {
         /* Storage unavailable: language still switches for this visit. */
       }
       applyLocale(language)
+      // Translated text can change element heights: keep scroll triggers aligned.
+      nextTick(() => ScrollTrigger.refresh())
     },
     { immediate: true },
   )

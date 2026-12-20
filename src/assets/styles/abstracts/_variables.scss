@@ -1,37 +1,50 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Design tokens (SCSS side)
 // Runtime values live in themes/_tokens.scss as CSS custom properties.
+// The visual language is editorial: warm "paper" tones, deep "ink" tones,
+// oversized tight display type and a single teal accent.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Brand — one discreet accent colour (teal)
 $accent: #0f766e;
 $accent-hover: #0b5f59;
-$accent-soft: #e4f2ef;
+$accent-soft: rgba(15, 118, 110, 0.1);
 $accent-dark: #5eead4;
 $accent-dark-hover: #8ff2e2;
 $accent-dark-contrast: #04211f;
 
-// Light theme neutrals
-$bg-light: #f8faf9;
-$bg-subtle-light: #f1f5f4;
-$surface-light: #ffffff;
-$surface-muted-light: #f0f4f3;
-$text-light: #10201d;
-$text-muted-light: #4f615d;
-$placeholder-light: #687975;
-$border-light: #e1e8e6;
-$border-strong-light: #c7d3d0;
+// Paper palette (light theme, and fixed "cream" cards on ink sections)
+$paper-bg: #f2efe7;
+$paper-bg-subtle: #e9e5db;
+$paper-surface: #fbfaf6;
+$paper-surface-muted: #e9e5db;
+$paper-text: #0d0d0c;
+$paper-text-muted: #57554f;
+$paper-placeholder: #6e6b64;
+$paper-border: #d8d3c6;
+$paper-border-strong: #b1ab9d;
 
-// Dark theme neutrals
-$bg-dark: #0a100f;
-$bg-subtle-dark: #0d1514;
-$surface-dark: #101817;
-$surface-muted-dark: #14201e;
-$text-dark: #eef4f2;
-$text-muted-dark: #a3b4b0;
-$placeholder-dark: #8b9d99;
-$border-dark: #1f2e2b;
-$border-strong-dark: #2f4440;
+// Ink palette (always-dark sections: hero, projects, journey, footer)
+$ink-bg: #0b0b0a;
+$ink-bg-subtle: #101010;
+$ink-surface: #151514;
+$ink-surface-muted: #1d1d1b;
+$ink-text: #f4f1e8;
+$ink-text-muted: #a9a69d;
+$ink-placeholder: #908d85;
+$ink-border: #262624;
+$ink-border-strong: #3b3a36;
+
+// Charcoal palette (dark theme for paper sections)
+$charcoal-bg: #121211;
+$charcoal-bg-subtle: #181816;
+$charcoal-surface: #1b1b19;
+$charcoal-surface-muted: #222220;
+$charcoal-text: #f2efe7;
+$charcoal-text-muted: #a6a39a;
+$charcoal-placeholder: #8d8a82;
+$charcoal-border: #2c2b28;
+$charcoal-border-strong: #44423d;
 
 // Feedback colours
 $error-light: #b42318;
@@ -39,8 +52,9 @@ $error-dark: #fda29b;
 $success-light: #067647;
 $success-dark: #6ce9a6;
 
-// Typography
+// Typography — Inter for body copy, Inter Tight for oversized display type
 $font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-display: 'Inter Tight Variable', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 $font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace;
 
 // Breakpoints (mobile-first)
@@ -53,18 +67,19 @@ $breakpoints: (
 
 // Layout — spacing follows an 8px scale
 $space-unit: 8px;
-$container-max: 1200px;
+$container-max: 1280px;
 $header-height-mobile: 64px;
 $header-height-desktop: 72px;
-$gutter-mobile: 24px;
+$gutter-mobile: 20px;
 $gutter-desktop: 32px;
 
-// Radii (buttons = 8px)
+// Radii (buttons = 8px, media cards = 28–36px)
 $radius-xs: 6px;
 $radius-sm: 8px;
 $radius-md: 12px;
-$radius-lg: 16px;
-$radius-xl: 24px;
+$radius-lg: 20px;
+$radius-xl: 28px;
+$radius-2xl: 36px;
 $radius-pill: 999px;
 
 // Motion

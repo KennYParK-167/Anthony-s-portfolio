@@ -1,21 +1,43 @@
 <script setup>
 /**
- * Footer — wordmark, tagline, social links (GitHub, Instagram, WhatsApp, email),
- * dynamic copyright year and a "back to top" link.
+ * Footer — closing editorial block on the ink background: giant wordmark,
+ * tagline, social links, dynamic copyright year and a "back to top" link.
  */
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowUp } from '@lucide/vue'
 
 import SocialLinks from './SocialLinks.vue'
+import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
+const root = ref(null)
 
 // Always shows the current year, e.g. "© 2026 RINDRANIRINA Anthony Stephano".
 const year = new Date().getFullYear()
+
+useGsap(root, ({ gsap, root }) => {
+  gsap.from(root.querySelector('.site-footer__logo'), {
+    y: 60,
+    opacity: 0,
+    duration: 1.1,
+    ease: 'expo.out',
+    scrollTrigger: { trigger: root, start: 'top 92%', once: true },
+  })
+
+  gsap.from(root.querySelectorAll('.site-footer__middle, .site-footer__bottom'), {
+    y: 28,
+    opacity: 0,
+    duration: 0.9,
+    ease: 'expo.out',
+    stagger: 0.12,
+    scrollTrigger: { trigger: root, start: 'top 82%', once: true },
+  })
+})
 </script>
 
 <template>
-  <footer class="site-footer">
+  <footer ref="root" class="site-footer" data-tone="ink">
     <div class="container">
       <div class="site-footer__top">
         <div class="site-footer__brand">
@@ -24,11 +46,18 @@ const year = new Date().getFullYear()
           </a>
           <p class="site-footer__tagline">{{ t('footer.tagline') }}</p>
         </div>
+      </div>
 
+      <div class="site-footer__middle">
         <div class="site-footer__socials">
           <p class="site-footer__socials-label">{{ t('socials.label') }}</p>
           <SocialLinks include-email />
         </div>
+
+        <a class="site-footer__top-link" href="#home">
+          {{ t('footer.backToTop') }}
+          <ArrowUp :size="16" :stroke-width="2" aria-hidden="true" />
+        </a>
       </div>
 
       <div class="site-footer__bottom">
@@ -36,11 +65,6 @@ const year = new Date().getFullYear()
           <p class="site-footer__copyright">© {{ year }} RINDRANIRINA Anthony Stephano</p>
           <p class="site-footer__rights">{{ t('footer.rights') }} · {{ t('footer.builtWith') }}</p>
         </div>
-
-        <a class="site-footer__top-link" href="#home">
-          {{ t('footer.backToTop') }}
-          <ArrowUp :size="16" :stroke-width="2" aria-hidden="true" />
-        </a>
       </div>
     </div>
   </footer>
@@ -50,39 +74,37 @@ const year = new Date().getFullYear()
 @use '../assets/styles/abstracts' as *;
 
 .site-footer {
-  padding-block: 48px 32px;
-  border-block-start: 1px solid var(--color-border);
-  background-color: var(--color-bg-subtle);
-  color: var(--color-text-muted);
+  overflow: clip;
+  padding-block: clamp(3.5rem, 8vw, 7rem) 28px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 .site-footer__top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
-  padding-block-end: 32px;
-  border-block-end: 1px solid var(--color-border);
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .site-footer__brand {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-inline-size: 30rem;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
 }
 
 .site-footer__logo {
+  display: inline-block;
   align-self: flex-start;
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--color-text);
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 12.2vw, 10.5rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
 
-  @include focus-ring(4px);
+  @include focus-ring(6px);
 }
 
 .site-footer__logo-accent {
@@ -90,22 +112,45 @@ const year = new Date().getFullYear()
 }
 
 .site-footer__tagline {
+  max-inline-size: 18ch;
   color: var(--color-text-muted);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+
+  @include respond(lg) {
+    align-self: flex-end;
+    max-inline-size: 24ch;
+    text-align: end;
+  }
+}
+
+.site-footer__middle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 24px;
+  margin-block-start: clamp(2.25rem, 5vw, 4rem);
+  padding-block: 24px;
+  border-block-start: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--color-border);
 }
 
 .site-footer__socials {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
 }
 
 .site-footer__socials-label {
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.16em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -143,14 +188,18 @@ const year = new Date().getFullYear()
   align-items: center;
   gap: 8px;
   min-block-size: 44px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
-  font-size: 0.8125rem;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
   line-height: 1;
+  text-transform: uppercase;
   transition:
     background-color var(--transition-fast),
+    border-color var(--transition-fast),
     color var(--transition-fast);
 
   @include focus-ring(2px);
@@ -160,7 +209,7 @@ const year = new Date().getFullYear()
   }
 
   @include hover {
-    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent);
     color: var(--color-accent);
 
     svg {
@@ -170,6 +219,10 @@ const year = new Date().getFullYear()
 
   @include reduced-motion {
     transition: none;
+
+    svg {
+      transition: none;
+    }
 
     &:hover svg {
       transform: none;

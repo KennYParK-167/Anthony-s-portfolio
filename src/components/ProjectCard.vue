@@ -1,7 +1,7 @@
 <script setup>
 /**
- * ProjectCard — one project: screenshot, title, description, editable tech
- * badges, "Demo" button (when a demo exists) and "Code" button.
+ * ProjectCard — one project: large rounded screenshot, title, description,
+ * editable tech badges, "Demo" button (when a demo exists) and "Code" button.
  *
  * Screenshot loading strategy (never a fake screenshot):
  *   1. local optimized WebP from /public/projects/<id>.webp
@@ -73,44 +73,56 @@ watch(
 </script>
 
 <template>
-  <article class="project-card card" :class="{ 'project-card--wide': project.wide }">
+  <article
+    :id="`project-${project.id}`"
+    class="project-card"
+    :class="{ 'project-card--wide': project.wide }"
+  >
     <!-- Screenshot / fallback -->
     <div class="project-card__media">
-      <img
-        v-if="imageSrc"
-        :key="imageStage"
-        class="project-card__image"
-        :class="{ 'is-loaded': imageLoaded }"
-        :src="imageSrc"
-        :alt="alt"
-        width="1200"
-        height="750"
-        loading="lazy"
-        decoding="async"
-        @load="imageLoaded = true"
-        @error="handleImageError"
-      />
+      <div class="project-card__frame">
+        <img
+          v-if="imageSrc"
+          :key="imageStage"
+          class="project-card__image"
+          :class="{ 'is-loaded': imageLoaded }"
+          :src="imageSrc"
+          :alt="alt"
+          width="1200"
+          height="750"
+          loading="lazy"
+          decoding="async"
+          @load="imageLoaded = true"
+          @error="handleImageError"
+        />
 
-      <ProjectFallback
-        v-else
-        :id="project.id"
-        :name="title"
-        :hint="t('projects.fallbackLabel')"
-        :alt="`${title} — ${t('projects.fallbackLabel')}`"
-      />
+        <ProjectFallback
+          v-else
+          :id="project.id"
+          :name="title"
+          :hint="t('projects.fallbackLabel')"
+          :alt="`${title} — ${t('projects.fallbackLabel')}`"
+        />
+      </div>
+
+      <span class="project-card__index" aria-hidden="true">{{ number }}</span>
     </div>
 
     <!-- Text content -->
     <div class="project-card__body">
       <div class="project-card__heading">
         <h3 class="project-card__title">{{ title }}</h3>
-        <span class="project-card__index" aria-hidden="true">{{ number }}</span>
       </div>
 
       <p class="project-card__description">{{ description }}</p>
 
       <!-- Tech badges: edit `tech` in src/data/projects.js -->
-      <ul v-if="project.tech?.length" class="project-card__tech" role="list" :aria-label="t('projects.techLabel')">
+      <ul
+        v-if="project.tech?.length"
+        class="project-card__tech"
+        role="list"
+        :aria-label="t('projects.techLabel')"
+      >
         <li v-for="tech in project.tech" :key="tech">
           <span class="badge badge--tech">{{ tech }}</span>
         </li>
@@ -156,51 +168,40 @@ watch(
   display: flex;
   flex-direction: column;
   inline-size: 100%;
-  overflow: hidden;
-  transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base);
+  min-inline-size: 0;
+  scroll-margin-top: calc(var(--header-height) + 24px);
 
-  // Slight lift on hover (hover-capable devices only).
   @include hover {
-    border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(-4px);
-
     .project-card__image {
-      transform: scale(1.035);
-    }
-  }
-
-  // ── Wide variant: 5th card spans the full row from 768px, horizontal from 1024px ──
-  &--wide {
-    @include respond(lg) {
-      flex-direction: row;
-      align-items: stretch;
+      transform: scale(1.045);
     }
 
-    @include respond(lg) {
-      .project-card__media {
-        flex: 0 0 54%;
-        aspect-ratio: 16 / 10;
-      }
+    .project-card__title {
+      color: var(--color-accent);
+    }
 
-      .project-card__body {
-        justify-content: center;
-        padding: 32px 40px;
-      }
+    .project-card__index {
+      color: var(--color-accent);
     }
   }
 }
 
+// ── Media: big rounded card on the ink background ────────────────────────────
 .project-card__media {
   position: relative;
   flex: none;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-block-end: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
   background-color: var(--color-surface-muted);
+}
+
+.project-card__frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
 
 .project-card__image {
@@ -210,46 +211,59 @@ watch(
   object-position: top center;
   opacity: 0;
   transition:
-    opacity 420ms ease,
-    transform 700ms var(--ease-out);
+    opacity 480ms ease,
+    transform 900ms var(--ease-out);
 
   &.is-loaded {
     opacity: 1;
   }
 }
 
+.project-card__index {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 38px;
+  block-size: 30px;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(11, 11, 10, 0.86);
+  color: #f4f1e8;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  pointer-events: none;
+}
+
+// ── Body ─────────────────────────────────────────────────────────────────────
 .project-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 24px;
-}
-
-.project-card__heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
+  padding-block-start: clamp(18px, 2.4vw, 28px);
 }
 
 .project-card__title {
-  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.25rem + 1.2vw, 2.5rem);
   font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.project-card__index {
-  flex: none;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  transition: color var(--transition-fast);
 }
 
 .project-card__description {
-  margin-block-start: 8px;
+  margin-block-start: 10px;
+  max-inline-size: 46ch;
   color: var(--color-text-muted);
   font-size: 1rem;
   line-height: 1.65;
@@ -265,16 +279,32 @@ watch(
 .project-card__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin-block-start: 24px;
+}
+
+// ── Wide variant: 5th card spans the full row; horizontal from 1024px ────────
+.project-card--wide {
+  @include respond(lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+
+    .project-card__body {
+      padding-block-start: 0;
+    }
+
+    .project-card__title {
+      font-size: clamp(2rem, 1.4rem + 2vw, 3.5rem);
+    }
+  }
 }
 
 @include reduced-motion {
   .project-card {
-    transition: none;
-
-    &:hover {
-      transform: none;
+    .project-card__image {
+      transition: opacity 300ms ease;
     }
 
     &:hover .project-card__image {
@@ -282,8 +312,8 @@ watch(
     }
   }
 
-  .project-card__image {
-    transition: none;
+  .project-card__frame {
+    will-change: auto;
   }
 }
 </style>

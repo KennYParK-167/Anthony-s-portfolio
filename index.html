@@ -12,18 +12,18 @@
     />
     <meta name="author" content="RINDRANIRINA Anthony Stephano" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f8faf9" />
+    <meta name="theme-color" content="#f2efe7" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!--
       Open Graph / social previews.
-      TODO: replace "https://your-site.workers.dev" with your final Cloudflare
-      Workers URL (e.g. https://anthony-s-portfolio.<subdomain>.workers.dev or
-      your custom domain). Runtime JS keeps og:url / og:image in sync with the
-      real domain, but crawlers that do not run JS read the values below.
+      Production URL: https://anthony-s-portfolio.net-s.workers.dev
+      Runtime JS also keeps og:url / og:image / canonical in sync with the real
+      origin (useful for previews and custom domains); crawlers that do not run
+      JS read the static values below.
     -->
-    <link rel="canonical" href="https://your-site.workers.dev/" />
+    <link rel="canonical" href="https://anthony-s-portfolio.net-s.workers.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Anthony S. — Portfolio" />
     <meta property="og:title" content="Anthony S. — Développeur web junior &amp; Designer UI/UX" />
@@ -31,8 +31,8 @@
       property="og:description"
       content="Portfolio de RINDRANIRINA Anthony Stephano, développeur web junior et designer UI/UX basé à Madagascar. Découvrez ses projets, compétences et son parcours."
     />
-    <meta property="og:url" content="https://your-site.workers.dev/" />
-    <meta property="og:image" content="https://your-site.workers.dev/og-image.jpg" />
+    <meta property="og:url" content="https://anthony-s-portfolio.net-s.workers.dev/" />
+    <meta property="og:image" content="https://anthony-s-portfolio.net-s.workers.dev/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Anthony S. — Développeur web junior &amp; Designer UI/UX" />
@@ -46,7 +46,7 @@
       name="twitter:description"
       content="Portfolio de RINDRANIRINA Anthony Stephano, développeur web junior et designer UI/UX basé à Madagascar. Découvrez ses projets, compétences et son parcours."
     />
-    <meta name="twitter:image" content="https://your-site.workers.dev/og-image.jpg" />
+    <meta name="twitter:image" content="https://anthony-s-portfolio.net-s.workers.dev/og-image.jpg" />
     <meta name="twitter:image:alt" content="Anthony S. — Développeur web junior &amp; Designer UI/UX" />
 
     <!--
@@ -66,7 +66,7 @@
           root.dataset.theme = theme
           root.style.colorScheme = theme
           var themeMeta = document.querySelector('meta[name="theme-color"]')
-          if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0a100f' : '#f8faf9')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0b0b0a' : '#f2efe7')
           var storedLocale = localStorage.getItem(LOCALE_KEY)
           if (storedLocale === 'fr' || storedLocale === 'en') root.lang = storedLocale
         } catch (error) {

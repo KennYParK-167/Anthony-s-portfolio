@@ -1,9 +1,10 @@
 <script setup>
 /**
- * Navbar — sticky header with:
+ * Navbar — sticky editorial header with:
  * - "Anthony S." wordmark
  * - anchor links + scroll-spy highlight
  * - FR/EN switcher and light/dark toggle
+ * - a thin scroll-progress line animated with GSAP ScrollTrigger
  * - accessible burger menu below 1024px (Escape, backdrop click, scroll lock)
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -12,6 +13,7 @@ import { ArrowRight, Menu, X } from '@lucide/vue'
 
 import LangSwitch from './LangSwitch.vue'
 import ThemeToggle from './ThemeToggle.vue'
+import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
 
@@ -26,6 +28,7 @@ const isScrolled = ref(false)
 const isMenuOpen = ref(false)
 const menuToggle = ref(null)
 const menuPanel = ref(null)
+const headerRef = ref(null)
 
 const headerClass = computed(() => ({
   'is-scrolled': isScrolled.value,
@@ -33,6 +36,27 @@ const headerClass = computed(() => ({
 }))
 
 const menuLabel = computed(() => (isMenuOpen.value ? t('nav.closeMenu') : t('nav.openMenu')))
+
+// Thin scroll-progress line at the bottom of the header.
+useGsap(headerRef, ({ gsap, root }) => {
+  const progress = root.querySelector('.site-header__progress')
+  if (!progress) return
+
+  gsap.fromTo(
+    progress,
+    { scaleX: 0 },
+    {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true,
+      },
+    },
+  )
+})
 
 /* ── Scroll spy + header elevation ─────────────────────────────────────────── */
 let ticking = false
@@ -91,9 +115,32 @@ function toggleMenu() {
   isMenuOpen.value = !isMenuOpen.value
 }
 
-function handleNavClick(id) {
+function handleNavClick(id, event) {
   activeSection.value = id
+
+  const fromMobileMenu = Boolean(event?.currentTarget?.closest('#mobile-menu'))
+
   closeMenu()
+
+  if (!fromMobileMenu) return
+
+  // Mobile menu links are removed from the DOM once the panel closes, which can
+  // cancel the browser's native smooth scroll mid-flight. Drive it ourselves
+  // once scrolling has been unlocked.
+  event.preventDefault()
+  const target = document.getElementById(id)
+  if (!target) return
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  window.requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    try {
+      window.history.pushState(null, '', `#${id}`)
+    } catch {
+      /* history API unavailable: the scroll itself still works */
+    }
+  })
 }
 
 function handleKeydown(event) {
@@ -128,7 +175,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="site-header" :class="headerClass">
+  <header ref="headerRef" class="site-header" :class="headerClass" data-tone="ink">
     <nav class="navbar container" :aria-label="t('nav.label')">
       <!-- Wordmark -->
       <a href="#home" class="navbar__logo" :aria-label="t('nav.logoLabel')" @click="handleNavClick('home')">
@@ -171,6 +218,9 @@ onBeforeUnmount(() => {
       </div>
     </nav>
 
+    <!-- Scroll progress (decorative) -->
+    <span class="site-header__progress" aria-hidden="true"></span>
+
     <!-- Mobile menu backdrop -->
     <Transition name="backdrop">
       <div
@@ -197,11 +247,11 @@ onBeforeUnmount(() => {
               class="mobile-menu__link"
               :class="{ 'is-active': activeSection === item.id }"
               :aria-current="activeSection === item.id ? 'location' : undefined"
-              @click="handleNavClick(item.id)"
+              @click="handleNavClick(item.id, $event)"
             >
               <span class="mobile-menu__index" aria-hidden="true">0{{ index + 1 }}</span>
               <span class="mobile-menu__label">{{ item.label }}</span>
-              <ArrowRight class="mobile-menu__arrow" :size="18" :stroke-width="1.8" aria-hidden="true" />
+              <ArrowRight class="mobile-menu__arrow" :size="20" :stroke-width="1.8" aria-hidden="true" />
             </a>
           </li>
         </ul>
@@ -219,21 +269,30 @@ onBeforeUnmount(() => {
   z-index: $z-header;
   block-size: var(--header-height);
   border-block-end: 1px solid transparent;
-  background-color: transparent;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   transition:
     background-color var(--transition-base),
     border-color var(--transition-base),
     box-shadow var(--transition-base);
 
-  // Glass effect once the page is scrolled or the mobile menu is open.
+  // Stronger definition once the page is scrolled or the mobile menu is open.
   &.is-scrolled,
   &.is-menu-open {
     border-block-end-color: var(--color-border);
-    background-color: var(--color-header-bg);
-    box-shadow: var(--shadow-header);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: var(--shadow-card);
   }
+}
+
+.site-header__progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
 .navbar {
@@ -250,9 +309,10 @@ onBeforeUnmount(() => {
   flex: none;
   border-radius: 4px;
   color: var(--color-text);
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   line-height: 1;
   white-space: nowrap;
 
@@ -269,7 +329,7 @@ onBeforeUnmount(() => {
   @include respond(lg) {
     display: flex;
     align-items: center;
-    gap: clamp(4px, 1.2vw, 16px);
+    gap: clamp(2px, 1vw, 12px);
   }
 }
 
@@ -278,39 +338,48 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   min-block-size: 40px;
-  padding: 0 10px;
+  padding: 0 12px;
   border-radius: var(--radius-xs);
   color: var(--color-text-muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  letter-spacing: 0.02em;
   line-height: 1;
   white-space: nowrap;
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast);
+  transition: color var(--transition-fast);
 
   @include focus-ring(2px);
 
   @include hover {
-    background-color: var(--color-surface-muted);
     color: var(--color-text);
+  }
+
+  // Animated hairline under active / hovered links.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 12px;
+    inset-block-end: 8px;
+    block-size: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--transition-base);
+  }
+
+  @include hover {
+    &::after {
+      transform: scaleX(1);
+    }
   }
 
   &.is-active {
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: 650;
 
-    // Small accent dot under the current section link.
     &::after {
-      content: '';
-      position: absolute;
-      inset-inline-start: 50%;
-      inset-block-end: 2px;
-      inline-size: 4px;
-      block-size: 4px;
-      border-radius: 50%;
       background-color: var(--color-accent);
-      transform: translateX(-50%);
+      transform: scaleX(1);
     }
   }
 }
@@ -326,6 +395,37 @@ onBeforeUnmount(() => {
 .navbar__burger {
   @include respond(lg) {
     display: none;
+  }
+}
+
+// Compact controls on the narrowest phones so logo + switches + burger fit at 320px.
+@include respond-below(sm) {
+  .navbar {
+    gap: 8px;
+  }
+
+  .navbar__logo {
+    font-size: 1.125rem;
+  }
+
+  .navbar__controls {
+    gap: 4px;
+
+    :deep(.icon-button) {
+      inline-size: 40px;
+      block-size: 40px;
+    }
+
+    :deep(.lang-switch) {
+      block-size: 42px;
+      padding: 2px;
+    }
+
+    :deep(.lang-switch__btn) {
+      min-inline-size: 30px;
+      block-size: 36px;
+      padding-inline: 5px;
+    }
   }
 }
 
@@ -347,7 +447,7 @@ onBeforeUnmount(() => {
   inset-block-start: 100%;
   z-index: 1;
   max-block-size: calc(100dvh - var(--header-height));
-  padding: 8px var(--gutter) 24px;
+  padding: 8px var(--gutter) 28px;
   overflow-y: auto;
   border-block-end: 1px solid var(--color-border);
   background-color: var(--color-surface);
@@ -367,21 +467,21 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-block-size: 56px;
-  padding: 8px 8px;
+  min-block-size: 60px;
+  padding: 8px 4px;
   border-block-end: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   color: var(--color-text);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  transition: color var(--transition-fast);
 
   @include focus-ring(-2px);
 
   @include hover {
-    background-color: var(--color-surface-muted);
+    color: var(--color-accent);
   }
 
   &.is-active {
@@ -391,11 +491,11 @@ onBeforeUnmount(() => {
 
 .mobile-menu__index {
   flex: none;
-  color: var(--color-accent);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .mobile-menu__label {

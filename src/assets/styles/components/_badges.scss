@@ -7,11 +7,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-block-size: 32px;
-  padding: 5px 12px;
+  min-block-size: 30px;
+  padding: 5px 13px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-muted);
+  background-color: transparent;
   color: var(--color-text);
   font-size: 0.8125rem;
   font-weight: 550;
@@ -31,11 +31,11 @@
     color: var(--color-accent);
   }
 
-  // Compact squared badge for technology names.
+  // Compact badge for technology names.
   &--tech {
-    min-block-size: 30px;
-    padding: 4px 10px;
-    border-radius: var(--radius-xs);
+    min-block-size: 28px;
+    padding: 4px 11px;
+    border-color: var(--color-border-strong);
     color: var(--color-text-muted);
     font-size: 0.75rem;
     font-weight: 600;
