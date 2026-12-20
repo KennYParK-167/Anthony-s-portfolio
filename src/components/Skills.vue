@@ -5,8 +5,9 @@
  *
  * With motion allowed, each row reveals with a springy bounce and its badges
  * first appear in a shuffled order, then rearrange into their natural order
- * through GSAP Flip (elastic overshoot). Hover / press on a badge adds a small
- * bouncy lift. Under reduced motion or without JS everything stays in its
+ * through GSAP Flip (elastic overshoot) and settle with a slight random tilt.
+ * Badges are informational, not interactive, so they carry no hover/press
+ * affordance. Under reduced motion or without JS everything stays in its
  * natural order and is fully visible.
  *
  * Edit groups/items in src/data/skills.js and labels in both locale files.
@@ -38,19 +39,37 @@ useGsap(root, ({ gsap, root }) => {
     // inline styles on completion, so wrappers must keep their natural opacity.
     const tiles = items.map((item) => item.querySelector('.skill-badge')).filter(Boolean)
 
+    // Each badge gets its own slight random tilt/offset for the settled layout
+    // (kept out of near-zero so the composition never looks rigidly straight).
+    const settled = items.map(() => {
+      const angle = 1.4 + Math.random() * 2.8
+      return {
+        rotate: Number(((Math.random() < 0.5 ? -angle : angle)).toFixed(2)),
+        y: Number((Math.random() * 5 - 2.5).toFixed(2)),
+      }
+    })
+    // Avoid a whole group leaning the same way by chance.
+    if (settled.length > 1 && settled.every((item) => item.rotate > 0)) {
+      settled[Math.floor(Math.random() * settled.length)].rotate *= -1
+    } else if (settled.length > 1 && settled.every((item) => item.rotate < 0)) {
+      settled[Math.floor(Math.random() * settled.length)].rotate *= -1
+    }
+
     // Visually shuffle the badges until they scroll into view (DOM order and
-    // reading order are untouched) and give them a slight scatter; Flip then
-    // springs them into their natural, upright layout.
+    // reading order are untouched) and give them a wider scatter; Flip then
+    // springs them into their natural positions with their random tilts.
     const shuffled = items.length > 1
     if (shuffled) {
       items.forEach((item, i) => {
         item.style.order = String(items.length - 1 - i)
         gsap.set(item, {
-          rotate: i % 2 === 0 ? -3 : 3,
-          y: i % 2 === 0 ? 9 : -7,
+          rotate: settled[i].rotate + (i % 2 === 0 ? -5 : 5),
+          y: settled[i].y + (i % 2 === 0 ? 11 : -9),
         })
       })
       cleanups.push(() => items.forEach((item) => item.style.removeProperty('order')))
+    } else {
+      items.forEach((item, i) => gsap.set(item, settled[i]))
     }
 
     // Initial states (only reached when motion is allowed).
@@ -88,8 +107,10 @@ useGsap(root, ({ gsap, root }) => {
       const revealBadges = () => {
         const state = shuffled ? Flip.getState(items) : null
         if (shuffled) {
-          items.forEach((item) => item.style.removeProperty('order'))
-          gsap.set(items, { rotate: 0, y: 0 })
+          items.forEach((item, i) => {
+            item.style.removeProperty('order')
+            gsap.set(item, settled[i])
+          })
         }
 
         gsap.to(tiles, { opacity: 1, duration: 0.4, stagger: 0.06, ease: 'power2.out' })
@@ -334,36 +355,11 @@ useGsap(root, ({ gsap, root }) => {
   line-height: 1.25;
   white-space: normal;
   text-align: start;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-
   .badge__icon {
     flex: none;
     inline-size: 20px;
     block-size: 20px;
     color: var(--color-accent);
-    transition:
-      color var(--transition-fast),
-      transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @include hover {
-    border-color: var(--color-text);
-    background-color: var(--color-text);
-    color: var(--color-bg);
-    transform: translateY(-4px) rotate(-1.2deg);
-
-    .badge__icon {
-      color: var(--color-bg);
-      transform: rotate(-8deg) scale(1.08);
-    }
-  }
-
-  &:active {
-    transform: translateY(-1px) scale(0.98);
   }
 }
 
@@ -427,21 +423,6 @@ useGsap(root, ({ gsap, root }) => {
     border-radius: var(--radius-sm);
     background-color: transparent;
     font-size: 1rem;
-  }
-}
-
-@include reduced-motion {
-  .skill-badge {
-    transition: none;
-
-    &:hover,
-    &:active {
-      transform: none;
-
-      .badge__icon {
-        transform: none;
-      }
-    }
   }
 }
 </style>
