@@ -178,7 +178,52 @@ useGsap(root, ({ gsap, root }) => {
   mm.add('(max-width: 1023px)', () => {
     root.classList.add('is-carousel')
     viewport.setAttribute('tabindex', '0')
+    // Horizontal swipes inside the carousel stay native (Lenis smooths the
+    // vertical page scroll everywhere else). Vertical swipes are handed over
+    // to Lenis on the first vertical move so touching the carousel never
+    // blocks page scrolling.
+    viewport.setAttribute('data-lenis-prevent-touch', '')
     updateFromNativeScroll()
+
+    let touchStart = null
+    let restoreTimer = 0
+
+    const onTouchStart = (event) => {
+      if (event.touches.length !== 1) {
+        touchStart = null
+        return
+      }
+      const touch = event.touches[0]
+      touchStart = { x: touch.clientX, y: touch.clientY }
+    }
+
+    const onTouchMove = (event) => {
+      if (!touchStart || event.touches.length !== 1) return
+      const touch = event.touches[0]
+      const dx = Math.abs(touch.clientX - touchStart.x)
+      const dy = Math.abs(touch.clientY - touchStart.y)
+      if (dy > 6 && dy > dx) {
+        viewport.removeAttribute('data-lenis-prevent-touch')
+        touchStart = null
+      }
+    }
+
+    const onTouchEnd = () => {
+      touchStart = null
+      if (viewport.hasAttribute('data-lenis-prevent-touch')) return
+      // Restore after the event finishes so Lenis can apply touch inertia.
+      window.clearTimeout(restoreTimer)
+      restoreTimer = window.setTimeout(() => {
+        if (root.classList.contains('is-carousel')) {
+          viewport.setAttribute('data-lenis-prevent-touch', '')
+        }
+      }, 0)
+    }
+
+    viewport.addEventListener('touchstart', onTouchStart, { passive: true })
+    viewport.addEventListener('touchmove', onTouchMove, { passive: true })
+    viewport.addEventListener('touchend', onTouchEnd, { passive: true })
+    viewport.addEventListener('touchcancel', onTouchEnd, { passive: true })
 
     panels.forEach((panel, index) => {
       const card = panel.querySelector('.project-card')
@@ -197,8 +242,14 @@ useGsap(root, ({ gsap, root }) => {
     })
 
     return () => {
+      window.clearTimeout(restoreTimer)
+      viewport.removeEventListener('touchstart', onTouchStart)
+      viewport.removeEventListener('touchmove', onTouchMove)
+      viewport.removeEventListener('touchend', onTouchEnd)
+      viewport.removeEventListener('touchcancel', onTouchEnd)
       root.classList.remove('is-carousel')
       viewport.removeAttribute('tabindex')
+      viewport.removeAttribute('data-lenis-prevent-touch')
       updateFromNativeScroll()
     }
   })

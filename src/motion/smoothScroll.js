@@ -5,9 +5,10 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from './gsap'
 /**
  * Smooth scrolling (Lenis) wired into GSAP's ticker + ScrollTrigger.
  *
- * - Wheel scrolling is interpolated (lerp) so the scroll-driven text/rail
- *   effects feel fluid; touch scrolling stays native so the horizontal project
- *   carousel keeps its momentum and scroll-snap.
+ * - Wheel AND touch scrolling are interpolated (lerp) so the scroll-driven
+ *   text/rail/hero effects feel fluid on desktop and mobile alike. Nested
+ *   native scrollers (the mobile project carousel, the open mobile menu) opt
+ *   out with `data-lenis-prevent-touch` so their swipe/scroll stays native.
  * - Same-page anchor links are driven through Lenis (with the CSS
  *   scroll-padding-top offset) so navigation lands at the exact same position
  *   as native scrolling did; the URL hash is kept in sync.
@@ -153,8 +154,11 @@ export function initSmoothScroll() {
     lerp: 0.09,
     smoothWheel: true,
     wheelMultiplier: 1,
-    touchMultiplier: 1.4,
-    syncTouch: false,
+    // Touch: 1:1 while the finger drags, then smooth inertia on release.
+    syncTouch: true,
+    syncTouchLerp: 0.1,
+    touchInertiaExponent: 1.6,
+    touchMultiplier: 1.05,
     autoRaf: false,
     respectReducedMotion: true,
   })

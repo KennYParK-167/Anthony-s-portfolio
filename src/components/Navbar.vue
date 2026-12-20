@@ -238,6 +238,7 @@ onBeforeUnmount(() => {
         id="mobile-menu"
         ref="menuPanel"
         class="mobile-menu"
+        data-lenis-prevent-touch
         :aria-label="t('nav.mobileLabel')"
       >
         <ul class="mobile-menu__list" role="list">

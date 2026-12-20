@@ -9,6 +9,9 @@
  *   oversized name into the final "o" of "Stephano" until its counter fills
  *   the viewport. Meanwhile the palette crossfades back to the visitor's
  *   normal theme, so the next section continues seamlessly.
+ * - On phones/tablets the stage fills the whole viewport and the name sits
+ *   vertically ("Anthony" above "Stephano", surname along the side) so the
+ *   zoom fills the full screen.
  * - Under prefers-reduced-motion the pin, zoom and inverted intro are skipped:
  *   the hero stays in the normal theme and every element is immediately visible.
  */
@@ -26,8 +29,17 @@ const root = ref(null)
 const pinEl = ref(null)
 const nameEl = ref(null)
 
-// Inverted intro palette while motion is allowed (skipped under reduced motion).
-const introActive = ref(!prefersReducedMotion())
+// Media gate mirrored in the CSS below; very short landscape viewports skip
+// the pin + zoom and stay in their normal theme.
+const PIN_QUERY = '(min-height: 480px)'
+
+// Inverted intro palette while motion is allowed and the stage can fit the
+// viewport (skipped under reduced motion and short landscape screens).
+const introActive = ref(
+  typeof window !== 'undefined' &&
+    !prefersReducedMotion() &&
+    window.matchMedia(PIN_QUERY).matches,
+)
 
 // Split the name into words and letters so the final "o" can be targeted by
 // the zoom. The heading still reads exactly "Anthony Stephano".
@@ -129,9 +141,11 @@ useGsap(root, ({ gsap, root }) => {
 
   const mm = gsap.matchMedia()
 
-  // Very short viewports (e.g. phones in landscape) keep the hero in the
-  // normal theme without pinning/zooming, so nothing gets clipped.
-  mm.add('(min-height: 560px)', () => {
+  // Very short landscape viewports keep the hero in the normal theme without
+  // pinning/zooming, so nothing gets clipped; portrait phones (even with a
+  // visible browser toolbar) still get the full-screen pinned zoom.
+  mm.add(PIN_QUERY, () => {
+    introActive.value = true
     // Layout offsets are unaffected by transforms and scroll position, so they
     // stay reliable when ScrollTrigger refreshes mid-pin or the viewport resizes.
     const offsetWithin = (element, ancestor) => {
@@ -260,8 +274,16 @@ useGsap(root, ({ gsap, root }) => {
         scrub: 0.9,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        onUpdate: (self) => paletteFromProgress(self.progress),
-        onRefresh: (self) => paletteFromProgress(self.progress),
+        onUpdate: (self) => {
+          paletteFromProgress(self.progress)
+          // Once the copy fades out, its invisible links must not swallow
+          // taps/clicks aimed at the zooming "o".
+          heroSection.classList.toggle('is-zooming', self.progress > 0.06)
+        },
+        onRefresh: (self) => {
+          paletteFromProgress(self.progress)
+          heroSection.classList.toggle('is-zooming', self.progress > 0.06)
+        },
       },
     })
 
@@ -291,8 +313,10 @@ useGsap(root, ({ gsap, root }) => {
 
     return () => {
       themeObserver.disconnect()
+      heroSection.classList.remove('is-zooming')
       heroSection.style.removeProperty('--color-bg')
       heroSection.style.removeProperty('--color-text')
+      introActive.value = false
     }
   })
 
@@ -419,8 +443,8 @@ useGsap(root, ({ gsap, root }) => {
 
 // Inverted opening palette (only while motion is allowed and the stage can
 // fit the viewport). The stage then crossfades back to the normal theme tokens
-// via inline custom properties. Short viewports skip the effect entirely.
-@media (min-height: 560px) {
+// via inline custom properties. Short landscape viewports skip the effect.
+@media (min-height: 480px) {
   .hero.is-intro {
     color-scheme: dark;
 
@@ -462,6 +486,14 @@ useGsap(root, ({ gsap, root }) => {
     --color-focus: #{$accent};
     --color-selection-bg: #{$accent};
     --color-selection-text: #ffffff;
+  }
+}
+
+.hero.is-zooming {
+  .hero__topbar,
+  .hero__lower,
+  .hero__meta-row {
+    pointer-events: none;
   }
 }
 
@@ -799,6 +831,171 @@ useGsap(root, ({ gsap, root }) => {
 
   .hero__location {
     font-size: 0.8125rem;
+  }
+}
+
+// ── Mobile / portrait: full-screen stage, vertical name & surname ────────────
+@include respond-below(md) {
+  .hero__pin {
+    // Exactly one visible viewport: the pinned zoom stage owns the whole screen.
+    min-block-size: 100svh;
+  }
+
+  .hero__inner {
+    min-block-size: 0;
+  }
+
+  // The name block takes the free space and sits vertically centred between
+  // the top meta row and the lower CTA/meta block.
+  .hero__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(0.65rem, 2.6svh, 1.5rem);
+  }
+
+  .hero__greeting {
+    align-self: flex-start;
+  }
+
+  // Surname runs vertically along the left edge while "Anthony" and
+  // "Stephano" are stacked on two lines, filling the width of the stage.
+  .hero__title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    column-gap: clamp(8px, 2.4vw, 14px);
+  }
+
+  .hero__surname {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    justify-self: start;
+    align-self: center;
+    margin-block-end: 0;
+    padding-block: 2px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.28em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .hero__name {
+    align-self: center;
+    font-size: clamp(3.15rem, min(19vw, 16svh), 10rem);
+    line-height: 0.82;
+    letter-spacing: -0.065em;
+  }
+
+  .hero__word {
+    display: block;
+  }
+
+  .hero__lower {
+    margin-block-start: 0;
+  }
+
+  @media (max-height: 620px) {
+    .hero__content {
+      padding-block: 0.4rem;
+    }
+
+    .hero__surname {
+      margin-block-end: 0;
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+    }
+
+    .hero__name {
+      font-size: clamp(2.9rem, min(18.6vw, 16.5svh), 10rem);
+    }
+
+    .hero__meta-row {
+      margin-block-start: 0.4rem;
+    }
+  }
+}
+
+// ── Short landscape phones: compact single-screen layout (no pin) ────────────
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero__pin {
+    padding-block: calc(var(--header-height) + 0.15rem) 0.5rem;
+  }
+
+  .hero__topbar {
+    padding-block: 0.15rem 0.3rem;
+    font-size: 0.6875rem;
+  }
+
+  .hero__content {
+    padding-block: 0.2rem;
+  }
+
+  .hero__greeting {
+    margin-block-end: 0.15rem;
+    font-size: 0.6875rem;
+  }
+
+  .hero__name {
+    font-size: clamp(2.5rem, min(16.5vw, 19svh), 6.5rem);
+  }
+
+  .hero__lower {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 20px;
+    margin-block-start: auto;
+    padding-block-start: 0.35rem;
+  }
+
+  .hero__intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px 20px;
+  }
+
+  .hero__role {
+    font-size: 0.9375rem;
+    max-inline-size: none;
+  }
+
+  .hero__tagline {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    max-inline-size: 46ch;
+  }
+
+  .hero__actions {
+    flex-wrap: nowrap;
+    gap: 6px 8px;
+
+    .btn {
+      min-block-size: 42px;
+      padding-block: 0.5rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  .hero__meta-row {
+    margin-block-start: 0.3rem;
+    padding-block-start: 0.35rem;
+    gap: 6px 16px;
+  }
+
+  .hero__meta {
+    gap: 6px 10px;
+  }
+
+  .hero__meta-divider {
+    block-size: 18px;
+  }
+
+  .hero__location {
+    font-size: 0.8125rem;
+  }
+
+  .hero__scroll {
+    display: none;
   }
 }
 </style>

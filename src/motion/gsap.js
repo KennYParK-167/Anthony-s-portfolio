@@ -1,8 +1,9 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Flip from 'gsap/Flip'
 
-// Single registration point for GSAP + ScrollTrigger (free plugins bundled with gsap).
-gsap.registerPlugin(ScrollTrigger)
+// Single registration point for GSAP + free plugins bundled with gsap.
+gsap.registerPlugin(ScrollTrigger, Flip)
 
 if (typeof window !== 'undefined') {
   // Mobile browsers resize their viewport when the URL bar hides; ignore that
@@ -24,4 +25,4 @@ export function prefersReducedMotion() {
   )
 }
 
-export { gsap, ScrollTrigger }
+export { gsap, ScrollTrigger, Flip }
