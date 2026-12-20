@@ -1,0 +1,7 @@
+@use '../abstracts' as *;
+
+// Centred content column: max 1200px, 24px gutter on mobile / 32px from 768px.
+.container {
+  inline-size: min(calc(100% - 2 * var(--gutter)), var(--container-max));
+  margin-inline: auto;
+}

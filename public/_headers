@@ -1,0 +1,19 @@
+# Cloudflare Workers Static Assets — custom response headers
+# https://developers.cloudflare.com/workers/static-assets/headers/
+# This file lives in /public so Vite copies it to /dist/_headers on build.
+# Workers parses it automatically; it is never served as a file.
+
+# Basic security headers for every response
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Fingerprinted build assets (hash in filename) can be cached for a year
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Project screenshots — refresh them with `npm run capture`
+/projects/*
+  Cache-Control: public, max-age=86400, must-revalidate

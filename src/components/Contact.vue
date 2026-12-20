@@ -1,0 +1,721 @@
+<script setup>
+/**
+ * Contact — direct contact channels + message form.
+ *
+ * ── Form delivery (Formspree) ────────────────────────────────────────────────
+ * The form posts JSON to the endpoint stored in VITE_FORMSPREE_ENDPOINT.
+ * 1. Create a free form at https://formspree.io
+ * 2. Copy `.env.example` to `.env` and paste your endpoint:
+ *      VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxxxxx
+ * 3. Add the same variable in Cloudflare → Workers & Pages → your Worker →
+ *    Settings → Build → Build variables and secrets, then redeploy (Workers
+ *    Builds runs the build in CI). Vite inlines the value at build time.
+ * Without an endpoint, submissions show a clear "form not connected" notice
+ * with a direct mailto link — nothing is silently lost or faked.
+ * Full guide: README.md → "Contact form".
+ */
+import { computed, nextTick, reactive, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Info,
+  LoaderCircle,
+  Mail,
+  Send,
+} from '@lucide/vue'
+import { siGithub, siInstagram, siWhatsapp } from 'simple-icons'
+
+import BrandIcon from './BrandIcon.vue'
+import SectionHeading from './SectionHeading.vue'
+import { contactDetails } from '@/data/socials'
+
+const { t } = useI18n()
+
+/* ── Direct contact channels (data lives in src/data/socials.js) ───────────── */
+const channels = [
+  {
+    id: 'email',
+    href: `mailto:${contactDetails.email}`,
+    value: contactDetails.email,
+    icon: Mail,
+    external: false,
+  },
+  {
+    id: 'whatsapp',
+    href: contactDetails.whatsappUrl,
+    value: contactDetails.phoneDisplay,
+    brand: siWhatsapp,
+    external: true,
+  },
+  {
+    id: 'instagram',
+    href: contactDetails.instagramUrl,
+    value: `@${contactDetails.instagramHandle}`,
+    brand: siInstagram,
+    external: true,
+  },
+  {
+    id: 'github',
+    href: contactDetails.githubUrl,
+    value: `@${contactDetails.githubHandle}`,
+    brand: siGithub,
+    external: true,
+  },
+]
+
+/* ── Contact form state & validation ───────────────────────────────────────── */
+const formEndpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim()
+
+const form = reactive({
+  name: '',
+  email: '',
+  message: '',
+  company: '', // honeypot — must stay empty
+})
+
+const errors = reactive({
+  name: false,
+  email: false,
+  message: false,
+})
+
+// 'idle' | 'sending' | 'success' | 'error' | 'unconfigured'
+const status = ref('idle')
+
+const formEl = ref(null)
+const nameInput = ref(null)
+const successPanel = ref(null)
+
+// The form and the success panel are swapped with a <Transition mode="out-in">,
+// so focus is moved in @after-enter (the target element only exists by then).
+let focusNameAfterReset = false
+
+function handleStateEntered() {
+  if (status.value === 'success') {
+    successPanel.value?.focus()
+  } else if (status.value === 'idle' && focusNameAfterReset) {
+    focusNameAfterReset = false
+    nameInput.value?.focus()
+  }
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+function validateField(field) {
+  const value = form[field].trim()
+
+  if (field === 'name') errors.name = value.length < 2
+  else if (field === 'email') errors.email = !EMAIL_PATTERN.test(value)
+  else if (field === 'message') errors.message = value.length < 10
+
+  return !errors[field]
+}
+
+function clearError(field) {
+  errors[field] = false
+}
+
+/** Announce form state changes to screen readers through a persistent live region. */
+const announcement = computed(() => {
+  if (status.value === 'success') return `${t('contact.form.successTitle')} ${t('contact.form.success')}`
+  if (status.value === 'error') return `${t('contact.form.errorTitle')}. ${t('contact.form.error')}`
+  if (status.value === 'unconfigured') {
+    return `${t('contact.form.unconfiguredTitle')}. ${t('contact.form.unconfigured')}`
+  }
+  return ''
+})
+
+async function handleSubmit() {
+  if (status.value === 'sending') return
+
+  // Re-validate every field (no short-circuit, so all errors show at once).
+  const validity = ['name', 'email', 'message'].map(validateField)
+
+  if (validity.includes(false)) {
+    await nextTick()
+    formEl.value?.querySelector('[aria-invalid="true"]')?.focus()
+    return
+  }
+
+  // Honeypot filled → silently pretend success, never send.
+  if (form.company) {
+    status.value = 'success'
+    return
+  }
+
+  // No endpoint configured yet → explain clearly, keep the message in the fields.
+  if (!formEndpoint) {
+    status.value = 'unconfigured'
+    return
+  }
+
+  status.value = 'sending'
+
+  try {
+    const response = await fetch(formEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        message: form.message.trim(),
+      }),
+    })
+
+    if (!response.ok) throw new Error(`Formspree responded with ${response.status}`)
+
+    status.value = 'success'
+    form.name = ''
+    form.email = ''
+    form.message = ''
+    errors.name = errors.email = errors.message = false
+  } catch (error) {
+    console.error('[contact] Message could not be sent:', error)
+    status.value = 'error'
+  }
+}
+
+async function resetForm() {
+  form.name = ''
+  form.email = ''
+  form.message = ''
+  form.company = ''
+  errors.name = errors.email = errors.message = false
+  focusNameAfterReset = true
+  status.value = 'idle'
+}
+</script>
+
+<template>
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <div class="container">
+      <SectionHeading
+        index="05"
+        :eyebrow="t('contact.eyebrow')"
+        :title="t('contact.title')"
+        :lead="t('contact.lead')"
+        title-id="contact-title"
+      />
+
+      <div class="contact__layout">
+        <!-- Direct channels -->
+        <div v-reveal="{ delay: 60 }" class="contact__info">
+          <!-- Neutral message — intentionally NOT an "available for work" badge -->
+          <p class="contact__notice">
+            <Info :size="18" :stroke-width="1.9" aria-hidden="true" />
+            <span>{{ t('contact.availability') }}</span>
+          </p>
+
+          <ul class="channels" role="list" :aria-label="t('contact.channelsLabel')">
+            <li v-for="channel in channels" :key="channel.id">
+              <a
+                class="channel"
+                :href="channel.href"
+                :target="channel.external ? '_blank' : undefined"
+                :rel="channel.external ? 'noopener noreferrer' : undefined"
+              >
+                <span class="channel__icon">
+                  <BrandIcon v-if="channel.brand" :icon="channel.brand" :size="18" />
+                  <component :is="channel.icon" v-else :size="18" :stroke-width="1.8" aria-hidden="true" />
+                </span>
+
+                <span class="channel__body">
+                  <span class="channel__label">{{ t(`contact.channels.${channel.id}.label`) }}</span>
+                  <span class="channel__value">{{ channel.value }}</span>
+                </span>
+
+                <component
+                  :is="channel.external ? ArrowUpRight : ArrowRight"
+                  class="channel__arrow"
+                  :size="18"
+                  :stroke-width="1.8"
+                  aria-hidden="true"
+                />
+
+                <span v-if="channel.external" class="sr-only"> — {{ t('a11y.newTab') }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Message form -->
+        <div v-reveal="{ delay: 120 }" class="contact__form-card card">
+          <!-- Persistent live region for status announcements -->
+          <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
+
+          <Transition name="form-state" mode="out-in" @after-enter="handleStateEntered">
+            <!-- Success state -->
+            <div
+              v-if="status === 'success'"
+              key="success"
+              ref="successPanel"
+              class="form-state"
+              tabindex="-1"
+            >
+              <span class="form-state__icon">
+                <CheckCircle2 :size="30" :stroke-width="1.8" aria-hidden="true" />
+              </span>
+              <h3 class="form-state__title">{{ t('contact.form.successTitle') }}</h3>
+              <p class="form-state__text">{{ t('contact.form.success') }}</p>
+              <button type="button" class="btn btn--secondary form-state__button" @click="resetForm">
+                {{ t('contact.form.sendAnother') }}
+              </button>
+            </div>
+
+            <!-- Form -->
+            <form
+              v-else
+              key="form"
+              ref="formEl"
+              class="contact-form"
+              novalidate
+              :aria-busy="status === 'sending'"
+              @submit.prevent="handleSubmit"
+            >
+              <div class="contact-form__header">
+                <h3 class="contact-form__title">{{ t('contact.form.title') }}</h3>
+                <p class="contact-form__subtitle">{{ t('contact.form.subtitle') }}</p>
+              </div>
+
+              <div class="contact-form__fields">
+                <div class="contact-form__row">
+                  <!-- Name -->
+                  <div class="form-field">
+                    <label class="form-label" for="contact-name">
+                      {{ t('contact.form.name') }}
+                      <span class="form-required" aria-hidden="true">*</span>
+                      <span class="sr-only">({{ t('contact.form.required') }})</span>
+                    </label>
+                    <input
+                      id="contact-name"
+                      ref="nameInput"
+                      v-model.trim="form.name"
+                      class="form-control"
+                      type="text"
+                      name="name"
+                      autocomplete="name"
+                      :placeholder="t('contact.form.namePlaceholder')"
+                      :aria-invalid="errors.name ? 'true' : undefined"
+                      :aria-describedby="errors.name ? 'contact-name-error' : undefined"
+                      @input="clearError('name')"
+                    />
+                    <p v-if="errors.name" id="contact-name-error" class="form-error">
+                      <AlertCircle aria-hidden="true" />
+                      <span>{{ t('contact.form.errors.name') }}</span>
+                    </p>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="form-field">
+                    <label class="form-label" for="contact-email">
+                      {{ t('contact.form.email') }}
+                      <span class="form-required" aria-hidden="true">*</span>
+                      <span class="sr-only">({{ t('contact.form.required') }})</span>
+                    </label>
+                    <input
+                      id="contact-email"
+                      v-model.trim="form.email"
+                      class="form-control"
+                      type="email"
+                      name="email"
+                      inputmode="email"
+                      autocomplete="email"
+                      :placeholder="t('contact.form.emailPlaceholder')"
+                      :aria-invalid="errors.email ? 'true' : undefined"
+                      :aria-describedby="errors.email ? 'contact-email-error' : undefined"
+                      @input="clearError('email')"
+                    />
+                    <p v-if="errors.email" id="contact-email-error" class="form-error">
+                      <AlertCircle aria-hidden="true" />
+                      <span>{{ t('contact.form.errors.email') }}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div class="form-field">
+                  <label class="form-label" for="contact-message">
+                    {{ t('contact.form.message') }}
+                    <span class="form-required" aria-hidden="true">*</span>
+                    <span class="sr-only">({{ t('contact.form.required') }})</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    v-model="form.message"
+                    class="form-control"
+                    name="message"
+                    rows="6"
+                    :placeholder="t('contact.form.messagePlaceholder')"
+                    :aria-invalid="errors.message ? 'true' : undefined"
+                    :aria-describedby="errors.message ? 'contact-message-error' : undefined"
+                    @input="clearError('message')"
+                  ></textarea>
+                  <p v-if="errors.message" id="contact-message-error" class="form-error">
+                    <AlertCircle aria-hidden="true" />
+                    <span>{{ t('contact.form.errors.message') }}</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Honeypot field for bots (never visible, never focusable) -->
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="contact-company">Company</label>
+                <input
+                  id="contact-company"
+                  v-model="form.company"
+                  type="text"
+                  name="_gotcha"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <!-- Feedback alerts -->
+              <p v-if="status === 'error'" class="form-alert form-alert--error">
+                <AlertCircle :size="18" :stroke-width="1.9" aria-hidden="true" />
+                <span>
+                  <strong>{{ t('contact.form.errorTitle') }}.</strong>
+                  {{ t('contact.form.error') }}
+                </span>
+              </p>
+
+              <p v-else-if="status === 'unconfigured'" class="form-alert form-alert--info">
+                <Info :size="18" :stroke-width="1.9" aria-hidden="true" />
+                <span>
+                  <strong>{{ t('contact.form.unconfiguredTitle') }}.</strong>
+                  {{ t('contact.form.unconfigured') }}
+                  <a class="form-alert__link" :href="`mailto:${contactDetails.email}`">{{ contactDetails.email }}</a>
+                </span>
+              </p>
+
+              <button
+                type="submit"
+                class="btn btn--primary btn--block contact-form__submit"
+                :disabled="status === 'sending'"
+              >
+                <LoaderCircle
+                  v-if="status === 'sending'"
+                  class="contact-form__spinner"
+                  :size="18"
+                  :stroke-width="2"
+                  aria-hidden="true"
+                />
+                <Send v-else :size="17" :stroke-width="1.9" aria-hidden="true" />
+                {{ status === 'sending' ? t('contact.form.sending') : t('contact.form.submit') }}
+              </button>
+            </form>
+          </Transition>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped lang="scss">
+@use '../assets/styles/abstracts' as *;
+
+.contact {
+  background:
+    radial-gradient(46% 48% at 6% 88%, var(--color-accent-soft) 0%, transparent 72%);
+}
+
+.contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+
+  @include respond(lg) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+// ── Left column: notice + channels ───────────────────────────────────────────
+.contact__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-block-end: 24px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.5;
+
+  svg {
+    flex: none;
+    margin-block-start: 2px;
+    color: var(--color-text-muted);
+  }
+}
+
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-block-size: 72px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+
+  @include focus-ring(3px);
+
+  @include hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+
+    .channel__arrow {
+      color: var(--color-accent);
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.channel__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.channel__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.channel__label {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.channel__value {
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.channel__arrow {
+  flex: none;
+  color: var(--color-text-muted);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-base);
+}
+
+// ── Right column: form card ──────────────────────────────────────────────────
+.contact__form-card {
+  padding: 24px;
+
+  @include respond(md) {
+    padding: 32px;
+  }
+}
+
+.contact-form__title {
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.contact-form__subtitle {
+  margin-block-start: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.contact-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-block-start: 24px;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-form__submit {
+  margin-block-start: 24px;
+}
+
+.contact-form__spinner {
+  animation: contact-spin 0.9s linear infinite;
+}
+
+@keyframes contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ── Alerts ───────────────────────────────────────────────────────────────────
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-block-start: 16px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  line-height: 1.55;
+
+  svg {
+    flex: none;
+    margin-block-start: 2px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  &--error {
+    border-color: var(--color-error-border);
+    background-color: var(--color-error-soft);
+    color: var(--color-error);
+  }
+
+  &--info {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
+  }
+}
+
+.form-alert__link {
+  border-radius: 4px;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  @include focus-ring(2px);
+}
+
+// ── Success state ────────────────────────────────────────────────────────────
+.form-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-block-size: 420px;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.form-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 60px;
+  block-size: 60px;
+  margin-block-end: 20px;
+  border-radius: 50%;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.form-state__title {
+  font-size: 1.5rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.form-state__text {
+  margin-block-start: 8px;
+  max-inline-size: 46ch;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.form-state__button {
+  margin-block-start: 24px;
+}
+
+// ── Transitions ──────────────────────────────────────────────────────────────
+.form-state-enter-active,
+.form-state-leave-active {
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.form-state-enter-from,
+.form-state-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+// ── Reduced motion ───────────────────────────────────────────────────────────
+@include reduced-motion {
+  .channel {
+    transition: none;
+
+    &:hover {
+      transform: none;
+
+      .channel__arrow {
+        transform: none;
+      }
+    }
+  }
+
+  .channel__arrow {
+    transition: none;
+  }
+
+  .contact-form__spinner {
+    animation: none;
+  }
+}
+</style>

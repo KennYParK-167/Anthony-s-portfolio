@@ -1,0 +1,132 @@
+@use '../abstracts' as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Buttons — 8px radius, visible hover + focus states, 44–48px touch targets
+// ─────────────────────────────────────────────────────────────────────────────
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+
+  @include focus-ring(3px);
+
+  // Slightly enlarged hit area: the 2px hover lift can never move the button
+  // out from under a pointer resting near its edge (no hover flicker).
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &[disabled],
+  &[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &__icon {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    transition: transform var(--transition-base);
+  }
+
+  // Primary: accent fill, high-contrast label.
+  &--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    box-shadow: var(--shadow-accent);
+
+    @include hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  // Secondary: quiet surface button with a thin border.
+  &--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+    box-shadow: var(--shadow-xs);
+
+    @include hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+  }
+
+  // Ghost: text-only button for tertiary actions.
+  &--ghost {
+    background-color: transparent;
+    color: var(--color-text);
+
+    @include hover {
+      background-color: var(--color-surface-muted);
+      color: var(--color-accent);
+    }
+  }
+
+  &--sm {
+    min-block-size: 44px;
+    padding-inline: 16px;
+    font-size: 0.875rem;
+  }
+
+  &--block {
+    inline-size: 100%;
+  }
+
+  @include hover {
+    .btn__icon--shift {
+      transform: translateX(3px);
+    }
+  }
+}
+
+@include reduced-motion {
+  .btn {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+
+    .btn__icon,
+    .btn__icon--shift {
+      transition: none;
+    }
+
+    &:hover .btn__icon--shift {
+      transform: none;
+    }
+  }
+}

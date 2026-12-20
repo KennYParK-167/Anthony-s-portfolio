@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO (French defaults, updated at runtime when switching language) -->
+    <title>Anthony S. — Développeur web junior &amp; Designer UI/UX</title>
+    <meta
+      name="description"
+      content="Portfolio de RINDRANIRINA Anthony Stephano, développeur web junior et designer UI/UX basé à Madagascar. Découvrez ses projets, compétences et son parcours."
+    />
+    <meta name="author" content="RINDRANIRINA Anthony Stephano" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f8faf9" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!--
+      Open Graph / social previews.
+      TODO: replace "https://your-site.workers.dev" with your final Cloudflare
+      Workers URL (e.g. https://anthony-s-portfolio.<subdomain>.workers.dev or
+      your custom domain). Runtime JS keeps og:url / og:image in sync with the
+      real domain, but crawlers that do not run JS read the values below.
+    -->
+    <link rel="canonical" href="https://your-site.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anthony S. — Portfolio" />
+    <meta property="og:title" content="Anthony S. — Développeur web junior &amp; Designer UI/UX" />
+    <meta
+      property="og:description"
+      content="Portfolio de RINDRANIRINA Anthony Stephano, développeur web junior et designer UI/UX basé à Madagascar. Découvrez ses projets, compétences et son parcours."
+    />
+    <meta property="og:url" content="https://your-site.workers.dev/" />
+    <meta property="og:image" content="https://your-site.workers.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anthony S. — Développeur web junior &amp; Designer UI/UX" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Anthony S. — Développeur web junior &amp; Designer UI/UX" />
+    <meta
+      name="twitter:description"
+      content="Portfolio de RINDRANIRINA Anthony Stephano, développeur web junior et designer UI/UX basé à Madagascar. Découvrez ses projets, compétences et son parcours."
+    />
+    <meta name="twitter:image" content="https://your-site.workers.dev/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Anthony S. — Développeur web junior &amp; Designer UI/UX" />
+
+    <!--
+      Anti-flash bootstrap: applies the saved (or system) theme and language
+      before the first paint. Keep the localStorage keys in sync with
+      src/composables/useTheme.js and src/composables/useLocale.js.
+    -->
+    <script>
+      ;(function () {
+        try {
+          var THEME_KEY = 'anthony-theme'
+          var LOCALE_KEY = 'anthony-locale'
+          var root = document.documentElement
+          var storedTheme = localStorage.getItem(THEME_KEY)
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : prefersDark ? 'dark' : 'light'
+          root.dataset.theme = theme
+          root.style.colorScheme = theme
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0a100f' : '#f8faf9')
+          var storedLocale = localStorage.getItem(LOCALE_KEY)
+          if (storedLocale === 'fr' || storedLocale === 'en') root.lang = storedLocale
+        } catch (error) {
+          /* localStorage or matchMedia unavailable: fall back to French + light theme */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif; text-align: center">
+        Ce portfolio a besoin de JavaScript pour s'afficher. Vous pouvez me contacter à
+        <a href="mailto:anthonylockj@gmail.com">anthonylockj@gmail.com</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

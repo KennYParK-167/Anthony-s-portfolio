@@ -1,0 +1,131 @@
+@use '../abstracts' as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Theme tokens — light is the default, [data-theme='dark'] overrides them.
+// Components only consume these custom properties, so adding a theme is easy.
+// ─────────────────────────────────────────────────────────────────────────────
+:root {
+  color-scheme: light;
+
+  // Surfaces & text
+  --color-bg: #{$bg-light};
+  --color-bg-subtle: #{$bg-subtle-light};
+  --color-surface: #{$surface-light};
+  --color-surface-muted: #{$surface-muted-light};
+  --color-text: #{$text-light};
+  --color-text-muted: #{$text-muted-light};
+  --color-placeholder: #{$placeholder-light};
+  --color-border: #{$border-light};
+  --color-border-strong: #{$border-strong-light};
+
+  // Accent
+  --color-accent: #{$accent};
+  --color-accent-hover: #{$accent-hover};
+  --color-accent-soft: #{$accent-soft};
+  --color-accent-contrast: #ffffff;
+  --color-selection-bg: #{$accent};
+  --color-selection-text: #ffffff;
+
+  // Feedback
+  --color-error: #{$error-light};
+  --color-error-soft: #fef3f2;
+  --color-error-border: #fecdca;
+  --color-success: #{$success-light};
+  --color-success-soft: #ecfdf3;
+  --color-success-border: #abefc6;
+
+  // Header & focus
+  --color-header-bg: rgba(248, 250, 249, 0.82);
+  --color-backdrop: rgba(16, 32, 29, 0.32);
+  --color-focus: #{$accent};
+  --color-grid-line: rgba(15, 118, 110, 0.08);
+
+  // Elevation
+  --shadow-xs: 0 1px 2px rgba(16, 32, 29, 0.05);
+  --shadow-card: 0 1px 2px rgba(16, 32, 29, 0.04), 0 10px 28px -18px rgba(16, 32, 29, 0.16);
+  --shadow-card-hover: 0 2px 4px rgba(16, 32, 29, 0.05), 0 24px 44px -22px rgba(16, 32, 29, 0.26);
+  --shadow-header: 0 1px 0 rgba(16, 32, 29, 0.06), 0 12px 28px -24px rgba(16, 32, 29, 0.3);
+  --shadow-accent: 0 12px 26px -14px rgba(15, 118, 110, 0.65);
+  --illustration-shadow: rgba(16, 32, 29, 0.16);
+
+  // Typography
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+
+  // Layout — spacing in multiples of 8px
+  --container-max: #{$container-max};
+  --gutter: #{$gutter-mobile};
+  --header-height: #{$header-height-mobile};
+  --section-space: clamp(4.5rem, 9vw, 8rem); // 72px → 128px
+  --space-1: 0.5rem; //  8px
+  --space-2: 1rem; // 16px
+  --space-3: 1.5rem; // 24px
+  --space-4: 2rem; // 32px
+  --space-5: 3rem; // 48px
+  --space-6: 4rem; // 64px
+  --space-7: 6rem; // 96px
+  --space-8: 8rem; // 128px
+
+  // Radii
+  --radius-xs: #{$radius-xs};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+  --radius-pill: #{$radius-pill};
+
+  // Motion
+  --ease-out: #{$ease-out};
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+
+  @include respond(md) {
+    --gutter: #{$gutter-desktop};
+    --header-height: #{$header-height-desktop};
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  // Surfaces & text
+  --color-bg: #{$bg-dark};
+  --color-bg-subtle: #{$bg-subtle-dark};
+  --color-surface: #{$surface-dark};
+  --color-surface-muted: #{$surface-muted-dark};
+  --color-text: #{$text-dark};
+  --color-text-muted: #{$text-muted-dark};
+  --color-placeholder: #{$placeholder-dark};
+  --color-border: #{$border-dark};
+  --color-border-strong: #{$border-strong-dark};
+
+  // Accent
+  --color-accent: #{$accent-dark};
+  --color-accent-hover: #{$accent-dark-hover};
+  --color-accent-soft: rgba(94, 234, 212, 0.1);
+  --color-accent-contrast: #{$accent-dark-contrast};
+  --color-selection-bg: #{$accent-dark};
+  --color-selection-text: #{$accent-dark-contrast};
+
+  // Feedback
+  --color-error: #{$error-dark};
+  --color-error-soft: rgba(253, 162, 155, 0.1);
+  --color-error-border: rgba(253, 162, 155, 0.32);
+  --color-success: #{$success-dark};
+  --color-success-soft: rgba(108, 233, 166, 0.1);
+  --color-success-border: rgba(108, 233, 166, 0.3);
+
+  // Header & focus
+  --color-header-bg: rgba(10, 16, 15, 0.82);
+  --color-backdrop: rgba(0, 0, 0, 0.55);
+  --color-focus: #{$accent-dark};
+  --color-grid-line: rgba(94, 234, 212, 0.08);
+
+  // Elevation
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 30px -20px rgba(0, 0, 0, 0.7);
+  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.32), 0 26px 46px -24px rgba(0, 0, 0, 0.85);
+  --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px -22px rgba(0, 0, 0, 0.9);
+  --shadow-accent: 0 12px 26px -14px rgba(94, 234, 212, 0.38);
+  --illustration-shadow: rgba(0, 0, 0, 0.5);
+}

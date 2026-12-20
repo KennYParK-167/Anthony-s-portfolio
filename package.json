@@ -1,0 +1,34 @@
+{
+  "name": "anthony-s-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Personal portfolio of RINDRANIRINA Anthony Stephano — Junior Web Developer & UI/UX Designer.",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "capture": "node scripts/capture.mjs",
+    "generate:og": "node scripts/generate-og.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "preview:worker": "npm run build && wrangler dev"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@lucide/vue": "^1.94.0",
+    "simple-icons": "^16.41.0",
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.5.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "playwright": "^1.66.1",
+    "sass": "^1.109.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}

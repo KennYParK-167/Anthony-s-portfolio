@@ -1,0 +1,53 @@
+@use '../abstracts' as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Badges — simple labels for skills and project stacks (no percentages / bars)
+// ─────────────────────────────────────────────────────────────────────────────
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  line-height: 1.25;
+  white-space: nowrap;
+
+  &__icon {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  // Accent-tinted badge (status, highlights).
+  &--accent {
+    border-color: transparent;
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  // Compact squared badge for technology names.
+  &--tech {
+    min-block-size: 30px;
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  // Clearly marked placeholder for content still to be filled in.
+  &--placeholder {
+    border-style: dashed;
+    border-color: var(--color-border-strong);
+    background-color: transparent;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+}

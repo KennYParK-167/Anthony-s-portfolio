@@ -1,0 +1,6 @@
+@use '../abstracts' as *;
+
+// Shared card surface: thin border + very soft shadow.
+.card {
+  @include card-surface();
+}

@@ -1,0 +1,64 @@
+@use '../abstracts' as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Typography & accessibility helpers
+// ─────────────────────────────────────────────────────────────────────────────
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-text);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 700;
+}
+
+// Screen-reader-only text (labels, "(new tab)" hints, etc.).
+.sr-only {
+  @include visually-hidden;
+}
+
+// "Skip to content" link — hidden until focused with the keyboard.
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: $z-skip-link;
+  padding: 12px 20px;
+  border-radius: $radius-sm;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-200%);
+  transition: transform $transition-fast;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+// Small uppercase label used above section titles.
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-accent);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}

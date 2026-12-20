@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "title": "Anthony S. — Développeur web junior & Designer UI/UX",
+    "description": "Portfolio de RINDRANIRINA Anthony Stephano, développeur web junior et designer UI/UX basé à Madagascar. Découvrez ses projets, compétences et son parcours.",
+    "ogImageAlt": "Anthony S. — Développeur web junior & Designer UI/UX"
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu principal",
+    "newTab": "s’ouvre dans un nouvel onglet"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "logoLabel": "Anthony S. — Accueil",
+    "home": "Accueil",
+    "about": "À propos",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "journey": "Parcours",
+    "contact": "Contact",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation",
+    "mobileLabel": "Navigation mobile"
+  },
+  "theme": {
+    "toDark": "Activer le mode sombre",
+    "toLight": "Activer le mode clair"
+  },
+  "lang": {
+    "label": "Choisir la langue",
+    "fr": "Français",
+    "en": "English",
+    "frShort": "FR",
+    "enShort": "EN"
+  },
+  "socials": {
+    "label": "Réseaux sociaux",
+    "github": "Profil GitHub d’Anthony S.",
+    "instagram": "Profil Instagram d’Anthony S.",
+    "whatsapp": "Contacter Anthony S. sur WhatsApp",
+    "email": "Envoyer un e-mail à Anthony S."
+  },
+  "hero": {
+    "greeting": "Bonjour, je suis",
+    "surname": "RINDRANIRINA",
+    "name": "Anthony Stephano",
+    "role": "Développeur web junior & Designer UI/UX",
+    "tagline": "Avançons ensemble dans le nouveau monde.",
+    "location": "Madagascar",
+    "ctaProjects": "Voir mes projets",
+    "ctaContact": "Me contacter",
+    "illustrationAlt": "Illustration abstraite mêlant une fenêtre d’éditeur de code et des éléments de design UI/UX dans des tons bleu-vert"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Concevoir avec soin, coder avec envie.",
+    "bio": "Passionné par le développement web et mobile, j’aime autant concevoir des interfaces épurées et simples que les coder. Étudiant en deuxième année de génie logiciel et développeur autodidacte, j’apprends en construisant de vrais projets et en explorant de nouveaux outils.",
+    "factsLabel": "En bref",
+    "facts": {
+      "location": {
+        "label": "Localisation",
+        "value": "Madagascar"
+      },
+      "education": {
+        "label": "Formation",
+        "value": "Licence 2 (L2) en Génie logiciel"
+      },
+      "selfTaught": {
+        "label": "Autodidacte",
+        "value": "Développement web, mobile et design UI/UX"
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Projets",
+    "title": "Des idées devenues réalité.",
+    "lead": "Cinq projets personnels, appris en les construisant : pour le web, pour le mobile et comme outils utiles.",
+    "count": "{count} projets",
+    "techLabel": "Technologies utilisées",
+    "techPlaceholder": "Stack à compléter",
+    "demo": "Démo",
+    "code": "Code",
+    "demoAria": "Voir la démo de {project} (s’ouvre dans un nouvel onglet)",
+    "codeAria": "Voir le code de {project} sur GitHub (s’ouvre dans un nouvel onglet)",
+    "fallbackLabel": "Aperçu du projet indisponible",
+    "items": {
+      "portfolio": {
+        "title": "Portfolio (première version)",
+        "description": "Mon tout premier portfolio.",
+        "alt": "Capture d’écran du site Portfolio, première version"
+      },
+      "roddotxgram": {
+        "title": "RoddotXGram",
+        "description": "Une plateforme communautaire pour étudier et échanger.",
+        "alt": "Capture d’écran du site RoddotXGram"
+      },
+      "remind-task": {
+        "title": "Remind Task",
+        "description": "Une application mobile de gestion de tâches.",
+        "alt": "Capture d’écran du site Remind Task"
+      },
+      "raha-raha": {
+        "title": "Raha-Raha",
+        "description": "Une application complète de gestion de tâches en ligne, développée avec Symfony.",
+        "alt": "Capture d’écran du site Raha-Raha"
+      },
+      "linux-app": {
+        "title": "Linux App",
+        "description": "Un dépôt de logiciels Linux utiles.",
+        "alt": "Capture d’écran de la page GitHub du dépôt Linux App",
+        "placeholderAlt": "Illustration de remplacement pour le projet Linux App : nom du projet et icône de terminal Linux"
+      }
+    }
+  },
+  "skills": {
+    "eyebrow": "Compétences",
+    "title": "Une boîte à outils en construction.",
+    "lead": "Des badges simples, sans pourcentages : les outils que j’utilise aujourd’hui pour apprendre et créer.",
+    "groups": {
+      "development": {
+        "title": "Développement",
+        "description": "Construire des interfaces et des applications, du frontend au backend."
+      },
+      "design": {
+        "title": "Design",
+        "description": "Concevoir des interfaces claires, simples et agréables à utiliser."
+      }
+    },
+    "items": {
+      "frontend": "Frontend",
+      "backend": "Backend (avec assistance IA)",
+      "figma": "Figma",
+      "penpot": "Penpot"
+    },
+    "other": {
+      "title": "Autres outils",
+      "description": "Cette liste s’enrichit au fil de mes apprentissages.",
+      "empty": "À compléter"
+    }
+  },
+  "journey": {
+    "eyebrow": "Parcours",
+    "title": "Apprendre en continu.",
+    "lead": "Deux fils conducteurs : mes études et ma curiosité.",
+    "timelineLabel": "Frise chronologique du parcours",
+    "items": {
+      "degree": {
+        "status": "En cours",
+        "title": "Licence 2 (L2) en Génie logiciel",
+        "description": "Deuxième année de licence en génie logiciel."
+      },
+      "selfTaught": {
+        "status": "En continu",
+        "title": "Autodidacte en développement web, mobile et design UI/UX",
+        "description": "J’apprends en construisant de vrais projets et en explorant de nouveaux outils."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Engageons la conversation.",
+    "lead": "Une question, une idée de collaboration ou simplement l’envie d’échanger ? Ma boîte de réception est ouverte.",
+    "availability": "Ouvert aux échanges et aux collaborations futures",
+    "channelsLabel": "Coordonnées",
+    "channels": {
+      "email": {
+        "label": "E-mail"
+      },
+      "whatsapp": {
+        "label": "WhatsApp"
+      },
+      "instagram": {
+        "label": "Instagram"
+      },
+      "github": {
+        "label": "GitHub"
+      }
+    },
+    "form": {
+      "title": "Envoyer un message",
+      "subtitle": "Les champs marqués d’un astérisque (*) sont obligatoires.",
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "email": "E-mail",
+      "emailPlaceholder": "vous{'@'}exemple.com",
+      "message": "Message",
+      "messagePlaceholder": "Bonjour Anthony, je souhaitais vous parler de…",
+      "required": "obligatoire",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours…",
+      "successTitle": "Message envoyé !",
+      "success": "Merci, votre message a bien été transmis. Je vous répondrai dès que possible.",
+      "sendAnother": "Envoyer un autre message",
+      "errorTitle": "Message non envoyé",
+      "error": "Votre message n’a pas pu être envoyé. Réessayez ou écrivez-moi directement à anthonylockj{'@'}gmail.com.",
+      "unconfiguredTitle": "Formulaire non connecté",
+      "unconfigured": "Ce formulaire n’est pas encore relié à un service d’envoi. En attendant, écrivez-moi directement par e-mail.",
+      "errors": {
+        "name": "Merci d’indiquer votre nom.",
+        "email": "Merci d’indiquer une adresse e-mail valide.",
+        "message": "Merci d’écrire un message d’au moins 10 caractères."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Avançons ensemble dans le nouveau monde.",
+    "rights": "Tous droits réservés.",
+    "builtWith": "Conçu et développé par Anthony S.",
+    "backToTop": "Haut de page"
+  }
+}

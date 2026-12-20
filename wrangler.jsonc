@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers configuration — https://developers.cloudflare.com/workers/wrangler/configuration/
+  // Static-assets-only Worker: `npm run deploy` builds the Vite site into ./dist and uploads it.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "anthony-s-portfolio",
+  // Keep this date up to date (YYYY-MM-DD) when you upgrade Wrangler.
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    // Serve /index.html for unknown paths (same behaviour as an SPA rewrite).
+    "not_found_handling": "single-page-application"
+  }
+}
