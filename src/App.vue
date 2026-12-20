@@ -4,7 +4,9 @@
  * Hero → About → Projects → Skills → Journey → Contact.
  * Navbar and Footer wrap <main>.
  */
+import { onBeforeUnmount, onMounted } from 'vue'
 import { useLocale } from '@/composables/useLocale'
+import { initSmoothScroll } from '@/motion/smoothScroll'
 
 import Navbar from '@/components/Navbar.vue'
 import Hero from '@/components/Hero.vue'
@@ -17,6 +19,16 @@ import Footer from '@/components/Footer.vue'
 
 // Keeps <html lang>, SEO meta tags and localStorage in sync with vue-i18n.
 useLocale()
+
+// Fluid wheel scrolling (Lenis + ScrollTrigger); skipped under reduced motion.
+let disposeSmoothScroll = null
+onMounted(() => {
+  disposeSmoothScroll = initSmoothScroll()
+})
+onBeforeUnmount(() => {
+  disposeSmoothScroll?.()
+  disposeSmoothScroll = null
+})
 </script>
 
 <template>

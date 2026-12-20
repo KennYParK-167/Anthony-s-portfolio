@@ -14,6 +14,7 @@ import { ArrowRight, Menu, X } from '@lucide/vue'
 import LangSwitch from './LangSwitch.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import { useGsap } from '@/motion/useGsap'
+import { scrollToSection, startSmoothScroll, stopSmoothScroll } from '@/motion/smoothScroll'
 
 const { t } = useI18n()
 
@@ -105,6 +106,7 @@ function closeMenu({ restoreFocus = false } = {}) {
   // Unlock scrolling synchronously so a link click can start its smooth scroll
   // right away (the watcher below only locks + moves focus when opening).
   document.body.style.overflow = ''
+  startSmoothScroll()
 
   if (restoreFocus) {
     nextTick(() => menuToggle.value?.focus())
@@ -128,13 +130,9 @@ function handleNavClick(id, event) {
   // cancel the browser's native smooth scroll mid-flight. Drive it ourselves
   // once scrolling has been unlocked.
   event.preventDefault()
-  const target = document.getElementById(id)
-  if (!target) return
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   window.requestAnimationFrame(() => {
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    scrollToSection(id)
     try {
       window.history.pushState(null, '', `#${id}`)
     } catch {
@@ -155,6 +153,7 @@ watch(isMenuOpen, async (open) => {
   if (!open) return
 
   document.body.style.overflow = 'hidden'
+  stopSmoothScroll()
   await nextTick()
   menuPanel.value?.querySelector('a')?.focus()
 })
@@ -171,6 +170,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
   window.removeEventListener('keydown', handleKeydown)
   document.body.style.overflow = ''
+  startSmoothScroll()
 })
 </script>
 

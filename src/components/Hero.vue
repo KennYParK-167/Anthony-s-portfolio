@@ -1,151 +1,405 @@
 <script setup>
 /**
- * Hero — purely typographic editorial opening: meta row, greeting, oversized
- * name revealed word by word, role, tagline, two calls to action, location +
- * socials and a scroll cue. No image: the layout is driven by type, hairlines
- * and asymmetric columns.
+ * Hero — purely typographic opening with a cinematic scroll transition.
  *
- * Motion: staggered GSAP timeline on mount (with a pop on the CTAs) and a
- * gentle scrubbed drift of the title/lower block while scrolling away.
- * Skipped for prefers-reduced-motion.
+ * - Opens in an inverted palette while motion is allowed: in light mode the
+ *   surface is ink and the type is off-white; in dark mode it is the reverse
+ *   (paper surface, ink type).
+ * - The stage is pinned; scrolling fades the editorial copy away and zooms the
+ *   oversized name into the final "o" of "Stephano" until its counter fills
+ *   the viewport. Meanwhile the palette crossfades back to the visitor's
+ *   normal theme, so the next section continues seamlessly.
+ * - Under prefers-reduced-motion the pin, zoom and inverted intro are skipped:
+ *   the hero stays in the normal theme and every element is immediately visible.
  */
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowDown, ArrowRight, Mail, MapPin } from '@lucide/vue'
 
 import SocialLinks from './SocialLinks.vue'
-import SplitText from './SplitText.vue'
+import { prefersReducedMotion } from '@/motion/gsap'
 import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
 const root = ref(null)
+const pinEl = ref(null)
+const nameEl = ref(null)
+
+// Inverted intro palette while motion is allowed (skipped under reduced motion).
+const introActive = ref(!prefersReducedMotion())
+
+// Split the name into words and letters so the final "o" can be targeted by
+// the zoom. The heading still reads exactly "Anthony Stephano".
+const nameWords = computed(() => {
+  const words = t('hero.name')
+    .split(/\s+/)
+    .filter(Boolean)
+
+  let targetWord = -1
+  let targetChar = -1
+
+  words.forEach((word, wordIndex) => {
+    const index = word.toLowerCase().lastIndexOf('o')
+    if (index !== -1) {
+      targetWord = wordIndex
+      targetChar = index
+    }
+  })
+
+  return words.map((word, wordIndex) => ({
+    key: `${wordIndex}-${word}`,
+    isLast: wordIndex === words.length - 1,
+    chars: Array.from(word).map((char, charIndex) => ({
+      char,
+      key: `${charIndex}-${char}`,
+      isTarget: wordIndex === targetWord && charIndex === targetChar,
+    })),
+  }))
+})
+
+// Palette endpoints for the scroll-driven crossfade (kept in sync with
+// src/assets/styles/abstracts/_variables.scss).
+const PALETTES = {
+  intro: {
+    light: { bg: [11, 11, 10], text: [244, 241, 232] }, // ink palette
+    dark: { bg: [242, 239, 231], text: [13, 13, 12] }, // paper (light) palette
+  },
+  normal: {
+    light: { bg: [242, 239, 231], text: [13, 13, 12] }, // paper (light)
+    dark: { bg: [18, 18, 17], text: [242, 239, 231] }, // charcoal (dark)
+  },
+}
+
+const mixChannel = (from, to, t) => Math.round(from + (to - from) * t)
+const mixColor = (from, to, t) =>
+  `rgb(${mixChannel(from[0], to[0], t)}, ${mixChannel(from[1], to[1], t)}, ${mixChannel(from[2], to[2], t)})`
 
 useGsap(root, ({ gsap, root }) => {
   const topbar = root.querySelector('.hero__topbar')
   const greeting = root.querySelector('.hero__greeting')
   const surname = root.querySelector('.hero__surname')
-  const title = root.querySelector('.hero__title')
+  const name = nameEl.value
+  const chars = root.querySelectorAll('.hero__char')
   const lower = root.querySelector('.hero__lower')
   const role = root.querySelector('.hero__role')
   const tagline = root.querySelector('.hero__tagline')
   const actions = root.querySelectorAll('.hero__actions .btn')
   const metaItems = root.querySelectorAll('.hero__meta > *, .hero__scroll')
 
+  /* ── Mount entrance: staggered typographic reveal ─────────────────────── */
   gsap.set([topbar, greeting], { opacity: 0, y: 18 })
   gsap.set(surname, { opacity: 0, letterSpacing: '0.5em' })
+  gsap.set(chars, { opacity: 0, yPercent: 112, rotate: 5 })
   gsap.set(role, { opacity: 0, y: 24 })
   gsap.set(tagline, { opacity: 0, x: 22 })
   gsap.set(actions, { opacity: 0, y: 16, scale: 0.86 })
   gsap.set(metaItems, { opacity: 0, y: 12 })
 
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
+  const intro = gsap.timeline({ defaults: { ease: 'expo.out', force3D: false }, delay: 0.1 })
 
-  tl.to(topbar, { opacity: 1, y: 0, duration: 0.8 })
+  intro
+    .to(topbar, { opacity: 1, y: 0, duration: 0.8 })
     .to(greeting, { opacity: 1, y: 0, duration: 0.8 }, 0.12)
     .to(surname, { opacity: 1, letterSpacing: '0.24em', duration: 1.15 }, 0.2)
-    .to(role, { opacity: 1, y: 0, duration: 0.9 }, 0.38)
-    .to(tagline, { opacity: 1, x: 0, duration: 0.9 }, 0.46)
+    .to(
+      chars,
+      { opacity: 1, yPercent: 0, rotate: 0, duration: 1.25, stagger: 0.035 },
+      0.16,
+    )
+    .to(role, { opacity: 1, y: 0, duration: 0.9 }, 0.4)
+    .to(tagline, { opacity: 1, x: 0, duration: 0.9 }, 0.48)
     .to(
       actions,
       { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.8)', stagger: 0.09 },
-      0.54,
+      0.56,
     )
-    .to(metaItems, { opacity: 1, y: 0, duration: 0.65, stagger: 0.05 }, 0.68)
+    .to(metaItems, { opacity: 1, y: 0, duration: 0.65, stagger: 0.05 }, 0.7)
 
-  // Scroll away: the name drifts up slightly faster than the lower block.
-  gsap.to(title, {
-    yPercent: -9,
-    ease: 'none',
-    scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
+  /* ── Pinned zoom into the final "o" ───────────────────────────────────── */
+  const pin = pinEl.value
+  const oChar = name?.querySelector('[data-hero-o]')
+
+  // If the name ever has no "o" to zoom into, keep the normal theme instead
+  // of staying on the inverted intro palette.
+  if (!pin || !name || !oChar) {
+    introActive.value = false
+    return
+  }
+
+  const mm = gsap.matchMedia()
+
+  // Very short viewports (e.g. phones in landscape) keep the hero in the
+  // normal theme without pinning/zooming, so nothing gets clipped.
+  mm.add('(min-height: 560px)', () => {
+    // Layout offsets are unaffected by transforms and scroll position, so they
+    // stay reliable when ScrollTrigger refreshes mid-pin or the viewport resizes.
+    const offsetWithin = (element, ancestor) => {
+      let x = 0
+      let y = 0
+      let node = element
+      while (node && node !== ancestor) {
+        x += node.offsetLeft
+        y += node.offsetTop
+        node = node.offsetParent
+      }
+      return { x, y }
+    }
+
+    // Ratios of the counter (inner hole) of Inter Tight ExtraBold "o", in em.
+    // Measured from the actual glyph so the zoom lands precisely inside it.
+    const O_COUNTER = { width: 0.197, height: 0.298 }
+
+    const measureCanvas = document.createElement('canvas')
+    const measureCtx = measureCanvas.getContext('2d')
+
+    // Ink centre of the "o" inside its inline-block span (not the line box:
+    // lowercase letters sit lower than the box centre with line-height < 1).
+    const glyphCenter = () => {
+      const cs = getComputedStyle(oChar)
+      const fontSize = Number.parseFloat(cs.fontSize)
+      const lineHeight = Number.parseFloat(cs.lineHeight)
+      const fallback = { x: oChar.offsetWidth / 2, y: oChar.offsetHeight / 2, fontSize }
+
+      if (!measureCtx) return fallback
+
+      measureCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${fontSize}px ${cs.fontFamily}`
+      const m = measureCtx.measureText(oChar.textContent)
+      const ascent = m.fontBoundingBoxAscent ?? fontSize * 0.97
+      const descent = m.fontBoundingBoxDescent ?? fontSize * 0.24
+      const inkAscent = m.actualBoundingBoxAscent ?? fontSize * 0.56
+      const inkDescent = m.actualBoundingBoxDescent ?? fontSize * 0.02
+      const x = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2
+      const baseline = (lineHeight - (ascent + descent)) / 2 + ascent
+      const y = baseline + (inkDescent - inkAscent) / 2
+
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return fallback
+
+      return { x, y, fontSize }
+    }
+
+    const metrics = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const glyph = glyphCenter()
+      const namePos = offsetWithin(name, pin)
+      const oPos = offsetWithin(oChar, pin)
+      const ox = oPos.x + glyph.x
+      const oy = oPos.y + glyph.y
+      const ocx = ox - namePos.x
+      const ocy = oy - namePos.y
+
+      // Scale so the elliptical counter covers the whole viewport (with 6%
+      // margin): (vw / 2a)^2 + (vh / 2b)^2 <= 1.
+      const a = (O_COUNTER.width * glyph.fontSize) / 2
+      const b = (O_COUNTER.height * glyph.fontSize) / 2
+      const scale = Math.max(2, 1.06 * Math.hypot(vw / 2 / a, vh / 2 / b))
+
+      return {
+        transformOrigin: `${ocx}px ${ocy}px`,
+        x: vw / 2 - ox,
+        y: vh / 2 - oy,
+        scale,
+      }
+    }
+
+    /* Palette crossfade: 0 = inverted intro, 1 = normal theme of the page. */
+    const PALETTE_FROM = 0.56 / 0.96
+    let paletteT = 0
+    const heroSection = root
+
+    const applyPalette = (value) => {
+      paletteT = Math.min(1, Math.max(0, value))
+
+      if (paletteT <= 0) {
+        heroSection.style.removeProperty('--color-bg')
+        heroSection.style.removeProperty('--color-text')
+        return
+      }
+
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+      heroSection.style.setProperty(
+        '--color-bg',
+        mixColor(PALETTES.intro[theme].bg, PALETTES.normal[theme].bg, paletteT),
+      )
+      heroSection.style.setProperty(
+        '--color-text',
+        mixColor(PALETTES.intro[theme].text, PALETTES.normal[theme].text, paletteT),
+      )
+    }
+
+    // Driving the palette from the raw scroll progress (not the scrubbed
+    // timeline) keeps it exact at the bounds: at the very top the CSS intro
+    // palette applies immediately, and the footer of the pin is exactly the
+    // normal theme of the page.
+    const paletteFromProgress = (progress) =>
+      applyPalette((progress - PALETTE_FROM) / (1 - PALETTE_FROM))
+
+    // Keep the palette in sync if the visitor toggles the theme mid-zoom.
+    const themeObserver = new MutationObserver(() => applyPalette(paletteT))
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+
+    const fadeTargets = [
+      topbar,
+      greeting,
+      surname,
+      lower,
+      root.querySelector('.hero__meta-row'),
+    ].filter(Boolean)
+
+    const scrollTl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: pin,
+        pin: true,
+        start: 'top top',
+        end: () => `+=${Math.round(window.innerHeight * 1.75)}`,
+        scrub: 0.9,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => paletteFromProgress(self.progress),
+        onRefresh: (self) => paletteFromProgress(self.progress),
+      },
+    })
+
+    // 1. Fade the editorial copy out while the name starts to grow.
+    scrollTl.to(
+      fadeTargets,
+      { opacity: 0, y: -26, duration: 0.26, stagger: 0.025, ease: 'power1.in' },
+      0.03,
+    )
+
+    // 2. Zoom into the "o": scale around the letter, then centre it.
+    scrollTl.to(
+      name,
+      {
+        scale: () => metrics().scale,
+        x: () => metrics().x,
+        y: () => metrics().y,
+        transformOrigin: () => metrics().transformOrigin,
+        duration: 0.8,
+        ease: 'power2.in',
+        // Keep the transform 2D so the browser re-rasterises the glyph at every
+        // scale (stays crisp instead of upscaling a cached texture).
+        force3D: false,
+      },
+      0.16,
+    )
+
+    return () => {
+      themeObserver.disconnect()
+      heroSection.style.removeProperty('--color-bg')
+      heroSection.style.removeProperty('--color-text')
+    }
   })
-  gsap.to(lower, {
-    y: -26,
-    ease: 'none',
-    scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
-  })
+
+  return () => mm.revert()
 })
 </script>
 
 <template>
-  <section id="home" ref="root" class="hero" data-tone="ink" aria-labelledby="hero-title">
-    <div class="container hero__inner">
-      <div class="hero__topbar">
-        <p class="hero__topbar-label">
-          <span class="hero__dot" aria-hidden="true"></span>
-          {{ t('hero.presentation') }}
-        </p>
-        <p class="hero__topbar-year">{{ year }}</p>
-      </div>
-
-      <div class="hero__content">
-        <p class="hero__greeting">{{ t('hero.greeting') }}</p>
-
-        <h1 id="hero-title" class="hero__title">
-          <span class="hero__surname">{{ t('hero.surname') }}</span>
-          <SplitText
-            class="hero__name"
-            tag="span"
-            mode="mount"
-            :text="t('hero.name')"
-            :delay="0.12"
-            :stagger="0.09"
-            :duration="1.25"
-          />
-        </h1>
-      </div>
-
-      <div class="hero__lower">
-        <div class="hero__intro">
-          <p class="hero__role">{{ t('hero.role') }}</p>
-          <p class="hero__tagline">{{ t('hero.tagline') }}</p>
-        </div>
-
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#projects">
-            {{ t('hero.ctaProjects') }}
-            <ArrowRight class="btn__icon btn__icon--shift" :size="18" :stroke-width="2" aria-hidden="true" />
-          </a>
-
-          <a class="btn btn--secondary" href="#contact">
-            {{ t('hero.ctaContact') }}
-            <Mail class="btn__icon" :size="18" :stroke-width="1.9" aria-hidden="true" />
-          </a>
-
-          <!--
-            ──────────────────────────────────────────────────────────────────
-            CV / RÉSUMÉ — commented placeholder (no résumé exists yet)
-            ──────────────────────────────────────────────────────────────────
-            No "Download CV" button is displayed for now. When your PDF is ready:
-              1. Save it as /public/cv/anthony-s-cv.pdf
-              2. Add a `ctaCv` key to `hero` in both locale files, e.g.
-                 FR: "Télécharger mon CV" — EN: "Download my CV"
-              3. Uncomment the link below:
-
-            <a class="btn btn--secondary" href="/cv/anthony-s-cv.pdf" download>
-              {{ t('hero.ctaCv') }}
-            </a>
-          -->
-        </div>
-      </div>
-
-      <div class="hero__meta-row">
-        <div class="hero__meta">
-          <p class="hero__location">
-            <MapPin :size="16" :stroke-width="2" aria-hidden="true" />
-            <span>{{ t('hero.location') }}</span>
+  <section
+    id="home"
+    ref="root"
+    class="hero"
+    :class="{ 'is-intro': introActive }"
+    aria-labelledby="hero-title"
+  >
+    <div ref="pinEl" class="hero__pin">
+      <div class="container hero__inner">
+        <div class="hero__topbar">
+          <p class="hero__topbar-label">
+            <span class="hero__dot" aria-hidden="true"></span>
+            {{ t('hero.presentation') }}
           </p>
-
-          <span class="hero__meta-divider" aria-hidden="true"></span>
-
-          <SocialLinks />
+          <p class="hero__topbar-year">{{ year }}</p>
         </div>
 
-        <a class="hero__scroll" href="#about">
-          <span class="hero__scroll-label">{{ t('hero.scroll') }}</span>
-          <span class="hero__scroll-line" aria-hidden="true"></span>
-          <ArrowDown class="hero__scroll-icon" :size="16" :stroke-width="2" aria-hidden="true" />
-        </a>
+        <div class="hero__content">
+          <p class="hero__greeting">{{ t('hero.greeting') }}</p>
+
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__surname">{{ t('hero.surname') }}</span>{{ ' ' }}<span
+              ref="nameEl"
+              class="hero__name"
+            >
+              <template v-for="word in nameWords" :key="word.key">
+                <span class="hero__word">
+                  <span
+                    v-for="ch in word.chars"
+                    :key="ch.key"
+                    class="hero__char"
+                    :class="{ 'hero__char--o': ch.isTarget }"
+                    :data-hero-o="ch.isTarget ? '' : undefined"
+                    >{{ ch.char }}</span
+                  >
+                </span>
+                <template v-if="!word.isLast">{{ ' ' }}</template>
+              </template>
+            </span>
+          </h1>
+        </div>
+
+        <div class="hero__lower">
+          <div class="hero__intro">
+            <p class="hero__role">{{ t('hero.role') }}</p>
+            <p class="hero__tagline">{{ t('hero.tagline') }}</p>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">
+              {{ t('hero.ctaProjects') }}
+              <ArrowRight
+                class="btn__icon btn__icon--shift"
+                :size="18"
+                :stroke-width="2"
+                aria-hidden="true"
+              />
+            </a>
+
+            <a class="btn btn--secondary" href="#contact">
+              {{ t('hero.ctaContact') }}
+              <Mail class="btn__icon" :size="18" :stroke-width="1.9" aria-hidden="true" />
+            </a>
+
+            <!--
+              ──────────────────────────────────────────────────────────────────
+              CV / RÉSUMÉ — commented placeholder (no résumé exists yet)
+              ──────────────────────────────────────────────────────────────────
+              No "Download CV" button is displayed for now. When your PDF is ready:
+                1. Save it as /public/cv/anthony-s-cv.pdf
+                2. Add a `ctaCv` key to `hero` in both locale files, e.g.
+                   FR: "Télécharger mon CV" — EN: "Download my CV"
+                3. Uncomment the link below:
+
+              <a class="btn btn--secondary" href="/cv/anthony-s-cv.pdf" download>
+                {{ t('hero.ctaCv') }}
+              </a>
+            -->
+          </div>
+        </div>
+
+        <div class="hero__meta-row">
+          <div class="hero__meta">
+            <p class="hero__location">
+              <MapPin :size="16" :stroke-width="2" aria-hidden="true" />
+              <span>{{ t('hero.location') }}</span>
+            </p>
+
+            <span class="hero__meta-divider" aria-hidden="true"></span>
+
+            <SocialLinks />
+          </div>
+
+          <a class="hero__scroll" href="#about">
+            <span class="hero__scroll-label">{{ t('hero.scroll') }}</span>
+            <span class="hero__scroll-line" aria-hidden="true"></span>
+            <ArrowDown class="hero__scroll-icon" :size="16" :stroke-width="2" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -156,19 +410,78 @@ useGsap(root, ({ gsap, root }) => {
 
 .hero {
   position: relative;
-  overflow: clip;
-  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3.5rem, 7vw, 6rem);
+  // Sits directly under the sticky header (whose height is reserved inside
+  // the stage) so the pinned hero can fill the whole viewport behind it.
+  margin-block-start: calc(-1 * var(--header-height));
   background-color: var(--color-bg);
   color: var(--color-text);
+}
 
-  @include respond(lg) {
-    padding-block: clamp(2rem, 3vw, 2.75rem) clamp(4rem, 6vw, 5.5rem);
+// Inverted opening palette (only while motion is allowed and the stage can
+// fit the viewport). The stage then crossfades back to the normal theme tokens
+// via inline custom properties. Short viewports skip the effect entirely.
+@media (min-height: 560px) {
+  .hero.is-intro {
+    color-scheme: dark;
+
+    --color-bg: #{$ink-bg};
+    --color-bg-subtle: #{$ink-bg-subtle};
+    --color-surface: #{$ink-surface};
+    --color-surface-muted: #{$ink-surface-muted};
+    --color-text: #{$ink-text};
+    --color-text-muted: #{$ink-text-muted};
+    --color-placeholder: #{$ink-placeholder};
+    --color-border: #{$ink-border};
+    --color-border-strong: #{$ink-border-strong};
+    --color-accent: #{$accent-dark};
+    --color-accent-hover: #{$accent-dark-hover};
+    --color-accent-soft: rgba(94, 234, 212, 0.12);
+    --color-accent-contrast: #{$accent-dark-contrast};
+    --color-focus: #{$accent-dark};
+    --color-selection-bg: #{$accent-dark};
+    --color-selection-text: #{$accent-dark-contrast};
+  }
+
+  // Dark mode starts on the light paper palette (white surface, black letter).
+  :root[data-theme='dark'] .hero.is-intro {
+    color-scheme: light;
+
+    --color-bg: #{$paper-bg};
+    --color-bg-subtle: #{$paper-bg-subtle};
+    --color-surface: #{$paper-surface};
+    --color-surface-muted: #{$paper-surface-muted};
+    --color-text: #{$paper-text};
+    --color-text-muted: #{$paper-text-muted};
+    --color-placeholder: #{$paper-placeholder};
+    --color-border: #{$paper-border};
+    --color-border-strong: #{$paper-border-strong};
+    --color-accent: #{$accent};
+    --color-accent-hover: #{$accent-hover};
+    --color-accent-soft: #{$accent-soft};
+    --color-accent-contrast: #ffffff;
+    --color-focus: #{$accent};
+    --color-selection-bg: #{$accent};
+    --color-selection-text: #ffffff;
   }
 }
 
-.hero__inner {
+.hero__pin {
+  position: relative;
   display: flex;
   flex-direction: column;
+  min-block-size: 100svh;
+  padding-block: calc(var(--header-height) + clamp(0.25rem, 1.2vw, 1rem))
+    clamp(0.875rem, 2.5svh, 2rem);
+  overflow: clip;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.hero__inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
 }
 
 // ── Top meta row ─────────────────────────────────────────────────────────────
@@ -177,7 +490,7 @@ useGsap(root, ({ gsap, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-block: 14px 18px;
+  padding-block: clamp(0.4rem, 1.4svh, 0.875rem) clamp(0.5rem, 1.8svh, 1.125rem);
   border-block-end: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: 0.75rem;
@@ -209,14 +522,14 @@ useGsap(root, ({ gsap, root }) => {
 
 // ── Greeting + name ──────────────────────────────────────────────────────────
 .hero__content {
-  padding-block-start: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(0.75rem, 2.2svh, 2rem) clamp(0.5rem, 1.8svh, 1.75rem);
 }
 
 .hero__greeting {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-block-end: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin-block-end: clamp(0.4rem, 1.3svh, 1rem);
   color: var(--color-accent);
   font-size: 0.8125rem;
   font-weight: 650;
@@ -238,7 +551,7 @@ useGsap(root, ({ gsap, root }) => {
 
 .hero__surname {
   display: block;
-  margin-block-end: clamp(0.5rem, 1vw, 0.85rem);
+  margin-block-end: clamp(0.35rem, 1.1svh, 0.85rem);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
@@ -249,23 +562,36 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 // Oversized editorial name: "Anthony" / "Stephano" stack almost edge to edge.
+// Its height is capped by svh so the pinned stage always fits the viewport.
 .hero__name {
+  position: relative;
   display: block;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 17.6vw, 16rem);
+  font-size: clamp(3.1rem, min(17.6vw, 23svh), 15rem);
   font-weight: 800;
   line-height: 0.84;
   letter-spacing: -0.06em;
+  transform-origin: 50% 50%;
+}
+
+.hero__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero__char {
+  display: inline-block;
+  transform-origin: 50% 100%;
 }
 
 // ── Lower block: role + tagline on the left, CTAs on the right ───────────────
 .hero__lower {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  margin-block-start: clamp(2rem, 4vw, 3.25rem);
-  padding-block-start: clamp(1.25rem, 2.5vw, 2rem);
+  gap: clamp(12px, 2.4svh, 24px);
+  margin-block-start: auto;
+  padding-block-start: clamp(0.6rem, 2svh, 1.75rem);
   border-block-start: 1px solid var(--color-border);
 
   @include respond(lg) {
@@ -278,7 +604,7 @@ useGsap(root, ({ gsap, root }) => {
 .hero__intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px 32px;
+  gap: clamp(6px, 1.4svh, 14px) 32px;
 
   @include respond(md) {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -290,7 +616,7 @@ useGsap(root, ({ gsap, root }) => {
   max-inline-size: 22ch;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 1rem + 1.15vw, 2.125rem);
+  font-size: clamp(1.25rem, 1rem + 1.15vw, 2.125rem);
   font-weight: 650;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -300,8 +626,8 @@ useGsap(root, ({ gsap, root }) => {
 .hero__tagline {
   max-inline-size: 34ch;
   color: var(--color-text-muted);
-  font-size: clamp(1rem, 0.96rem + 0.3vw, 1.1875rem);
-  line-height: 1.55;
+  font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -323,9 +649,9 @@ useGsap(root, ({ gsap, root }) => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
-  padding-block-start: 20px;
+  gap: 12px 24px;
+  margin-block-start: clamp(0.6rem, 2svh, 2rem);
+  padding-block-start: clamp(0.6rem, 1.8svh, 1.25rem);
   border-block-start: 1px solid var(--color-border);
 }
 
@@ -333,7 +659,7 @@ useGsap(root, ({ gsap, root }) => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 12px 16px;
 }
 
 .hero__location {
@@ -375,6 +701,11 @@ useGsap(root, ({ gsap, root }) => {
   @include hover {
     color: var(--color-text);
   }
+
+  // Phones: keep the stage compact by dropping the scroll cue.
+  @include respond-below(md) {
+    display: none;
+  }
 }
 
 .hero__scroll-line {
@@ -408,6 +739,66 @@ useGsap(root, ({ gsap, root }) => {
 @include reduced-motion {
   .hero__scroll-icon {
     animation: none;
+  }
+}
+
+// Compact spacing on short portrait screens (e.g. 320×568) so the whole hero
+// still fits inside the pinned 100svh stage.
+@media (max-height: 620px) {
+  .hero__topbar {
+    padding-block: 0.25rem 0.35rem;
+  }
+
+  .hero__content {
+    padding-block: 0.4rem;
+  }
+
+  .hero__greeting {
+    margin-block-end: 0.3rem;
+  }
+
+  .hero__surname {
+    margin-block-end: 0.25rem;
+  }
+
+  .hero__lower {
+    gap: 8px;
+    padding-block-start: 0.4rem;
+  }
+
+  .hero__intro {
+    gap: 3px 24px;
+  }
+
+  .hero__role {
+    font-size: 1.1rem;
+  }
+
+  .hero__tagline {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .hero__actions {
+    gap: 8px 12px;
+  }
+
+  .hero__meta-row {
+    gap: 8px 16px;
+    margin-block-start: 0.4rem;
+    padding-block-start: 0.5rem;
+  }
+
+  .hero__meta {
+    gap: 8px 10px;
+  }
+
+  .hero__meta-divider {
+    block-size: 20px;
+  }
+
+  .hero__location {
+    font-size: 0.8125rem;
   }
 }
 </style>
