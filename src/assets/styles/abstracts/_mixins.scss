@@ -66,12 +66,11 @@
   border: 0 !important;
 }
 
-// Shared surface treatment: thin border, very soft shadow, soft radius.
+// Shared surface treatment: thin hairline border, crisp corners, no elevation.
 @mixin card-surface($radius: $radius-lg) {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: $radius;
-  box-shadow: var(--shadow-card);
 }
 
 // Truncate text on a single line.

@@ -66,10 +66,10 @@ defineProps({
   inline-size: 56px;
   block-size: 56px;
   margin-block-end: 4px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   background-color: var(--color-accent);
   color: var(--color-accent-contrast);
-  box-shadow: var(--shadow-accent);
+  box-shadow: none;
 }
 
 .project-fallback__name {

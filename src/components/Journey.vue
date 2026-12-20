@@ -21,8 +21,13 @@ const timelineItems = [
 ]
 
 useGsap(root, ({ gsap, root }) => {
-  root.querySelectorAll('.timeline__item').forEach((row) => {
+  root.querySelectorAll('.timeline__item').forEach((row, rowIndex) => {
     const rule = row.querySelector('.timeline__rule')
+    const metaItems = row.querySelectorAll('.timeline__index, .timeline__marker, .timeline__status')
+    const title = row.querySelector('.timeline__title')
+    const description = row.querySelector('.timeline__description')
+    const arrow = row.querySelector('.timeline__arrow')
+    const dir = rowIndex % 2 === 0 ? -1 : 1
 
     if (rule) {
       gsap.fromTo(
@@ -37,14 +42,51 @@ useGsap(root, ({ gsap, root }) => {
       )
     }
 
-    gsap.from(row.querySelectorAll('.timeline__meta, .timeline__card, .timeline__arrow'), {
-      y: 46,
+    gsap.from(metaItems, {
+      y: 20,
       opacity: 0,
-      duration: 0.95,
-      ease: 'expo.out',
-      stagger: 0.08,
-      scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+      duration: 0.7,
+      ease: 'power3.out',
+      stagger: 0.07,
+      scrollTrigger: { trigger: row, start: 'top 86%', once: true },
     })
+
+    if (title) {
+      gsap.fromTo(
+        title,
+        { clipPath: 'inset(0 0 100% 0)', y: 26 },
+        {
+          clipPath: 'inset(0 0 0% 0)',
+          y: 0,
+          duration: 1,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+        },
+      )
+    }
+
+    if (description) {
+      gsap.from(description, {
+        x: dir * 26,
+        opacity: 0,
+        duration: 0.85,
+        delay: 0.14,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+      })
+    }
+
+    if (arrow) {
+      gsap.from(arrow, {
+        scale: 0.4,
+        rotate: -45,
+        opacity: 0,
+        duration: 0.7,
+        delay: 0.2,
+        ease: 'back.out(2)',
+        scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+      })
+    }
   })
 })
 </script>
@@ -166,7 +208,7 @@ useGsap(root, ({ gsap, root }) => {
   inline-size: 42px;
   block-size: 42px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   color: var(--color-accent);
 }
 

@@ -72,7 +72,7 @@ const items = computed(() => {
   inline-size: 44px;
   block-size: 44px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   background-color: transparent;
   color: var(--color-text-muted);
   transition:

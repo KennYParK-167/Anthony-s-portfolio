@@ -1,6 +1,6 @@
 <script setup>
 /**
- * LangSwitch — compact FR / EN segmented pill control.
+ * LangSwitch — compact FR / EN segmented control with crisp corners.
  * Changes the vue-i18n locale; useLocale() (App.vue) persists it and updates
  * <html lang> + SEO meta tags. French is the default language.
  */
@@ -48,7 +48,7 @@ function setLocale(code) {
   block-size: 44px;
   padding: 3px;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background-color: transparent;
 }
 
@@ -59,7 +59,7 @@ function setLocale(code) {
   min-inline-size: 36px;
   block-size: 36px;
   padding-inline: 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   color: var(--color-text-muted);
   font-size: 0.75rem;
   font-weight: 700;

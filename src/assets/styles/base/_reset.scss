@@ -20,6 +20,7 @@ html {
   // Keep anchor targets clear of the sticky header.
   scroll-padding-top: calc(var(--header-height) + 16px);
   background-color: var(--color-bg);
+  overflow-x: clip;
 
   @include reduced-motion {
     scroll-behavior: auto;

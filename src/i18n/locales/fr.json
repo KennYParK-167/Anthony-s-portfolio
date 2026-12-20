@@ -49,8 +49,7 @@
     "tagline": "Avançons ensemble dans le nouveau monde.",
     "location": "Madagascar",
     "ctaProjects": "Voir mes projets",
-    "ctaContact": "Me contacter",
-    "illustrationAlt": "Illustration abstraite mêlant une fenêtre d’éditeur de code et des éléments de design UI/UX dans des tons bleu-vert"
+    "ctaContact": "Me contacter"
   },
   "about": {
     "eyebrow": "À propos",
@@ -78,8 +77,10 @@
     "lead": "Cinq projets personnels, appris en les construisant : pour le web, pour le mobile et comme outils utiles.",
     "count": "{count} projets",
     "indexLabel": "Index des projets",
+    "scrollHint": "Défilez pour parcourir",
     "indexAria": "Index des projets",
-    "goTo": "Voir le projet {project}",
+    "prev": "Projet précédent",
+    "next": "Projet suivant",
     "techLabel": "Technologies utilisées",
     "techPlaceholder": "Stack à compléter",
     "demo": "Démo",

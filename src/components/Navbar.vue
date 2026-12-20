@@ -307,7 +307,7 @@ onBeforeUnmount(() => {
 
 .navbar__logo {
   flex: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: 1.25rem;

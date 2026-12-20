@@ -17,29 +17,98 @@ const { t } = useI18n()
 const root = ref(null)
 
 useGsap(root, ({ gsap, root }) => {
-  const blocks = root.querySelectorAll('.skill-group, .skill-other')
-
-  blocks.forEach((block) => {
-    gsap.from(block, {
-      y: 46,
-      opacity: 0,
-      duration: 0.95,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: block, start: 'top 86%', once: true },
-    })
-  })
-
+  // Each group: title lifts out of a mask, icon snaps in, badges pop one by one.
   root.querySelectorAll('.skill-group').forEach((group) => {
-    gsap.from(group.querySelectorAll('.skill-badge'), {
-      y: 20,
-      opacity: 0,
-      scale: 0.9,
-      duration: 0.65,
-      ease: 'back.out(1.6)',
-      stagger: 0.07,
-      scrollTrigger: { trigger: group, start: 'top 78%', once: true },
-    })
+    const trigger = { trigger: group, start: 'top 84%', once: true }
+    const icon = group.querySelector('.skill-group__icon')
+    const title = group.querySelector('.skill-group__title')
+    const description = group.querySelector('.skill-group__description')
+    const index = group.querySelector('.skill-group__index')
+
+    if (index) {
+      gsap.from(index, {
+        x: -14,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power2.out',
+        scrollTrigger: trigger,
+      })
+    }
+
+    if (icon) {
+      gsap.from(icon, {
+        scale: 0.35,
+        rotate: -90,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'back.out(1.8)',
+        scrollTrigger: trigger,
+      })
+    }
+
+    if (title) {
+      gsap.fromTo(
+        title,
+        { clipPath: 'inset(0 0 100% 0)', y: 22 },
+        {
+          clipPath: 'inset(0 0 0% 0)',
+          y: 0,
+          duration: 0.95,
+          ease: 'expo.out',
+          scrollTrigger: trigger,
+        },
+      )
+    }
+
+    if (description) {
+      gsap.from(description, {
+        x: -20,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.14,
+        ease: 'power3.out',
+        scrollTrigger: trigger,
+      })
+    }
+
+    const badges = group.querySelectorAll('.skill-badge')
+    if (badges.length) {
+      gsap.from(badges, {
+        y: 18,
+        opacity: 0,
+        scale: 0.55,
+        rotate: (i) => (i % 2 === 0 ? -3 : 3),
+        duration: 0.65,
+        ease: 'back.out(2.2)',
+        stagger: 0.08,
+        scrollTrigger: { trigger: group.querySelector('.skill-group__badges'), start: 'top 88%', once: true },
+      })
+    }
   })
+
+  // "Other tools" strip: heading slides in, placeholder badge pops.
+  const other = root.querySelector('.skill-other')
+  if (other) {
+    const trigger = { trigger: other, start: 'top 88%', once: true }
+
+    gsap.from(other.querySelector('.skill-other__heading'), {
+      x: -28,
+      opacity: 0,
+      duration: 0.85,
+      ease: 'power3.out',
+      scrollTrigger: trigger,
+    })
+
+    gsap.from(other.querySelectorAll('.badge'), {
+      scale: 0.6,
+      y: 10,
+      opacity: 0,
+      duration: 0.55,
+      ease: 'back.out(2)',
+      stagger: 0.08,
+      scrollTrigger: trigger,
+    })
+  }
 })
 </script>
 
@@ -190,7 +259,7 @@ useGsap(root, ({ gsap, root }) => {
   inline-size: 46px;
   block-size: 46px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   color: var(--color-accent);
 }
 
@@ -247,7 +316,7 @@ useGsap(root, ({ gsap, root }) => {
   }
 }
 
-// ── "Other tools" strip (dashed = extensible / placeholder) ───────────────────
+// ── "Other tools" strip (structural hairline strip, no floating card) ────────
 .skill-other {
   display: flex;
   flex-wrap: wrap;
@@ -255,9 +324,8 @@ useGsap(root, ({ gsap, root }) => {
   justify-content: space-between;
   gap: 18px 28px;
   margin-block-start: clamp(0.5rem, 2vw, 1.5rem);
-  padding: clamp(20px, 3vw, 28px);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-xl);
+  padding-block: clamp(20px, 3vw, 28px);
+  border-block: 1px solid var(--color-border);
 }
 
 .skill-other__heading {
@@ -275,7 +343,7 @@ useGsap(root, ({ gsap, root }) => {
   inline-size: 44px;
   block-size: 44px;
   border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   color: var(--color-text-muted);
 }
 

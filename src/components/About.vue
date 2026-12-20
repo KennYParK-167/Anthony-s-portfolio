@@ -1,15 +1,23 @@
 <script setup>
 /**
  * About — editorial "Hello" spread: oversized heading, large bio statement on
- * the left and a numbered index of key facts on the right.
+ * the left whose words light up as you scroll, and a numbered index of key
+ * facts sliding in on the right.
  * All copy lives in src/i18n/locales/{fr,en}.json → about.*
  */
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookOpenCheck, GraduationCap, MapPin } from '@lucide/vue'
 
 import SectionHeading from './SectionHeading.vue'
+import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
+const root = ref(null)
+
+// Split the bio into words (keeping spaces) so each word can fade in on scroll.
+// textContent of .about__bio remains the exact approved sentence.
+const bioWords = computed(() => t('about.bio').split(/\s+/).filter(Boolean))
 
 // Labels and values are translated through about.facts.<id>.*
 const facts = [
@@ -17,10 +25,54 @@ const facts = [
   { id: 'education', icon: GraduationCap },
   { id: 'selfTaught', icon: BookOpenCheck },
 ]
+
+useGsap(root, ({ gsap, root }) => {
+  // Reading effect: words go from dim to full contrast while the bio scrolls.
+  const words = root.querySelectorAll('.about__word')
+
+  if (words.length) {
+    gsap.fromTo(
+      words,
+      { opacity: 0.16 },
+      {
+        opacity: 1,
+        ease: 'none',
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: root.querySelector('.about__bio'),
+          start: 'top 84%',
+          end: 'bottom 58%',
+          scrub: 0.6,
+        },
+      },
+    )
+  }
+
+  // Facts panel: title drops in, then rows slide from the right one by one.
+  const factsEl = root.querySelector('.about__facts')
+  if (factsEl) {
+    gsap.from(factsEl.querySelector('.about__facts-title'), {
+      y: 18,
+      opacity: 0,
+      duration: 0.7,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: factsEl, start: 'top 86%', once: true },
+    })
+
+    gsap.from(factsEl.querySelectorAll('.fact'), {
+      x: 34,
+      opacity: 0,
+      duration: 0.85,
+      ease: 'power3.out',
+      stagger: 0.11,
+      scrollTrigger: { trigger: factsEl.querySelector('.facts'), start: 'top 86%', once: true },
+    })
+  }
+})
 </script>
 
 <template>
-  <section id="about" class="section about" aria-labelledby="about-title">
+  <section id="about" ref="root" class="section about" aria-labelledby="about-title">
     <div class="container">
       <SectionHeading
         index="01"
@@ -30,15 +82,13 @@ const facts = [
       />
 
       <div class="about__grid">
-        <p v-reveal="{ y: 40 }" class="about__bio">
-          {{ t('about.bio') }}
+        <p class="about__bio">
+          <span v-for="(word, index) in bioWords" :key="`${index}-${word}`" class="about__word"
+            >{{ word }}{{ index < bioWords.length - 1 ? ' ' : '' }}</span
+          >
         </p>
 
-        <aside
-          v-reveal="{ delay: 140, y: 40 }"
-          class="about__facts"
-          :aria-label="t('about.factsLabel')"
-        >
+        <aside class="about__facts" :aria-label="t('about.factsLabel')">
           <h3 class="about__facts-title">{{ t('about.factsLabel') }}</h3>
 
           <ul class="facts" role="list">
@@ -149,10 +199,10 @@ const facts = [
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 32px;
-  block-size: 32px;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
+  inline-size: 34px;
+  block-size: 34px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
   color: var(--color-accent);
 }
 

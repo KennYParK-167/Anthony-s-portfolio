@@ -9,9 +9,8 @@
   color: var(--color-text);
 }
 
-// Elements whose tone changes their own background (hero, footer, media cards).
-[data-tone='ink'],
-[data-tone='cream'] {
+// Elements whose tone changes their own background (hero, projects rail, footer).
+[data-tone='ink'] {
   background-color: var(--color-bg);
   color: var(--color-text);
 }

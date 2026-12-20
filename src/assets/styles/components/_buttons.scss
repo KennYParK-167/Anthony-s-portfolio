@@ -1,8 +1,8 @@
 @use '../abstracts' as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Buttons — editorial pill buttons, monochrome by default (ink on paper,
-// paper on ink), teal accent on hover/focus. 50px touch targets.
+// Buttons — crisp monochrome editorial buttons (ink on paper, paper on ink),
+// teal accent on hover/focus. 50px touch targets, architectural 2px corners.
 // ─────────────────────────────────────────────────────────────────────────────
 .btn {
   position: relative;
@@ -11,9 +11,9 @@
   justify-content: center;
   gap: 10px;
   min-block-size: 50px;
-  padding: 0 26px;
+  padding: 0 24px;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1;
@@ -96,7 +96,7 @@
 
   &--sm {
     min-block-size: 44px;
-    padding-inline: 18px;
+    padding-inline: 16px;
     font-size: 0.875rem;
   }
 

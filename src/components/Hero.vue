@@ -1,17 +1,18 @@
 <script setup>
 /**
- * Hero — editorial opening slide: meta row, greeting, oversized name revealed
- * word by word, role, tagline, two calls to action, location + socials and the
- * original SVG illustration in a cream card that zooms in on load.
+ * Hero — purely typographic editorial opening: meta row, greeting, oversized
+ * name revealed word by word, role, tagline, two calls to action, location +
+ * socials and a scroll cue. No image: the layout is driven by type, hairlines
+ * and asymmetric columns.
  *
- * Motion: GSAP timeline on mount (zoom-in + rise) and a scrubbed parallax /
- * zoom-out while the hero scrolls away. Skipped for prefers-reduced-motion.
+ * Motion: staggered GSAP timeline on mount (with a pop on the CTAs) and a
+ * gentle scrubbed drift of the title/lower block while scrolling away.
+ * Skipped for prefers-reduced-motion.
  */
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowDown, ArrowRight, Mail, MapPin } from '@lucide/vue'
 
-import HeroIllustration from './HeroIllustration.vue'
 import SocialLinks from './SocialLinks.vue'
 import SplitText from './SplitText.vue'
 import { useGsap } from '@/motion/useGsap'
@@ -23,41 +24,43 @@ const root = ref(null)
 useGsap(root, ({ gsap, root }) => {
   const topbar = root.querySelector('.hero__topbar')
   const greeting = root.querySelector('.hero__greeting')
-  const intro = root.querySelectorAll('.hero__intro > *, .hero__meta')
-  const visual = root.querySelector('.hero__visual-frame')
-  const illustration = root.querySelector('.hero__illustration-wrap')
-  const cue = root.querySelector('.hero__scroll')
+  const surname = root.querySelector('.hero__surname')
+  const title = root.querySelector('.hero__title')
+  const lower = root.querySelector('.hero__lower')
+  const role = root.querySelector('.hero__role')
+  const tagline = root.querySelector('.hero__tagline')
+  const actions = root.querySelectorAll('.hero__actions .btn')
+  const metaItems = root.querySelectorAll('.hero__meta > *, .hero__scroll')
 
-  gsap.set([topbar, greeting, ...intro, cue], { opacity: 0, y: 26 })
-  gsap.set(visual, {
-    opacity: 0,
-    scale: 1.22,
-    rotate: 2.5,
-    clipPath: 'inset(12% round 72px)',
-  })
+  gsap.set([topbar, greeting], { opacity: 0, y: 18 })
+  gsap.set(surname, { opacity: 0, letterSpacing: '0.5em' })
+  gsap.set(role, { opacity: 0, y: 24 })
+  gsap.set(tagline, { opacity: 0, x: 22 })
+  gsap.set(actions, { opacity: 0, y: 16, scale: 0.86 })
+  gsap.set(metaItems, { opacity: 0, y: 12 })
 
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.12 })
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 })
 
-  tl.to(topbar, { opacity: 1, y: 0, duration: 0.9 })
-    .to(greeting, { opacity: 1, y: 0, duration: 0.9 }, 0.12)
-    .to(visual, {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      clipPath: 'inset(0% round 32px)',
-      duration: 1.55,
-    }, 0.18)
-    .to(intro, { opacity: 1, y: 0, duration: 0.95, stagger: 0.09 }, 0.42)
-    .to(cue, { opacity: 1, y: 0, duration: 0.8 }, 0.95)
+  tl.to(topbar, { opacity: 1, y: 0, duration: 0.8 })
+    .to(greeting, { opacity: 1, y: 0, duration: 0.8 }, 0.12)
+    .to(surname, { opacity: 1, letterSpacing: '0.24em', duration: 1.15 }, 0.2)
+    .to(role, { opacity: 1, y: 0, duration: 0.9 }, 0.38)
+    .to(tagline, { opacity: 1, x: 0, duration: 0.9 }, 0.46)
+    .to(
+      actions,
+      { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.8)', stagger: 0.09 },
+      0.54,
+    )
+    .to(metaItems, { opacity: 1, y: 0, duration: 0.65, stagger: 0.05 }, 0.68)
 
-  // Scroll away: the visual zooms out gently while the illustration drifts.
-  gsap.to(illustration, {
+  // Scroll away: the name drifts up slightly faster than the lower block.
+  gsap.to(title, {
     yPercent: -9,
     ease: 'none',
     scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
   })
-  gsap.to(visual, {
-    scale: 0.93,
+  gsap.to(lower, {
+    y: -26,
     ease: 'none',
     scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
   })
@@ -96,85 +99,53 @@ useGsap(root, ({ gsap, root }) => {
         <div class="hero__intro">
           <p class="hero__role">{{ t('hero.role') }}</p>
           <p class="hero__tagline">{{ t('hero.tagline') }}</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#projects">
-              {{ t('hero.ctaProjects') }}
-              <ArrowRight class="btn__icon btn__icon--shift" :size="18" :stroke-width="2" aria-hidden="true" />
-            </a>
-
-            <a class="btn btn--secondary" href="#contact">
-              {{ t('hero.ctaContact') }}
-              <Mail class="btn__icon" :size="18" :stroke-width="1.9" aria-hidden="true" />
-            </a>
-
-            <!--
-              ──────────────────────────────────────────────────────────────────
-              CV / RÉSUMÉ — commented placeholder (no résumé exists yet)
-              ──────────────────────────────────────────────────────────────────
-              No "Download CV" button is displayed for now. When your PDF is ready:
-                1. Save it as /public/cv/anthony-s-cv.pdf
-                2. Add a `ctaCv` key to `hero` in both locale files, e.g.
-                   FR: "Télécharger mon CV" — EN: "Download my CV"
-                3. Uncomment the link below:
-
-              <a class="btn btn--secondary" href="/cv/anthony-s-cv.pdf" download>
-                {{ t('hero.ctaCv') }}
-              </a>
-            -->
-          </div>
-
-          <div class="hero__meta">
-            <p class="hero__location">
-              <MapPin :size="16" :stroke-width="2" aria-hidden="true" />
-              <span>{{ t('hero.location') }}</span>
-            </p>
-
-            <span class="hero__meta-divider" aria-hidden="true"></span>
-
-            <SocialLinks />
-          </div>
         </div>
 
-        <div class="hero__visual">
-          <div class="hero__visual-frame" data-tone="cream">
-            <!--
-              ────────────────────────────────────────────────────────────────────
-              PROFILE PHOTO — placeholder (no photo provided yet)
-              ────────────────────────────────────────────────────────────────────
-              An original SVG illustration is shown for now. To swap in a photo:
-                1. Add your image to /public/images/ (e.g. anthony.webp, ~1000×1000px)
-                2. Replace the <div class="hero__illustration-wrap">…</div> block below with:
-
-                <img
-                  class="hero__photo"
-                  src="/images/anthony.webp"
-                  :alt="t('hero.photoAlt')"
-                  width="1000"
-                  height="1000"
-                  fetchpriority="high"
-                />
-
-                3. Add a `photoAlt` key to `hero` in both locale files.
-                4. Add this rule to the style block below:
-                   .hero__photo {
-                     inline-size: 100%;
-                     block-size: auto;
-                     aspect-ratio: 1;
-                     object-fit: cover;
-                   }
-            -->
-            <div class="hero__illustration-wrap">
-              <HeroIllustration :label="t('hero.illustrationAlt')" />
-            </div>
-          </div>
-
-          <a class="hero__scroll" href="#about">
-            <span class="hero__scroll-label">{{ t('hero.scroll') }}</span>
-            <span class="hero__scroll-line" aria-hidden="true"></span>
-            <ArrowDown class="hero__scroll-icon" :size="16" :stroke-width="2" aria-hidden="true" />
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">
+            {{ t('hero.ctaProjects') }}
+            <ArrowRight class="btn__icon btn__icon--shift" :size="18" :stroke-width="2" aria-hidden="true" />
           </a>
+
+          <a class="btn btn--secondary" href="#contact">
+            {{ t('hero.ctaContact') }}
+            <Mail class="btn__icon" :size="18" :stroke-width="1.9" aria-hidden="true" />
+          </a>
+
+          <!--
+            ──────────────────────────────────────────────────────────────────
+            CV / RÉSUMÉ — commented placeholder (no résumé exists yet)
+            ──────────────────────────────────────────────────────────────────
+            No "Download CV" button is displayed for now. When your PDF is ready:
+              1. Save it as /public/cv/anthony-s-cv.pdf
+              2. Add a `ctaCv` key to `hero` in both locale files, e.g.
+                 FR: "Télécharger mon CV" — EN: "Download my CV"
+              3. Uncomment the link below:
+
+            <a class="btn btn--secondary" href="/cv/anthony-s-cv.pdf" download>
+              {{ t('hero.ctaCv') }}
+            </a>
+          -->
         </div>
+      </div>
+
+      <div class="hero__meta-row">
+        <div class="hero__meta">
+          <p class="hero__location">
+            <MapPin :size="16" :stroke-width="2" aria-hidden="true" />
+            <span>{{ t('hero.location') }}</span>
+          </p>
+
+          <span class="hero__meta-divider" aria-hidden="true"></span>
+
+          <SocialLinks />
+        </div>
+
+        <a class="hero__scroll" href="#about">
+          <span class="hero__scroll-label">{{ t('hero.scroll') }}</span>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+          <ArrowDown class="hero__scroll-icon" :size="16" :stroke-width="2" aria-hidden="true" />
+        </a>
       </div>
     </div>
   </section>
@@ -186,12 +157,12 @@ useGsap(root, ({ gsap, root }) => {
 .hero {
   position: relative;
   overflow: clip;
-  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(4.5rem, 9vw, 7.5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3.5rem, 7vw, 6rem);
   background-color: var(--color-bg);
   color: var(--color-text);
 
   @include respond(lg) {
-    padding-block: clamp(2rem, 3vw, 2.75rem) clamp(4.5rem, 7vw, 6.5rem);
+    padding-block: clamp(2rem, 3vw, 2.75rem) clamp(4rem, 6vw, 5.5rem);
   }
 }
 
@@ -257,7 +228,6 @@ useGsap(root, ({ gsap, root }) => {
     content: '';
     inline-size: 28px;
     block-size: 2px;
-    border-radius: 2px;
     background-color: currentColor;
   }
 }
@@ -283,28 +253,41 @@ useGsap(root, ({ gsap, root }) => {
   display: block;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(3.25rem, 16.2vw, 14.5rem);
+  font-size: clamp(3.5rem, 17.6vw, 16rem);
   font-weight: 800;
   line-height: 0.84;
-  letter-spacing: -0.058em;
+  letter-spacing: -0.06em;
 }
 
-// ── Lower row: intro + visual ────────────────────────────────────────────────
+// ── Lower block: role + tagline on the left, CTAs on the right ───────────────
 .hero__lower {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 5vw, 3.5rem);
-  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+  gap: 24px;
+  margin-block-start: clamp(2rem, 4vw, 3.25rem);
+  padding-block-start: clamp(1.25rem, 2.5vw, 2rem);
+  border-block-start: 1px solid var(--color-border);
 
   @include respond(lg) {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
-    column-gap: clamp(2.5rem, 5vw, 5rem);
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+  }
+}
+
+.hero__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 32px;
+
+  @include respond(md) {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: end;
   }
 }
 
 .hero__role {
-  max-inline-size: 26ch;
+  max-inline-size: 22ch;
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 1rem + 1.15vw, 2.125rem);
@@ -315,18 +298,17 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .hero__tagline {
-  margin-block-start: 16px;
   max-inline-size: 34ch;
   color: var(--color-text-muted);
   font-size: clamp(1rem, 0.96rem + 0.3vw, 1.1875rem);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 16px;
-  margin-block-start: 28px;
+  gap: 12px 14px;
 
   @include respond-below(sm) {
     .btn {
@@ -335,12 +317,23 @@ useGsap(root, ({ gsap, root }) => {
   }
 }
 
+// ── Bottom meta row: location + socials, scroll cue ──────────────────────────
+.hero__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--color-border);
+}
+
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  margin-block-start: 28px;
 }
 
 .hero__location {
@@ -364,55 +357,10 @@ useGsap(root, ({ gsap, root }) => {
   background-color: var(--color-border-strong);
 }
 
-// ── Visual: cream card + original illustration ───────────────────────────────
-.hero__visual {
-  position: relative;
-  inline-size: 100%;
-  min-inline-size: 0;
-}
-
-.hero__visual-frame {
-  position: relative;
-  inline-size: 100%;
-  max-inline-size: 480px;
-  margin-inline: auto;
-  padding: clamp(12px, 1.8vw, 22px);
-  border-radius: var(--radius-2xl);
-  background-color: var(--color-bg);
-  box-shadow: 0 40px 80px -48px rgba(0, 0, 0, 0.8);
-  transform-origin: 60% 40%;
-
-  @include respond(lg) {
-    margin-inline: 0 auto;
-  }
-
-  // Cream card keeps the light "paper" palette from the theme tokens.
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(13, 13, 12, 0.08);
-    border-radius: inherit;
-    pointer-events: none;
-  }
-}
-
-.hero__illustration-wrap {
-  overflow: hidden;
-  border-radius: calc(var(--radius-2xl) - 8px);
-  aspect-ratio: 1 / 1;
-}
-
-.hero__illustration-wrap :deep(.hero-illustration) {
-  inline-size: 100%;
-  block-size: 100%;
-}
-
 .hero__scroll {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-block-start: 20px;
   min-block-size: 44px;
   color: var(--color-text-muted);
   font-size: 0.75rem;
@@ -426,13 +374,6 @@ useGsap(root, ({ gsap, root }) => {
 
   @include hover {
     color: var(--color-text);
-  }
-
-  @include respond(lg) {
-    display: flex;
-    justify-content: flex-end;
-    margin-inline-start: auto;
-    max-inline-size: 480px;
   }
 }
 
@@ -467,10 +408,6 @@ useGsap(root, ({ gsap, root }) => {
 @include reduced-motion {
   .hero__scroll-icon {
     animation: none;
-  }
-
-  .hero__visual-frame {
-    box-shadow: none;
   }
 }
 </style>

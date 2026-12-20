@@ -1,57 +1,209 @@
 <script setup>
 /**
- * Projects — editorial index (numbered hairline rows) + a staggered grid of
- * large rounded media cards. Screenshots zoom out from 1.28 → 1 while they
- * scroll through the viewport (GSAP ScrollTrigger scrub).
+ * Projects — horizontal editorial rail.
+ *
+ * - Desktop with motion (>= 1024px): the rail is pinned and translated
+ *   horizontally by ScrollTrigger while the visitor scrolls vertically; each
+ *   card pops in as it enters (containerAnimation triggers) and its screenshot
+ *   settles from a light zoom.
+ * - Mobile / tablet with motion: the same rail becomes a native horizontal
+ *   scroll-snap carousel with previous / next buttons.
+ * - Reduced motion or no JavaScript: a plain responsive grid, so every project
+ *   stays fully visible with no horizontal scrolling at all.
  */
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowUpRight } from '@lucide/vue'
+import { ArrowLeft, ArrowRight } from '@lucide/vue'
 
 import ProjectCard from './ProjectCard.vue'
 import SectionHeading from './SectionHeading.vue'
 import { projects } from '@/data/projects'
+import { prefersReducedMotion } from '@/motion/gsap'
 import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
 const root = ref(null)
+const currentEl = ref(null)
+const fillEl = ref(null)
 
+const pad = (value) => String(value).padStart(2, '0')
+
+/* ── Rail progress (used by the pinned scroll and the native carousel) ─────── */
+let viewportEl = null
+let scrollTicking = false
+
+function setProgress(value) {
+  const p = Math.min(1, Math.max(0, value))
+
+  if (fillEl.value) {
+    fillEl.value.style.transform = `scaleX(${Math.max(0.035, p)})`
+  }
+
+  if (currentEl.value) {
+    const index = Math.min(projects.length, Math.max(1, Math.round(p * (projects.length - 1)) + 1))
+    currentEl.value.textContent = pad(index)
+  }
+}
+
+function updateFromNativeScroll() {
+  if (!viewportEl) return
+  const max = viewportEl.scrollWidth - viewportEl.clientWidth
+  setProgress(max > 0 ? viewportEl.scrollLeft / max : 0)
+}
+
+function handleViewportScroll() {
+  if (scrollTicking) return
+  scrollTicking = true
+  window.requestAnimationFrame(() => {
+    updateFromNativeScroll()
+    scrollTicking = false
+  })
+}
+
+// Previous / next controls of the native carousel (mobile + tablet).
+function scrollRail(direction) {
+  if (!viewportEl) return
+  const panel = viewportEl.querySelector('.projects__panel')
+  const track = viewportEl.querySelector('.projects__track')
+  if (!panel || !track) return
+
+  const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
+
+  viewportEl.scrollBy({
+    left: direction * (panel.getBoundingClientRect().width + gap),
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+  })
+}
+
+onMounted(() => {
+  viewportEl = root.value?.querySelector('.projects__viewport') || null
+  viewportEl?.addEventListener('scroll', handleViewportScroll, { passive: true })
+  updateFromNativeScroll()
+})
+
+onBeforeUnmount(() => {
+  viewportEl?.removeEventListener('scroll', handleViewportScroll)
+})
+
+/* ── GSAP motion ───────────────────────────────────────────────────────────── */
 useGsap(root, ({ gsap, root }) => {
-  // Index rows rise one after another.
-  const rows = root.querySelectorAll('.projects__index-row')
-  gsap.from(rows, {
-    y: 28,
-    opacity: 0,
-    duration: 0.8,
-    ease: 'expo.out',
-    stagger: 0.06,
-    scrollTrigger: {
-      trigger: root.querySelector('.projects__index'),
-      start: 'top 86%',
-      once: true,
-    },
-  })
+  const pinEl = root.querySelector('.projects__pin')
+  const viewport = root.querySelector('.projects__viewport')
+  const track = root.querySelector('.projects__track')
+  const panels = [...root.querySelectorAll('.projects__panel')]
 
-  // Each screenshot zooms out as its card travels up the viewport.
-  root.querySelectorAll('.project-card__frame').forEach((frame) => {
-    const media = frame.closest('.project-card__media')
-    if (!media) return
+  if (!pinEl || !viewport || !track || !panels.length) return
 
-    gsap.fromTo(
-      frame,
-      { scale: 1.28 },
-      {
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: media,
-          start: 'top bottom',
-          end: 'center 42%',
-          scrub: true,
-        },
+  const mm = gsap.matchMedia()
+
+  // Desktop: pin the rail and scrub it horizontally.
+  mm.add('(min-width: 1024px)', () => {
+    root.classList.add('is-pinned')
+    viewport.removeAttribute('tabindex')
+
+    const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth)
+
+    setProgress(0)
+
+    const horizontal = gsap.to(track, {
+      x: () => -distance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: pinEl,
+        pin: true,
+        scrub: 0.8,
+        start: 'top top',
+        end: () => `+=${distance()}`,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate: (self) => setProgress(self.progress),
       },
-    )
+    })
+
+    // Pop-up entrance driven by the horizontal position of each card.
+    panels.forEach((panel, index) => {
+      const card = panel.querySelector('.project-card')
+      const frame = panel.querySelector('.project-card__frame')
+      if (!card) return
+
+      const tilt = index % 2 === 0 ? -2 : 2
+
+      gsap.fromTo(
+        card,
+        { scale: 0.84, y: 42, rotate: tilt, opacity: 0.2 },
+        {
+          scale: 1,
+          y: 0,
+          rotate: 0,
+          opacity: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: panel,
+            containerAnimation: horizontal,
+            start: 'left 98%',
+            end: 'left 62%',
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        },
+      )
+
+      if (frame) {
+        gsap.fromTo(
+          frame,
+          { scale: 1.14 },
+          {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: horizontal,
+              start: 'left 100%',
+              end: 'left 52%',
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          },
+        )
+      }
+    })
+
+    return () => {
+      root.classList.remove('is-pinned')
+      setProgress(0)
+    }
   })
+
+  // Mobile / tablet: native horizontal swipe + controls, cards pop in on arrival.
+  mm.add('(max-width: 1023px)', () => {
+    root.classList.add('is-carousel')
+    viewport.setAttribute('tabindex', '0')
+    updateFromNativeScroll()
+
+    panels.forEach((panel, index) => {
+      const card = panel.querySelector('.project-card')
+      if (!card) return
+
+      gsap.from(card, {
+        y: 54,
+        opacity: 0,
+        scale: 0.92,
+        rotate: index % 2 === 0 ? -1.5 : 1.5,
+        duration: 0.85,
+        delay: index * 0.06,
+        ease: 'back.out(1.5)',
+        scrollTrigger: { trigger: track, start: 'top 88%', once: true },
+      })
+    })
+
+    return () => {
+      root.classList.remove('is-carousel')
+      viewport.removeAttribute('tabindex')
+      updateFromNativeScroll()
+    }
+  })
+
+  return () => mm.revert()
 })
 </script>
 
@@ -71,41 +223,56 @@ useGsap(root, ({ gsap, root }) => {
         :lead="t('projects.lead')"
         title-id="projects-title"
       />
+    </div>
 
-      <!-- Numbered index: number left, project name right, hairline underline -->
-      <div class="projects__index">
-        <div class="projects__index-head">
-          <span class="projects__index-label">{{ t('projects.indexLabel') }}</span>
-          <span class="projects__count">{{ t('projects.count', { count: projects.length }) }}</span>
+    <div class="projects__pin">
+      <!-- Editorial rail header: index, count, hint + live progress -->
+      <div class="container projects__rail-meta">
+        <div class="projects__rail-left">
+          <span class="projects__rail-label">{{ t('projects.indexLabel') }}</span>
+          <span class="projects__rail-count">{{ t('projects.count', { count: projects.length }) }}</span>
         </div>
 
-        <ol class="projects__index-list" role="list" :aria-label="t('projects.indexAria')">
-          <li v-for="(project, index) in projects" :key="project.id" class="projects__index-row">
-            <a
-              class="projects__index-link"
-              :href="`#project-${project.id}`"
-              :aria-label="t('projects.goTo', { project: t(`projects.items.${project.id}.title`) })"
+        <div class="projects__rail-right">
+          <span class="projects__rail-hint">{{ t('projects.scrollHint') }}</span>
+          <span class="projects__rail-current" aria-hidden="true">
+            <span ref="currentEl">01</span>
+            <span class="projects__rail-total">/ {{ pad(projects.length) }}</span>
+          </span>
+        </div>
+
+        <div class="projects__rail-bottom">
+          <span class="projects__rail-line" aria-hidden="true">
+            <span ref="fillEl" class="projects__rail-fill"></span>
+          </span>
+
+          <div class="projects__rail-nav">
+            <button
+              type="button"
+              class="projects__nav-btn"
+              :aria-label="t('projects.prev')"
+              @click="scrollRail(-1)"
             >
-              <span class="projects__index-num" aria-hidden="true">
-                {{ String(index + 1).padStart(2, '0') }}
-              </span>
-              <span class="projects__index-name">{{ t(`projects.items.${project.id}.title`) }}</span>
-              <ArrowUpRight class="projects__index-arrow" :size="22" :stroke-width="1.7" aria-hidden="true" />
-            </a>
-          </li>
-        </ol>
+              <ArrowLeft :size="18" :stroke-width="1.8" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              class="projects__nav-btn"
+              :aria-label="t('projects.next')"
+              @click="scrollRail(1)"
+            >
+              <ArrowRight :size="18" :stroke-width="1.8" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Media cards -->
-      <div class="projects__grid">
-        <div
-          v-for="(project, index) in projects"
-          :key="project.id"
-          v-reveal="{ delay: project.wide ? 0 : (index % 2) * 90, y: 60 }"
-          class="projects__item"
-          :class="{ 'projects__item--wide': project.wide }"
-        >
-          <ProjectCard :project="project" :index="index" />
+      <!-- Rail viewport: pinned on desktop, native carousel on mobile, grid as fallback -->
+      <div class="projects__viewport" role="region" :aria-label="t('projects.indexAria')">
+        <div class="projects__track">
+          <div v-for="(project, index) in projects" :key="project.id" class="projects__panel">
+            <ProjectCard :project="project" :index="index" />
+          </div>
         </div>
       </div>
     </div>
@@ -118,95 +285,126 @@ useGsap(root, ({ gsap, root }) => {
 .projects {
   background-color: var(--color-bg);
   color: var(--color-text);
+
+  :deep(.section-heading) {
+    margin-block-end: clamp(2.5rem, 5vw, 4rem);
+  }
 }
 
-// ── Index ────────────────────────────────────────────────────────────────────
-.projects__index {
-  margin-block-end: clamp(3.5rem, 8vw, 7rem);
-  max-inline-size: 62rem;
+.projects__pin {
+  position: relative;
+  background-color: var(--color-bg);
 }
 
-.projects__index-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block-end: 12px;
+// ── Rail meta: index, count, hint + progress line ────────────────────────────
+.projects__rail-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
+  margin-block-end: clamp(1rem, 2vw, 1.5rem);
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
 }
 
-.projects__count {
-  flex: none;
+.projects__rail-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  min-inline-size: 0;
+}
+
+.projects__rail-label {
+  color: var(--color-text);
+}
+
+.projects__rail-count {
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--color-border-strong);
+}
+
+// Right-hand meta, progress line and nav are only shown when the rail is
+// actually interactive (carousel or pinned); the grid fallback stays calm.
+.projects__rail-right,
+.projects__rail-bottom,
+.projects__rail-nav {
+  display: none;
+}
+
+.projects__rail-current {
+  color: var(--color-text);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-.projects__index-list {
-  border-block-start: 1px solid var(--color-border);
+.projects__rail-total {
+  color: var(--color-text-muted);
 }
 
-.projects__index-row {
-  border-block-end: 1px solid var(--color-border);
+.projects__rail-line {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  display: block;
+  block-size: 1px;
+  overflow: hidden;
+  background-color: var(--color-border);
 }
 
-.projects__index-link {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+.projects__rail-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-color: var(--color-accent);
+  transform: scaleX(0.035);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.projects__nav-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-block-size: 56px;
-  padding-block: 10px;
-  border-radius: 4px;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: transparent;
   color: var(--color-text);
-  transition: color var(--transition-fast);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 
   @include focus-ring(3px);
 
   @include hover {
-    color: var(--color-accent);
-
-    .projects__index-arrow {
-      color: var(--color-accent);
-      transform: translate(3px, -3px);
-    }
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+    color: var(--color-bg);
   }
 }
 
-.projects__index-num {
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+// ── Fallback: responsive grid (reduced motion / no JS) ───────────────────────
+.projects__viewport {
+  position: relative;
 }
 
-.projects__index-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 0.95rem + 0.75vw, 1.875rem);
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-}
-
-.projects__index-arrow {
-  flex: none;
-  color: var(--color-text-muted);
-  transition:
-    color var(--transition-fast),
-    transform var(--transition-base);
-}
-
-// ── Grid ─────────────────────────────────────────────────────────────────────
-.projects__grid {
+.projects__track {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: clamp(3.5rem, 7vw, 6rem);
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+  inline-size: min(calc(100% - 2 * var(--gutter)), var(--container-max));
+  margin-inline: auto;
 
   @include respond(md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -214,22 +412,123 @@ useGsap(root, ({ gsap, root }) => {
   }
 }
 
-.projects__item {
-  display: flex;
+.projects__panel {
   min-inline-size: 0;
 }
 
-// Alternating vertical offset for an editorial, hand-placed rhythm.
-@include respond(lg) {
-  .projects__item:nth-child(even):not(.projects__item--wide) {
-    margin-block-start: clamp(2.5rem, 5vw, 5rem);
+// ── Interactive modes: show meta, progress line and rail controls ────────────
+.projects.is-carousel,
+.projects.is-pinned {
+  .projects__rail-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px 14px;
+    min-inline-size: 0;
+  }
+
+  .projects__rail-hint {
+    display: none;
+
+    @include respond(md) {
+      display: inline;
+    }
+  }
+
+  .projects__rail-bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 }
 
-// The 5th project (Linux App) spans both columns from tablet upwards.
-.projects__item--wide {
-  @include respond(md) {
-    grid-column: 1 / -1;
+// ── Mobile / tablet: native horizontal scroll-snap carousel ──────────────────
+.projects.is-carousel {
+  .projects__viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include focus-ring(3px);
+  }
+
+  .projects__track {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1rem, 3vw, 2rem);
+    inline-size: max-content;
+    margin-inline: 0;
+    padding-inline: var(--gutter);
+    padding-block: 6px 14px;
+  }
+
+  .projects__panel {
+    flex: none;
+    inline-size: min(82vw, 34rem);
+    scroll-snap-align: center;
+
+    @include respond(md) {
+      inline-size: min(62vw, 36rem);
+    }
+  }
+
+  .projects__rail-nav {
+    display: inline-flex;
+    flex: none;
+    gap: 6px;
+  }
+}
+
+// ── Desktop: pinned, scroll-scrubbed horizontal rail ─────────────────────────
+@include respond(lg) {
+  .projects.is-pinned .projects__pin {
+    display: flex;
+    flex-direction: column;
+    block-size: 100svh;
+    padding-block: calc(var(--header-height) + 14px) 18px;
+  }
+
+  .projects.is-pinned .projects__rail-meta {
+    flex: none;
+  }
+
+  .projects.is-pinned .projects__viewport {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-block-size: 0;
+    overflow: clip;
+  }
+
+  .projects.is-pinned .projects__track {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+    inline-size: max-content;
+    margin-inline: 0;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding-inline: max(var(--gutter), calc((100% - var(--container-max)) / 2));
+    padding-block: 0;
+  }
+
+  .projects.is-pinned .projects__panel {
+    flex: none;
+    inline-size: clamp(20rem, min(44vw, 60vh), 36rem);
+  }
+}
+
+@include reduced-motion {
+  .projects__rail-fill {
+    will-change: auto;
   }
 }
 </style>

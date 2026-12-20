@@ -37,12 +37,12 @@ strong {
   left: 12px;
   z-index: $z-skip-link;
   padding: 12px 22px;
-  border-radius: $radius-pill;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-xs);
   background-color: var(--color-accent);
   color: var(--color-accent-contrast);
   font-size: 0.9375rem;
   font-weight: 600;
-  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.5);
   transform: translateY(-200%);
   transition: transform $transition-fast;
 

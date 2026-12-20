@@ -49,8 +49,7 @@
     "tagline": "Let's move forward in the new world.",
     "location": "Madagascar",
     "ctaProjects": "View my projects",
-    "ctaContact": "Contact me",
-    "illustrationAlt": "Abstract illustration combining a code editor window with UI/UX design elements in teal tones"
+    "ctaContact": "Contact me"
   },
   "about": {
     "eyebrow": "About",
@@ -78,8 +77,10 @@
     "lead": "Five personal projects built by doing — for the web, for mobile and as useful tools.",
     "count": "{count} projects",
     "indexLabel": "Projects index",
+    "scrollHint": "Scroll to explore",
     "indexAria": "Projects index",
-    "goTo": "View the {project} project",
+    "prev": "Previous project",
+    "next": "Next project",
     "techLabel": "Technologies used",
     "techPlaceholder": "Stack to be completed",
     "demo": "Demo",

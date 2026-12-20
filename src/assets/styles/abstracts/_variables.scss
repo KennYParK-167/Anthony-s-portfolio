@@ -13,7 +13,7 @@ $accent-dark: #5eead4;
 $accent-dark-hover: #8ff2e2;
 $accent-dark-contrast: #04211f;
 
-// Paper palette (light theme, and fixed "cream" cards on ink sections)
+// Paper palette (light theme)
 $paper-bg: #f2efe7;
 $paper-bg-subtle: #e9e5db;
 $paper-surface: #fbfaf6;
@@ -73,14 +73,14 @@ $header-height-desktop: 72px;
 $gutter-mobile: 20px;
 $gutter-desktop: 32px;
 
-// Radii (buttons = 8px, media cards = 28–36px)
-$radius-xs: 6px;
-$radius-sm: 8px;
-$radius-md: 12px;
-$radius-lg: 20px;
-$radius-xl: 28px;
-$radius-2xl: 36px;
-$radius-pill: 999px;
+// Radii — deliberately crisp and architectural: hairline corners, no pills.
+$radius-xs: 2px;
+$radius-sm: 2px;
+$radius-md: 3px;
+$radius-lg: 4px;
+$radius-xl: 6px;
+$radius-2xl: 8px;
+$radius-pill: 2px;
 
 // Motion
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);

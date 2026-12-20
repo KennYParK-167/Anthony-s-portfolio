@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
-// Shared card surface: soft paper/charcoal panel, hairline border, large radius.
+// Shared card surface: paper/charcoal panel, hairline border, crisp corners.
 .card {
-  @include card-surface($radius-xl);
+  @include card-surface($radius-lg);
   box-shadow: none;
 }

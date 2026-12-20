@@ -37,17 +37,49 @@ const { t } = useI18n()
 const root = ref(null)
 
 useGsap(root, ({ gsap, root }) => {
+  const info = root.querySelector('.contact__info')
+  const notice = root.querySelector('.contact__notice')
+  const channels = root.querySelectorAll('.channel')
   const list = root.querySelector('.channels')
-  if (!list) return
+  const card = root.querySelector('.contact__form-card')
 
-  gsap.from(list.querySelectorAll('.channel'), {
-    y: 26,
-    opacity: 0,
-    duration: 0.8,
-    ease: 'expo.out',
-    stagger: 0.08,
-    scrollTrigger: { trigger: list, start: 'top 86%', once: true },
-  })
+  // Callout wipes open from the left; channels slide in from alternating sides.
+  if (notice && info) {
+    gsap.fromTo(
+      notice,
+      { clipPath: 'inset(0 100% 0 0)', x: -16 },
+      {
+        clipPath: 'inset(0 0% 0 0)',
+        x: 0,
+        duration: 0.9,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: info, start: 'top 84%', once: true },
+      },
+    )
+  }
+
+  if (list) {
+    gsap.from(channels, {
+      x: (i) => (i % 2 === 0 ? -28 : 28),
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      stagger: 0.09,
+      scrollTrigger: { trigger: list, start: 'top 86%', once: true },
+    })
+  }
+
+  // Form card pops up with a slightly springy scale.
+  if (card) {
+    gsap.from(card, {
+      y: 46,
+      opacity: 0,
+      scale: 0.94,
+      duration: 0.95,
+      ease: 'back.out(1.5)',
+      scrollTrigger: { trigger: card, start: 'top 86%', once: true },
+    })
+  }
 })
 
 /* ── Direct contact channels (data lives in src/data/socials.js) ───────────── */
@@ -221,7 +253,7 @@ async function resetForm() {
 
       <div class="contact__layout">
         <!-- Direct channels -->
-        <div v-reveal="{ delay: 40, y: 38 }" class="contact__info">
+        <div class="contact__info">
           <!-- Neutral message — intentionally NOT an "available for work" badge -->
           <p class="contact__notice">
             <Info :size="18" :stroke-width="1.9" aria-hidden="true" />
@@ -261,7 +293,7 @@ async function resetForm() {
         </div>
 
         <!-- Message form -->
-        <div v-reveal="{ delay: 120, y: 46, scale: 0.96 }" class="contact__form-card card">
+        <div class="contact__form-card card">
           <!-- Persistent live region for status announcements -->
           <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
 
@@ -459,9 +491,10 @@ async function resetForm() {
   align-items: flex-start;
   gap: 12px;
   margin-block-end: 24px;
-  padding: 14px 18px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-inline-start: 2px solid var(--color-accent);
+  border-radius: 0;
   background-color: var(--color-surface);
   color: var(--color-text);
   font-size: 0.9375rem;
@@ -515,7 +548,7 @@ async function resetForm() {
   inline-size: 44px;
   block-size: 44px;
   border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   color: var(--color-text-muted);
   transition:
     border-color var(--transition-fast),
@@ -558,7 +591,8 @@ async function resetForm() {
 // ── Right column: form card ──────────────────────────────────────────────────
 .contact__form-card {
   padding: clamp(22px, 3.5vw, 40px);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
 }
 
 .contact-form__title {
@@ -642,7 +676,7 @@ async function resetForm() {
 }
 
 .form-alert__link {
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   color: var(--color-accent);
   font-weight: 600;
   text-decoration: underline;
@@ -668,10 +702,10 @@ async function resetForm() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 60px;
-  block-size: 60px;
+  inline-size: 56px;
+  block-size: 56px;
   margin-block-end: 20px;
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   background-color: var(--color-accent-soft);
   color: var(--color-accent);
 }

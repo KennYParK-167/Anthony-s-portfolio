@@ -17,22 +17,64 @@ const root = ref(null)
 const year = new Date().getFullYear()
 
 useGsap(root, ({ gsap, root }) => {
-  gsap.from(root.querySelector('.site-footer__logo'), {
-    y: 60,
+  const logo = root.querySelector('.site-footer__logo')
+  const tagline = root.querySelector('.site-footer__tagline')
+  const socialItems = root.querySelectorAll(
+    '.site-footer__socials-label, .site-footer__socials .social-link',
+  )
+  const topLink = root.querySelector('.site-footer__top-link')
+  const bottom = root.querySelector('.site-footer__bottom')
+
+  if (logo) {
+    gsap.from(logo, {
+      yPercent: 48,
+      skewY: 2.5,
+      opacity: 0,
+      duration: 1.15,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: root, start: 'top 92%', once: true },
+    })
+  }
+
+  if (tagline) {
+    gsap.from(tagline, {
+      x: 30,
+      opacity: 0,
+      duration: 0.9,
+      delay: 0.12,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: root, start: 'top 88%', once: true },
+    })
+  }
+
+  gsap.from(socialItems, {
+    y: 16,
     opacity: 0,
-    duration: 1.1,
-    ease: 'expo.out',
-    scrollTrigger: { trigger: root, start: 'top 92%', once: true },
+    duration: 0.6,
+    ease: 'back.out(1.8)',
+    stagger: 0.06,
+    scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 92%', once: true },
   })
 
-  gsap.from(root.querySelectorAll('.site-footer__middle, .site-footer__bottom'), {
-    y: 28,
-    opacity: 0,
-    duration: 0.9,
-    ease: 'expo.out',
-    stagger: 0.12,
-    scrollTrigger: { trigger: root, start: 'top 82%', once: true },
-  })
+  if (topLink) {
+    gsap.from(topLink, {
+      scale: 0.82,
+      opacity: 0,
+      duration: 0.65,
+      ease: 'back.out(1.8)',
+      scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 92%', once: true },
+    })
+  }
+
+  if (bottom) {
+    gsap.from(bottom, {
+      y: 22,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: bottom, start: 'top 96%', once: true },
+    })
+  }
 })
 </script>
 
@@ -95,7 +137,7 @@ useGsap(root, ({ gsap, root }) => {
 .site-footer__logo {
   display: inline-block;
   align-self: flex-start;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 12.2vw, 10.5rem);
@@ -190,7 +232,7 @@ useGsap(root, ({ gsap, root }) => {
   min-block-size: 44px;
   padding: 8px 16px;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   color: var(--color-text);
   font-size: 0.75rem;
   font-weight: 600;

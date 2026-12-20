@@ -1,16 +1,16 @@
 @use '../abstracts' as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Badges — simple labels for skills and project stacks (no percentages / bars)
+// Badges — rectangular tags for skills and project stacks (no percentages / bars)
 // ─────────────────────────────────────────────────────────────────────────────
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-block-size: 30px;
-  padding: 5px 13px;
+  padding: 5px 12px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   background-color: transparent;
   color: var(--color-text);
   font-size: 0.8125rem;

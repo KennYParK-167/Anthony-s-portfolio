@@ -1,6 +1,6 @@
 <script setup>
 /**
- * ProjectCard — one project: large rounded screenshot, title, description,
+ * ProjectCard — one project: framed screenshot, title, description,
  * editable tech badges, "Demo" button (when a demo exists) and "Code" button.
  *
  * Screenshot loading strategy (never a fake screenshot):
@@ -186,13 +186,14 @@ watch(
   }
 }
 
-// ── Media: big rounded card on the ink background ────────────────────────────
+// ── Media: framed screenshot with crisp hairline corners ─────────────────────
 .project-card__media {
   position: relative;
   flex: none;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   background-color: var(--color-surface-muted);
 }
 
@@ -221,24 +222,22 @@ watch(
 
 .project-card__index {
   position: absolute;
-  inset-block-start: 14px;
-  inset-inline-start: 14px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 38px;
-  block-size: 30px;
-  padding-inline: 10px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(11, 11, 10, 0.86);
+  min-inline-size: 42px;
+  block-size: 32px;
+  padding-inline: 12px;
+  border-end-end-radius: var(--radius-xs);
+  background-color: #0b0b0a;
   color: #f4f1e8;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   transition: color var(--transition-fast), background-color var(--transition-fast);
   pointer-events: none;
 }
@@ -281,24 +280,6 @@ watch(
   flex-wrap: wrap;
   gap: 10px;
   margin-block-start: 24px;
-}
-
-// ── Wide variant: 5th card spans the full row; horizontal from 1024px ────────
-.project-card--wide {
-  @include respond(lg) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-    align-items: center;
-    column-gap: clamp(2rem, 5vw, 4.5rem);
-
-    .project-card__body {
-      padding-block-start: 0;
-    }
-
-    .project-card__title {
-      font-size: clamp(2rem, 1.4rem + 2vw, 3.5rem);
-    }
-  }
 }
 
 @include reduced-motion {

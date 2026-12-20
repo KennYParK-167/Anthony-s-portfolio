@@ -4,9 +4,9 @@ One-page portfolio of **RINDRANIRINA Anthony Stephano** — *Junior Web Develope
 
 Built with **Vue 3**, **Vite**, **SCSS** and **GSAP + ScrollTrigger**, fully bilingual (**French** by default, **English** available), with a light/dark theme that follows the system preference, real project screenshots captured with Playwright, and a working contact form (Formspree).
 
-- Editorial black / warm-cream design inspired by modern 2026 portfolio showcases: full-bleed alternating near-black and paper sections, oversized tightly-tracked **Inter Tight** display headings, hairline rules, numbered index rows and large rounded media cards
-- Motion with **GSAP + ScrollTrigger**: zoom-in hero entrance, masked word-by-word text reveals (`SplitText.vue`), scroll-triggered fade/blur reveals (`v-reveal`), scroll-scrubbed screenshot zoom-out on project cards, drawn hand-drawn arrow, animated nav progress line and staggered lists
-- Two fixed tones (`data-tone="ink"` / `data-tone="cream"`) guarantee readable black/cream contrast in both themes; one teal accent is reserved for micro-details
+- Editorial black / warm-cream design: full-bleed alternating near-black and paper sections, oversized tightly-tracked **Inter Tight** display headings, hairline rules, numbered index rows, a purely typographic hero (no image) and crisp, nearly square corners (2–4px — deliberately no pills or bubbly cards)
+- Motion with **GSAP + ScrollTrigger**: typographic hero timeline, a pinned horizontal project rail scrubbed by vertical scroll with pop-up cards, words that light up as you read the bio, masked word-by-word text reveals (`SplitText.vue`), line draws, clip reveals and staggered badge pops
+- Two tones (`data-tone="ink"` for Navbar, Hero, Projects, Journey and Footer; theme-aware paper for About, Skills and Contact) guarantee readable contrast in both light and dark themes; one teal accent is reserved for micro-details
 - Mobile-first, responsive from 320px up to wide desktops (container max. 1280px)
 - Accessible: keyboard navigation, skip link, focus management, AA contrast, full `prefers-reduced-motion` support (every GSAP animation is skipped and all content stays visible)
 - SEO-ready: localized title/description, Open Graph + Twitter card, generated 1200×630 social image, dynamic `<html lang>`
@@ -104,18 +104,17 @@ npm run preview
     ├── App.vue                     # Shell: skip link, ink Navbar, paper/ink sections, ink Footer
     ├── components/
     │   ├── Navbar.vue              # Ink sticky nav, scroll-spy, GSAP progress line, FR/EN, theme, burger
-    │   ├── Hero.vue                # Ink hero: giant split name, zoom-in visual, role, CTAs, socials
-    │   ├── HeroIllustration.vue    # Original SVG hero visual (code + design motif) on a cream frame
-    │   ├── About.vue               # Paper spread: oversized heading, bio statement, numbered facts
-    │   ├── Projects.vue            # Ink index rows + staggered grid, ScrollTrigger zoom-out scrub
-    │   ├── ProjectCard.vue         # Rounded media card w/ fallback chain, badges, Demo/Code buttons
+    │   ├── Hero.vue                # Ink typographic hero: giant split name, role, tagline, CTAs, socials (no image)
+    │   ├── About.vue               # Paper spread: oversized heading, word-by-word reading bio, numbered facts
+    │   ├── Projects.vue            # Ink horizontal rail: pinned ScrollTrigger scrub (desktop), snap carousel (mobile), static grid (reduced motion)
+    │   ├── ProjectCard.vue         # Framed media card (crisp corners) w/ fallback chain, badges, Demo/Code buttons
     │   ├── ProjectFallback.vue     # Elegant placeholder if no screenshot can be loaded
-    │   ├── Skills.vue              # Paper toolkit rows with badge pills + "Other tools" strip
+    │   ├── Skills.vue              # Paper toolkit rows with rectangular badges + "Other tools" strip
     │   ├── Journey.vue             # Ink rows (studies + self-learning) with drawn arrow + hairline rules
     │   ├── Contact.vue             # Paper channels + validated Formspree form card
     │   ├── Footer.vue              # Ink closing block: giant wordmark, socials, year, back to top
     │   ├── ThemeToggle.vue         # Light/dark switch
-    │   ├── LangSwitch.vue          # FR/EN pill switch
+    │   ├── LangSwitch.vue          # FR/EN segmented switch
     │   ├── SocialLinks.vue         # GitHub, Instagram, WhatsApp (+ optional email)
     │   ├── BrandIcon.vue           # Renders a Simple Icons brand path
     │   ├── SplitText.vue           # Masked word-by-word GSAP text reveal (hero + section titles)
@@ -128,9 +127,9 @@ npm run preview
     │   └── reveal.js               # v-reveal: GSAP ScrollTrigger fade/slide/blur/scale reveal
     ├── motion/
     │   ├── gsap.js                 # Registers ScrollTrigger once, shared config, reduced-motion helper
-    │   └── useGsap.js              # Scoped gsap.context() lifecycle (auto-revert, skipped if reduced motion)
+    │   └── useGsap.js              # Scoped gsap.context() lifecycle (auto-revert, optional cleanup, skipped if reduced motion)
     ├── data/
-    │   ├── projects.js             # Project list: urls, images, tech badges, wide flag
+    │   ├── projects.js             # Project list: urls, images, tech badges (legacy wide flag kept)
     │   ├── skills.js               # Skill groups + "other tools" list
     │   └── socials.js              # Contact details and social profiles
     ├── i18n/
@@ -141,7 +140,7 @@ npm run preview
     └── assets/styles/
         ├── main.scss
         ├── abstracts/              # _variables (breakpoints, header height, z-index), _mixins (respond, hover, focus-ring…)
-        ├── themes/                 # _tokens (paper/ink/cream tones, light + dark, motion durations), _transitions
+        ├── themes/                 # _tokens (paper/ink tones, light + dark, motion durations), _transitions
         ├── base/                   # _reset, _typography (display scale, split-text masks), _animations
         ├── layout/                 # _container (1280px), _section (fluid vertical rhythm)
         └── components/             # _buttons, _badges, _card, _forms, _icon-button, _section-heading
@@ -177,7 +176,7 @@ Projects are listed in **`src/data/projects.js`**. Each entry:
   demo: 'https://portfolio-anthony-s.netlify.app', // or null → no Demo button
   code: 'https://github.com/KennYParK-167/Portfolio-ANTHONY-S',
   tech: ['HTML', 'CSS', 'JavaScript'],      // editable badges; [] shows "To be completed"
-  wide: true,                               // optional: last card spans the full row
+  wide: true,                               // legacy flag kept in data; rail panels are uniform
 }
 ```
 
@@ -198,7 +197,7 @@ The title, description and localized image `alt` are under `projects.items.<id>`
 3. Add the screenshot `public/projects/<id>.webp` (or let `ProjectCard` fall back — see below). To capture it automatically, add the URL to `TARGETS` in `scripts/capture.mjs`.
 4. Update the project count text if needed (`projects.count` uses `{count}` automatically).
 
-**Remove or reorder projects** — edit the array order; the numbering (`01`, `02`…) follows the array automatically. The last card currently uses `wide: true` to span both columns on tablet/desktop; move that flag if you want another card to be full-width.
+**Remove or reorder projects** — edit the array order; the numbering (`01`, `02`…), the rail counter and the rail progress follow the array automatically. The `wide` flag on `linux-app` is kept in the data for compatibility but no longer changes the layout (every rail panel has the same width).
 
 **Screenshot fallback chain** (`ProjectCard.vue`): local `/projects/<id>.webp` → live screenshot service (`image.thum.io`, only when the project has a `demo`) → an elegant inline placeholder (`ProjectFallback.vue`) with the project name. A broken image is never shown.
 
@@ -234,11 +233,10 @@ Requirements: `npx playwright install chromium` must have been run once on the m
 
 You can also replace a screenshot manually: drop a 1200×750 (16:10) WebP named `<id>.webp` into `public/projects/`. Localized alt texts are in `projects.items.<id>.alt` in the locale files — update them if the screenshot content changes.
 
-### 4.4 Hero illustration, photo & CV
+### 4.4 Hero & CV
 
-- **Visual:** `src/components/HeroIllustration.vue` is an original inline SVG (code window + design card, accent monogram) with subtle floating/blinking animations that are disabled under `prefers-reduced-motion`. It sits on a fixed-cream rounded frame (`data-tone="cream"`) that zooms in on page load and parallaxes slightly on scroll; it has no external image dependency.
-- **Swapping in a photo:** open `src/components/Hero.vue`; the block above `<HeroIllustration />` explains exactly what to do: put your image in `public/images/anthony.webp`, replace the `<HeroIllustration … />` tag with the commented `<img class="hero__photo" …>` snippet (sized 1000×1000), add a `hero.photoAlt` key to both locale files. `.hero__photo` is already styled to fill the rounded frame.
-- **CV / résumé:** no "Download CV" button is displayed because no résumé file exists yet. A commented placeholder in `src/components/Hero.vue` shows the exact steps: save your PDF as `public/cv/anthony-s-cv.pdf`, add `"ctaCv"` to `hero` in both locale files (e.g. `"Télécharger mon CV"` / `"Download my CV"`), and uncomment the `<a class="btn btn--secondary" …>` block (outlined pill that fits the editorial buttons).
+- **Typographic hero:** `Hero.vue` has no image or illustration — the opening is driven entirely by type, hairlines and asymmetric columns (meta row, greeting, oversized two-line name, role, tagline, two CTAs, location + socials and a scroll cue). There is no photo slot or external image dependency.
+- **CV / résumé:** no "Download CV" button is displayed because no résumé file exists yet. A commented placeholder in `src/components/Hero.vue` shows the exact steps: save your PDF as `public/cv/anthony-s-cv.pdf`, add `"ctaCv"` to `hero` in both locale files (e.g. `"Télécharger mon CV"` / `"Download my CV"`), and uncomment the `<a class="btn btn--secondary" …>` block (a crisp 2px-corner outlined button that fits the editorial buttons).
 
 ### 4.5 Skills & "Other tools"
 
@@ -264,10 +262,10 @@ The neutral availability message ("Ouvert aux échanges et aux collaborations fu
 
 ### 4.8 Colours, spacing, theme
 
-- Design tokens are CSS custom properties in **`src/assets/styles/themes/_tokens.scss`**. Three palettes are mixed onto selectors:
-  - **paper** (default sections: About, Skills, Contact, Footer-adjacent paper blocks) — warm cream `#f2efe7` with near-black ink `#0b0b0a` text in light mode, warm charcoal `#121211` with off-white text in dark mode.
+- Design tokens are CSS custom properties in **`src/assets/styles/themes/_tokens.scss`**. Two palettes are mixed onto selectors:
+  - **paper** (default sections: About, Skills, Contact and the page background) — warm cream `#f2efe7` with near-black ink `#0b0b0a` text in light mode, warm charcoal `#121211` with off-white text in dark mode.
   - **ink** (`[data-tone='ink']`: Navbar, Hero, Projects, Journey, Footer) — always near-black `#0b0b0a` with warm off-white `#f4f1e8` text, in both themes.
-  - **cream** (`[data-tone='cream']`: the Hero visual frame) — fixed paper palette so the illustration card stays cream even on the dark ink hero.
+- Corners are deliberately architectural: SCSS radii in `abstracts/_variables.scss` are tiny (`2px`–`8px`, `$radius-pill: 2px`) and shared primitives (buttons, badges, inputs, icon buttons, cards, icon tiles) use hairline corners — no pill buttons, no circular icon bubbles, no 28–36px cards.
 - Accent teal is intentionally rare: `#0f766e` (light) / `#5eead4` (dark) for small dots, the greeting, icons, focus rings and hover highlights. Buttons are monochrome (`--color-text` on `--color-bg`).
 - Breakpoints and SCSS helpers (mixins) are in `abstracts/_variables.scss` and `abstracts/_mixins.scss`. Display type uses **Inter Tight Variable** (`--font-display`), body copy uses **Inter Variable** (`--font-sans`); section titles use `clamp(2.4rem, … 7.5rem)` with tight tracking, and the container max-width is 1280px (`$container-max`).
 - Theme behaviour: saved choice in `localStorage` (`anthony-theme`) wins; otherwise the OS `prefers-color-scheme` is used and followed live. An inline script in `index.html` applies the theme before first paint to avoid flashing. If you rename the storage keys, update `index.html`, `useTheme.js` and `useLocale.js` together.
@@ -277,38 +275,45 @@ The neutral availability message ("Ouvert aux échanges et aux collaborations fu
 
 ## 5. Design system & animations (GSAP + ScrollTrigger)
 
-The redesign takes cues from the “Portfolio 2026” editorial showcase: alternating full-bleed ink and cream sections, giant display headings, tiny meta rows with index counters (`01 / 05`) and hairline rules, numbered project index rows, hand-drawn arrow marks, pill badges, and big rounded (28–32px) media cards.
+The design takes cues from editorial portfolio showcases: alternating full-bleed ink and paper sections, giant display headings, tiny meta rows with index counters (`01 / 05`) and hairline rules, hand-drawn arrow marks, rectangular badges, nearly square corners (`2–4px`) and one distinctive move per section rather than the same fade-up everywhere.
 
 ### 5.1 How the motion layer is organised
 
 | File | Role |
 | --- | --- |
 | `src/motion/gsap.js` | Imports `gsap` and `ScrollTrigger` from `gsap`, registers the plugin once, sets `ScrollTrigger.config({ ignoreMobileResize: true })`, refreshes after webfonts/`load`, and exports `gsap`, `ScrollTrigger` and `prefersReducedMotion()`. **Always import from here**, never directly from `gsap`. |
-| `src/motion/useGsap.js` | `useGsap(scopeRef, setup)` runs `setup({ gsap, ScrollTrigger, root }, context)` inside `gsap.context()` in `onMounted`, and reverts the context in `onBeforeUnmount` (killing tweens and ScrollTriggers). When `prefersReducedMotion()` is true the setup is skipped entirely. |
+| `src/motion/useGsap.js` | `useGsap(scopeRef, setup)` runs `setup({ gsap, ScrollTrigger, root })` inside `gsap.context()` in `onMounted`, and reverts the context in `onBeforeUnmount` (killing tweens and ScrollTriggers). The setup may return a cleanup function (used by `Projects.vue` to revert its `gsap.matchMedia()` breakpoints). When `prefersReducedMotion()` is true the setup is skipped entirely. |
 | `src/components/SplitText.vue` | Splits a string into words wrapped in overflow-hidden masks and animates the inner spans (`yPercent: 118 → 0`, slight rotation, `expo.out`, configurable `stagger`, `delay`, `duration`). `mode="mount"` plays on load (hero name); default `mode="scroll"` uses a `ScrollTrigger` (`top 88%`, `once: true`). Re-splits and replays when the translation changes. Under reduced motion (or with JS disabled) the plain text renders immediately. |
 | `src/components/ArrowMark.vue` | Inline hand-drawn SVG arrow; its stroke is drawn with `stroke-dashoffset` via `useGsap` when scrolled into view. Decorative (`aria-hidden`). |
 | `src/directives/reveal.js` | `v-reveal` global directive. Adds `.reveal`, then runs `gsap.fromTo` (`y: 44`, `opacity: 0`, `scale: 0.985`, `blur(5px)` → settled) with a `ScrollTrigger` (`top 90%`, `once: true`). Options: `v-reveal="{ delay: 120, y: 40, scale: 0.96, blur: 4, duration: 0.9 }"` (`delay` in ms). If already above the fold on mount it still animates in; content is never hidden by CSS, only by GSAP once JS runs. Under reduced motion it just adds `.is-visible`. Cleanup runs on unmount. |
 
-Do **not** pin section roots with `ScrollTrigger` — anchor navigation and scroll-spy rely on the natural document flow, so all effects are non-pinning transforms/scrubs.
+Do **not** pin section roots with `ScrollTrigger` — anchor navigation and scroll-spy rely on the natural document flow. The only pinned element is the inner `.projects__pin` wrapper inside `#projects` (desktop, motion on), so the section root itself keeps its natural position and `#projects` / `#skills` anchors and the navbar scroll-spy stay accurate. Pinning is set up inside `gsap.matchMedia()` and is never active under reduced motion.
 
 ### 5.2 What animates where
 
-- **Hero (`Hero.vue`)** — timeline on mount: topbar, greeting, role/tagline/actions/meta fade-up; the cream visual frame zooms in (`scale: 1.22 → 1`, slight rotation `2.5° → 0`, `clip-path` inset/radius opening, `1.55s`, `expo.out`); the name reveals word by word through `SplitText` (`mode="mount"`). A scrubbed ScrollTrigger then parallaxes the illustration (`yPercent: 0 → -9`) and gently scales the frame down as you scroll away.
+- **Hero (`Hero.vue`)** — a mount timeline with distinct moves per element: topbar and greeting rise, the surname expands its letter-spacing (`0.5em → 0.24em`), the role rises, the tagline slides in from the right, the two CTAs pop in with `back.out(1.8)`, and the meta row and scroll cue settle last. The oversized name reveals word by word through `SplitText` (`mode="mount"`). While scrolling away, two scrubbed tweens drift the title (`yPercent: -9`) and the lower block (`y: -26`) at different speeds. The scroll arrow keeps a subtle CSS bob (`motion-safe` only).
 - **Navbar (`Navbar.vue`)** — a 2px teal scroll-progress line at the bottom of the sticky header is scaled `0 → 1` with `scrub: true` across the whole document.
-- **Section headings (`SectionHeading.vue`)** — eyebrow/index meta row + `SplitText` title reveal on scroll; the lead paragraph uses `v-reveal` with a short delay.
-- **About / Skills / Contact / Footer** — `v-reveal` on the bio, facts, badges, channel rows, form card and footer blocks; `Skills.vue` adds a back-out stagger on each `.skill-badge`, `Contact.vue` staggers the channel rows, `Footer.vue` raises the giant wordmark.
-- **Projects (`Projects.vue` + `ProjectCard.vue`)** — index rows rise with a stagger; every screenshot starts at `scale: 1.28` and zooms out to `1` while its card travels up the viewport (`scrub: true`, `start: 'top bottom'`, `end: 'center 42%'`), clipped by the rounded `.project-card__media` frame. Hovering the card smoothly scales the image inside the frame.
-- **Journey (`Journey.vue`)** — each row’s hairline rule draws from left to right (`scaleX: 0 → 1`) while its meta, text and arrow rise with a stagger; `ArrowMark` draws itself above the list.
+- **Section headings (`SectionHeading.vue`)** — eyebrow/index meta row + `SplitText` title reveal on scroll; the lead paragraph uses `v-reveal` with a short delay (the only remaining `v-reveal` on the page).
+- **About (`About.vue`)** — the bio is split into word spans (its `textContent` stays the exact approved sentence) that light up from `opacity: 0.16 → 1` in a scrubbed, staggered reading reveal (`start: 'top 84%'`, `end: 'bottom 58%'`). The “En bref” title drops in and the fact rows slide in from the right one by one.
+- **Skills (`Skills.vue`)** — each group has its own choreography: the index slides in, the icon snaps in with a `-90°` rotation pop, the title lifts out of a clip mask (`inset(0 0 100% 0)` → `0`), the description slides from the left, and the badges pop in with alternating `-3° / 3°` tilt (`back.out(2.2)`, stagger). The “Other tools” strip slides its heading in and pops its placeholder badge.
+- **Projects (`Projects.vue` + `ProjectCard.vue`)** — the signature scroll piece:
+  - **Desktop (`≥ 1024px`, motion on):** a `gsap.matchMedia()` block adds `.is-pinned`, pins `.projects__pin` (100svh) and translates `.projects__track` by `x: -distance` (`distance = track.scrollWidth − viewport.clientWidth`) with `scrub: 0.8`, `end: '+=' + distance()`, `invalidateOnRefresh: true`. Each card pops up as it travels into the viewport through `containerAnimation` triggers (`scale: 0.84 → 1`, `y: 42 → 0`, `rotate: ±2° → 0`, `opacity: 0.2 → 1`, `scrub: 0.6`, `start: 'left 98%'`, `end: 'left 62%'`), while its screenshot frame settles from `scale: 1.14 → 1`. The progress line and `01 / 05` counter follow `self.progress`.
+  - **Mobile / tablet (`< 1024px`, motion on):** `.is-carousel` turns the same rail into a native horizontal scroll-snap carousel (`overflow-x: auto`, keyboard-focusable region, previous/next buttons that scroll by one panel) and the cards pop in once when the rail reaches the viewport.
+  - **Reduced motion / fallback:** no class is added, so the rail is a plain responsive grid (1 column, 2 from 768px) with every card fully visible and no horizontal scrolling or nav controls.
+  - Hovering a card still scales the screenshot slightly inside its 2px-cornered hairline frame.
+- **Journey (`Journey.vue`)** — each row’s hairline rule draws from left to right (`scaleX: 0 → 1`), the meta row rises, the title lifts out of a clip mask, the description slides in from alternating sides and the arrow pops in; `ArrowMark` draws itself above the list.
+- **Contact (`Contact.vue`)** — the callout clips open from the left, the channel rows slide in from alternating sides, and the form card pops up with a slightly springy scale (`back.out(1.5)`).
+- **Footer (`Footer.vue`)** — the giant wordmark rises with a slight skew, the tagline slides from the right, the social icons and back-to-top button pop, and the legal row rises.
 - **Locale switch (`useLocale.js`)** — calls `ScrollTrigger.refresh()` after the DOM updates so trigger positions follow the new text lengths. `SplitText` re-splits its words automatically.
 
 ### 5.3 Tuning or adding animations
 
-- Prefer `useGsap(rootRef, ({ gsap, ScrollTrigger, root }) => { … })` in components; select elements inside `root`, and let the context handle cleanup.
+- Prefer `useGsap(rootRef, ({ gsap, ScrollTrigger, root }) => { … })` in components; select elements inside `root`, and let the context handle cleanup (return a function when using `gsap.matchMedia()`).
 - Remember ScrollTrigger calls `window.scrollTo(0, 0)` while refreshing — **avoid calling `ScrollTrigger.refresh()` while the visitor may be scrolling** (e.g. from lazy-image `load` handlers): it cancels native smooth scrolling. Layout here is fixed by aspect-ratio boxes, so no image-load refresh is needed.
-- Keep `once: true` for entrances so content does not disappear again when scrolling back up. Scrubbed effects (project zoom, hero parallax, progress line) are the only reversible ones.
+- Keep `once: true` for entrances so content does not disappear again when scrolling back up. Scrubbed effects (project rail + card pop-ups + screenshot settle, bio word reveal, hero drift, progress line) are the only reversible ones.
 - Reuse `SplitText` for new display headings: `<SplitText :text="myTitle" tag="span" :stagger="0.055" />`. Each word gets its own overflow-clipped mask; the mask has a little breathing room so descenders (g, p, y, accented letters) are not cut off.
-- **Reduced motion:** `prefers-reduced-motion: reduce` disables GSAP setup, `v-reveal` tweens, CSS transitions/animations and the icon bob in the hero (`@include motion-safe`), sets `scroll-behavior: auto`, and leaves every element fully visible (no transforms, no inline opacity, no hidden masks). The mobile menu falls back to instant scrolling.
-- Interactive controls keep enlarged hit areas (`.btn::after { inset: -4px }`, 44px icon buttons) even though most pills are visually 38–44px tall.
+- **Reduced motion:** `prefers-reduced-motion: reduce` disables GSAP setup (so `gsap.matchMedia()` never pins or converts the rail), `v-reveal` tweens, CSS transitions/animations and the icon bob in the hero (`@include motion-safe`), sets `scroll-behavior: auto`, and leaves every element fully visible (no transforms, no inline opacity, no hidden masks). The projects stay in a static grid, and the mobile menu falls back to instant scrolling.
+- Interactive controls keep enlarged hit areas (`.btn::after { inset: -4px }`, 44px icon buttons and 44px carousel arrows) even though many controls are visually 36–44px tall.
 
 ---
 
@@ -427,11 +432,11 @@ To use a different Worker name, edit `name` in `wrangler.jsonc` (lowercase lette
 
 - **Semantics:** one `<h1>`, landmark elements (`header`, `nav`, `main`, `footer`), labelled sections, lists for lists of items, skip link to `#main-content`.
 - **Keyboard:** visible focus rings on all interactive elements; the mobile menu traps initial focus on its first link, closes with `Escape` (restoring focus to the burger), and unlocks scrolling; form errors move focus to the first invalid field; success/reset states move focus to the new panel/field; the status region is announced (`role="status"` + `aria-live`).
-- **Reduced motion:** `scroll-behavior: auto`, every GSAP setup (`useGsap`, `SplitText`, `ArrowMark`, project scrub, nav progress) is skipped, `v-reveal` simply marks content visible, hero/SVG/card/button CSS animations and transitions are disabled, and the theme cross-fade is skipped. All content is present and readable with zero motion.
-- **Contrast:** text/background pairs across both themes and all three tones (paper, ink, cream) were measured and meet at least 4.5:1 (AA for normal text), including muted text, badges, primary buttons, project overlays and form fields. Ink sections are always near-black with warm off-white text in both themes.
-- **Images:** every project screenshot has descriptive, localized `alt` text, explicit `width`/`height` (1200×750), `loading="lazy"` and `decoding="async"`; decorative illustrations are `aria-hidden`.
-- **Responsive:** tested at 320, 375, 768, 1024 and 1440px with no horizontal overflow; the navbar collapses to the burger below 1024px (compact controls at 320px); project cards go 1 → 2 columns at 768px, with the even card offset on desktop and the Linux App card horizontal at 1024px.
-- **Motion:** GSAP + ScrollTrigger reveals (see section 5). Content is never hidden by CSS — elements are only animated once JS runs, entrances run `once: true`, and the page remains fully usable if JavaScript is slow or motion is reduced.
+- **Reduced motion:** `scroll-behavior: auto`, every GSAP setup (`useGsap`, `SplitText`, `ArrowMark`, hero timeline, pinned project rail, nav progress) is skipped, `v-reveal` simply marks content visible, the projects fall back to a static responsive grid (no pinning, no horizontal scroll, all cards fully visible), CSS animations/transitions are disabled, and the theme cross-fade is skipped. All content is present and readable with zero motion.
+- **Contrast:** text/background pairs across both themes and both tones (paper, ink) were measured and meet at least 4.5:1 (AA for normal text), including muted text, badges, primary buttons, project labels and form fields. Ink sections are always near-black with warm off-white text in both themes.
+- **Images:** every project screenshot has descriptive, localized `alt` text, explicit `width`/`height` (1200×750), `loading="lazy"` and `decoding="async"`; decorative icons and dots are `aria-hidden`. The hero uses no image at all.
+- **Responsive:** tested at 320, 375, 768, 1024 and 1440px with no horizontal overflow; the navbar collapses to the burger below 1024px (compact controls at 320px); Projects is a pinned horizontal rail from 1024px (motion on), a swipeable scroll-snap carousel with previous/next buttons below 1024px, and a static 1 → 2 column grid under reduced motion.
+- **Motion:** GSAP + ScrollTrigger choreography per section (see section 5). Content is never hidden by CSS — elements are only animated once JS runs, entrances run `once: true`, scrubbed effects are limited to a few deliberate ones, and the page stays fully readable under reduced motion (static project grid, no pinning, instant anchors).
 - **Performance:** no external font requests, no UI framework; production bundles are roughly **118 KB gzip JS** and **10 KB gzip CSS**, plus two self-hosted variable fonts (Inter Tight + Inter, latin subsets ≈ 93 KB); project images are 8–54 KB WebP. GSAP and ScrollTrigger are tree-shaken into the single app bundle (no extra network request).
 - **Expected automated check result:** 52/52 Playwright checks passing on the production build (layout overflow at 5 breakpoints, content integrity, i18n meta, theme + locale persistence, form validation/states, fallback chain, keyboard/mobile menu, reduced motion, contrast, lazy 1200px screenshots), with no console errors. These checks were run locally during development; no test suite is bundled in this repo.
 - **Note on smooth scrolling:** ScrollTrigger refresh calls `window.scrollTo(0, 0)` internally, so the app avoids refreshing triggers during user scrolling (see section 5.3); the mobile menu closes before driving the anchor scroll itself so navigation is never cancelled mid-flight.
