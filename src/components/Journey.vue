@@ -147,15 +147,16 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .journey {
-  // Warm palette scoped to the Journey section. Surfaces and accents are
-  // solid colours (no alpha, no gradients) to keep the boxes sober.
+  // Journey section. Accents use the warm palette; surfaces stay neutral
+  // black/charcoal (solid colours, no alpha, no gradients) to keep the boxes
+  // sober.
   --j-brown: #a57548;
   --j-amber: #f6c28b;
   --j-cream: #fcd7ad;
   --j-ink: #1a130c;
-  --j-surface: #15100c;
-  --j-panel: #211810;
-  --j-body: #cdb79e;
+  --j-surface: #161616;
+  --j-panel: #1f1f1f;
+  --j-body: #b3b1ac;
   --j-border: #a57548;
 
   // Keep focus/selection/accents in the same warm family inside the section.

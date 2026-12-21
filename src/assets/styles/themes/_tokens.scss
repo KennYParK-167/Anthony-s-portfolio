@@ -43,15 +43,15 @@
   --color-success-border: #abefc6;
 
   // Header, focus & overlays
-  --color-header-bg: rgba(15, 11, 8, 0.88);
-  --color-backdrop: rgba(26, 19, 12, 0.48);
+  --color-header-bg: rgba(13, 13, 13, 0.88);
+  --color-backdrop: rgba(26, 26, 26, 0.48);
   --color-focus: #{$accent};
-  --color-grid-line: rgba(28, 20, 16, 0.06);
+  --color-grid-line: rgba(23, 22, 20, 0.06);
 
   // Elevation
-  --shadow-xs: 0 1px 2px rgba(28, 20, 16, 0.06);
-  --shadow-card: 0 1px 2px rgba(28, 20, 16, 0.05), 0 18px 40px -26px rgba(28, 20, 16, 0.28);
-  --shadow-card-hover: 0 2px 4px rgba(28, 20, 16, 0.06), 0 34px 60px -30px rgba(28, 20, 16, 0.4);
+  --shadow-xs: 0 1px 2px rgba(23, 22, 20, 0.06);
+  --shadow-card: 0 1px 2px rgba(23, 22, 20, 0.05), 0 18px 40px -26px rgba(23, 22, 20, 0.28);
+  --shadow-card-hover: 0 2px 4px rgba(23, 22, 20, 0.06), 0 34px 60px -30px rgba(23, 22, 20, 0.4);
   --shadow-accent: 0 14px 30px -16px rgba(138, 90, 43, 0.55);
 }
 
@@ -86,10 +86,10 @@
   --color-success-border: rgba(108, 233, 166, 0.3);
 
   // Header, focus & overlays
-  --color-header-bg: rgba(15, 11, 8, 0.88);
+  --color-header-bg: rgba(13, 13, 13, 0.88);
   --color-backdrop: rgba(0, 0, 0, 0.62);
   --color-focus: #{$accent-dark};
-  --color-grid-line: rgba(251, 241, 227, 0.06);
+  --color-grid-line: rgba(245, 244, 241, 0.06);
 
   // Elevation
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -129,10 +129,10 @@
   --color-success-border: rgba(108, 233, 166, 0.3);
 
   // Header, focus & overlays
-  --color-header-bg: rgba(15, 11, 8, 0.88);
+  --color-header-bg: rgba(13, 13, 13, 0.88);
   --color-backdrop: rgba(0, 0, 0, 0.62);
   --color-focus: #{$accent-dark};
-  --color-grid-line: rgba(251, 241, 227, 0.06);
+  --color-grid-line: rgba(245, 244, 241, 0.06);
 
   // Elevation
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);

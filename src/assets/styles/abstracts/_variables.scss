@@ -25,33 +25,34 @@ $paper-bg: #f6efe3;
 $paper-bg-subtle: #eee4d3;
 $paper-surface: #fffaf1;
 $paper-surface-muted: #f1e7d7;
-$paper-text: #1c1410;
-$paper-text-muted: #6b5a4c;
-$paper-placeholder: #786756;
+$paper-text: #171614;
+$paper-text-muted: #6a625a;
+$paper-placeholder: #776e65;
 $paper-border: #e0d2be;
 $paper-border-strong: #c4ae92;
 
 // Ink palette (always-dark sections: hero, projects, journey, footer)
-$ink-bg: #0f0b08;
-$ink-bg-subtle: #15100c;
-$ink-surface: #1a140f;
-$ink-surface-muted: #241b13;
-$ink-text: #fbf1e3;
-$ink-text-muted: #b9a58f;
-$ink-placeholder: #978470;
-$ink-border: #2e241b;
-$ink-border-strong: #493827;
+// Neutral, sober modern black — the warmth comes from accents only.
+$ink-bg: #0a0a0a;
+$ink-bg-subtle: #101010;
+$ink-surface: #161616;
+$ink-surface-muted: #1e1e1e;
+$ink-text: #f5f4f1;
+$ink-text-muted: #a6a5a1;
+$ink-placeholder: #8c8b87;
+$ink-border: #272727;
+$ink-border-strong: #3d3d3d;
 
-// Charcoal palette (dark theme for paper sections) — warm charcoal
-$charcoal-bg: #15100c;
-$charcoal-bg-subtle: #1b140f;
-$charcoal-surface: #1f1812;
-$charcoal-surface-muted: #2a2017;
-$charcoal-text: #fbf1e3;
-$charcoal-text-muted: #b9a58f;
-$charcoal-placeholder: #978470;
-$charcoal-border: #33281e;
-$charcoal-border-strong: #4d3c2b;
+// Charcoal palette (dark theme for paper sections) — neutral dark grey
+$charcoal-bg: #121212;
+$charcoal-bg-subtle: #181818;
+$charcoal-surface: #1c1c1c;
+$charcoal-surface-muted: #242424;
+$charcoal-text: #f5f4f1;
+$charcoal-text-muted: #a6a5a1;
+$charcoal-placeholder: #8c8b87;
+$charcoal-border: #2d2d2d;
+$charcoal-border-strong: #454545;
 
 // Feedback colours
 $error-light: #b42318;

@@ -143,12 +143,12 @@ const introShowcaseChars = introShowcaseWords.flatMap((word, wordIndex) =>
 // src/assets/styles/abstracts/_variables.scss).
 const PALETTES = {
   intro: {
-    light: { bg: [15, 11, 8], text: [251, 241, 227] }, // ink palette
-    dark: { bg: [246, 239, 227], text: [28, 20, 16] }, // paper (light) palette
+    light: { bg: [10, 10, 10], text: [245, 244, 241] }, // ink palette
+    dark: { bg: [246, 239, 227], text: [23, 22, 20] }, // paper (light) palette
   },
   normal: {
-    light: { bg: [246, 239, 227], text: [28, 20, 16] }, // paper (light)
-    dark: { bg: [21, 16, 12], text: [251, 241, 227] }, // charcoal (dark)
+    light: { bg: [246, 239, 227], text: [23, 22, 20] }, // paper (light)
+    dark: { bg: [18, 18, 18], text: [245, 244, 241] }, // charcoal (dark)
   },
 }
 
