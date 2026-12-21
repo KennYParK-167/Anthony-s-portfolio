@@ -150,9 +150,9 @@ useGsap(root, ({ gsap, root }) => {
   // Journey section. The boxes themselves are filled with the three palette
   // colours (solid, alternating: amber → cream → bronze), with dark ink text
   // for contrast. No alpha, no gradients, flat and sober.
-  --j-brown: #a57548;
-  --j-amber: #f6c28b;
-  --j-cream: #fcd7ad;
+  --j-brown: #c8641b;
+  --j-amber: #ffb020;
+  --j-cream: #ffd166;
   --j-ink: #1a130c;
   --j-border: #1a130c;
 

@@ -5,19 +5,19 @@
 // oversized tight display type and a warm bronze/amber accent trio.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Brand — warm bronze/amber/cream trio (#a57548, #fcd7ad, #f6c28b)
-$warm-brown: #a57548;
-$warm-amber: #f6c28b;
-$warm-cream: #fcd7ad;
+// Brand — saturated warm bronze/amber/cream trio (#c8641b, #ffd166, #ffb020)
+$warm-brown: #c8641b;
+$warm-amber: #ffb020;
+$warm-cream: #ffd166;
 
-// Light surfaces use the bronze itself; dark surfaces use amber/cream.
-$accent: #a57548;
-$accent-hover: #8a5a2b;
-$accent-soft: rgba(165, 117, 72, 0.14);
-// Dark surfaces use the amber; cream is its hover state.
-$accent-dark: #f6c28b;
-$accent-dark-hover: #fcd7ad;
-$accent-dark-soft: rgba(246, 194, 139, 0.14);
+// Light surfaces use the deep saturated amber so text stays AA on white.
+$accent: #b45309;
+$accent-hover: #92400e;
+$accent-soft: rgba(180, 83, 9, 0.14);
+// Dark surfaces use the vivid amber; the brighter cream is its hover state.
+$accent-dark: #ffb020;
+$accent-dark-hover: #ffd166;
+$accent-dark-soft: rgba(255, 176, 32, 0.16);
 $accent-dark-contrast: #1a130c;
 
 // Paper palette (light theme) — clean white surfaces
