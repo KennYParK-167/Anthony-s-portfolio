@@ -21,12 +21,14 @@ import { ArrowDown, ArrowRight, Mail, MapPin } from '@lucide/vue'
 
 import SocialLinks from './SocialLinks.vue'
 import { prefersReducedMotion } from '@/motion/gsap'
+import { startSmoothScroll, stopSmoothScroll } from '@/motion/smoothScroll'
 import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
 const root = ref(null)
 const pinEl = ref(null)
 const nameEl = ref(null)
+const introEl = ref(null)
 
 // Media gate mirrored in the CSS below; very short landscape viewports skip
 // the pin + zoom and stay in their normal theme.
@@ -39,6 +41,49 @@ const introActive = ref(
     !prefersReducedMotion() &&
     window.matchMedia(PIN_QUERY).matches,
 )
+
+function canPlaySiteIntro() {
+  if (typeof window === 'undefined' || prefersReducedMotion()) return false
+  if (!window.matchMedia(PIN_QUERY).matches) return false
+  // Deep links should land on their section without a curtain in the way.
+  const hash = window.location.hash
+  return !hash || hash === '#home'
+}
+
+// Full-screen editorial overture shown when the visitor enters the home page.
+const introVisible = ref(canPlaySiteIntro())
+let introTimeline = null
+let heroIntroTimeline = null
+let introLocked = false
+
+function releaseIntroLock() {
+  if (!introLocked) return
+  introLocked = false
+  document.documentElement.style.overflow = ''
+  document.getElementById('app')?.removeAttribute('inert')
+  window.removeEventListener('keydown', handleIntroKeydown)
+  startSmoothScroll()
+}
+
+function finishSiteIntro() {
+  introTimeline = null
+  if (introVisible.value) introVisible.value = false
+  releaseIntroLock()
+}
+
+function skipSiteIntro() {
+  if (!introVisible.value) return
+  if (introTimeline) introTimeline.progress(1)
+  if (heroIntroTimeline) heroIntroTimeline.progress(1).pause()
+  finishSiteIntro()
+}
+
+function handleIntroKeydown(event) {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    skipSiteIntro()
+  }
+}
 
 // Split the name into words and letters so the final "o" can be targeted by
 // the zoom. The heading still reads exactly "Anthony Stephano".
@@ -58,15 +103,24 @@ const nameWords = computed(() => {
     }
   })
 
-  return words.map((word, wordIndex) => ({
-    key: `${wordIndex}-${word}`,
-    isLast: wordIndex === words.length - 1,
-    chars: Array.from(word).map((char, charIndex) => ({
-      char,
-      key: `${charIndex}-${char}`,
-      isTarget: wordIndex === targetWord && charIndex === targetChar,
-    })),
-  }))
+  return words.map((word, wordIndex) => {
+    const chars = Array.from(word)
+    const hasTarget = wordIndex === targetWord && targetChar !== -1
+
+    return {
+      key: `${wordIndex}-${word}`,
+      text: word,
+      isLast: wordIndex === words.length - 1,
+      before: hasTarget ? chars.slice(0, targetChar).join('') : word,
+      target: hasTarget ? (chars[targetChar] ?? '') : '',
+      after: hasTarget ? chars.slice(targetChar + 1).join('') : '',
+      chars: chars.map((char, charIndex) => ({
+        char,
+        key: `${charIndex}-${char}`,
+        isTarget: wordIndex === targetWord && charIndex === targetChar,
+      })),
+    }
+  })
 })
 
 // Palette endpoints for the scroll-driven crossfade (kept in sync with
@@ -86,7 +140,7 @@ const mixChannel = (from, to, t) => Math.round(from + (to - from) * t)
 const mixColor = (from, to, t) =>
   `rgb(${mixChannel(from[0], to[0], t)}, ${mixChannel(from[1], to[1], t)}, ${mixChannel(from[2], to[2], t)})`
 
-useGsap(root, ({ gsap, root }) => {
+useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   const greeting = root.querySelector('.hero__greeting')
   const surname = root.querySelector('.hero__surname')
   const name = nameEl.value
@@ -100,30 +154,93 @@ useGsap(root, ({ gsap, root }) => {
   /* ── Mount entrance: staggered typographic reveal ─────────────────────── */
   gsap.set(greeting, { opacity: 0, y: 18 })
   gsap.set(surname, { opacity: 0, letterSpacing: '0.5em' })
-  gsap.set(chars, { opacity: 0, yPercent: 112, rotate: 5 })
+  gsap.set(chars, { opacity: 0, yPercent: 118, rotate: 5 })
   gsap.set(role, { opacity: 0, y: 24 })
   gsap.set(tagline, { opacity: 0, x: 22 })
   gsap.set(actions, { opacity: 0, y: 16, scale: 0.86 })
   gsap.set(metaItems, { opacity: 0, y: 12 })
 
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out', force3D: false }, delay: 0.1 })
+  const heroIntro = gsap.timeline({
+    paused: true,
+    defaults: { ease: 'expo.out', force3D: false },
+  })
+  heroIntroTimeline = heroIntro
 
-  intro
-    .to(greeting, { opacity: 1, y: 0, duration: 0.8 }, 0.12)
-    .to(surname, { opacity: 1, letterSpacing: '0.24em', duration: 1.15 }, 0.2)
-    .to(
-      chars,
-      { opacity: 1, yPercent: 0, rotate: 0, duration: 1.25, stagger: 0.035 },
-      0.16,
-    )
-    .to(role, { opacity: 1, y: 0, duration: 0.9 }, 0.4)
-    .to(tagline, { opacity: 1, x: 0, duration: 0.9 }, 0.48)
+  heroIntro
+    .to(greeting, { opacity: 1, y: 0, duration: 0.7 }, 0)
+    .to(surname, { opacity: 1, letterSpacing: '0.24em', duration: 1.05 }, 0.06)
+    .to(chars, { opacity: 1, yPercent: 0, rotate: 0, duration: 1.1, stagger: 0.028 }, 0.02)
+    .to(role, { opacity: 1, y: 0, duration: 0.8 }, 0.3)
+    .to(tagline, { opacity: 1, x: 0, duration: 0.8 }, 0.38)
     .to(
       actions,
-      { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.8)', stagger: 0.09 },
-      0.56,
+      { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'back.out(1.8)', stagger: 0.08 },
+      0.44,
     )
-    .to(metaItems, { opacity: 1, y: 0, duration: 0.65, stagger: 0.05 }, 0.7)
+    .to(metaItems, { opacity: 1, y: 0, duration: 0.55, stagger: 0.04 }, 0.58)
+
+  /* ── Site intro: editorial overture before the hero settles in ────────── */
+  const introRoot = introEl.value
+  if (introVisible.value && introRoot) {
+    const panels = introRoot.querySelectorAll('.site-intro__panel')
+    const content = introRoot.querySelector('.site-intro__content')
+    const headItems = introRoot.querySelectorAll('[data-intro-head]')
+    const nameLines = introRoot.querySelectorAll('.site-intro__name')
+    const footItems = introRoot.querySelectorAll('[data-intro-foot]')
+    const bar = introRoot.querySelector('.site-intro__bar')
+
+    gsap.set(panels, { yPercent: 0 })
+    gsap.set(headItems, { opacity: 0, y: -16 })
+    gsap.set(nameLines, { yPercent: 130, rotate: 2.5 })
+    gsap.set(footItems, { opacity: 0, y: 12 })
+    if (bar) gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' })
+
+    // Lock the page while the curtain is up, but keep the overlay (teleported
+    // to <body>) outside the inert app tree.
+    introLocked = true
+    document.documentElement.style.overflow = 'hidden'
+    document.getElementById('app')?.setAttribute('inert', '')
+    window.addEventListener('keydown', handleIntroKeydown)
+    window.requestAnimationFrame(() => {
+      if (introLocked) stopSmoothScroll()
+    })
+
+    const revealTimeline = gsap.timeline({
+      defaults: { ease: 'expo.out' },
+      onComplete: () => {
+        finishSiteIntro()
+        ScrollTrigger.refresh()
+      },
+    })
+    introTimeline = revealTimeline
+
+    revealTimeline
+      .to(headItems, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07 }, 0.05)
+      .to(nameLines, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.09 }, 0.1)
+      .to(footItems, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07 }, 0.28)
+
+    if (bar) {
+      revealTimeline.to(bar, { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, 0.05)
+    }
+
+    revealTimeline
+      .to(content, { y: -40, opacity: 0, duration: 0.28, ease: 'power2.in' }, 0.96)
+      .to(
+        panels,
+        { yPercent: -100, duration: 0.92, ease: 'expo.inOut', stagger: 0.07 },
+        1.22,
+      )
+      .call(() => heroIntro.play(), null, 1.44)
+  } else {
+    heroIntro.play()
+  }
+
+  const cleanupEntrance = () => {
+    introTimeline = null
+    heroIntroTimeline = null
+    releaseIntroLock()
+    window.removeEventListener('keydown', handleIntroKeydown)
+  }
 
   /* ── Pinned zoom into the final "o" ───────────────────────────────────── */
   const pin = pinEl.value
@@ -133,7 +250,7 @@ useGsap(root, ({ gsap, root }) => {
   // of staying on the inverted intro palette.
   if (!pin || !name || !oChar) {
     introActive.value = false
-    return
+    return cleanupEntrance
   }
 
   const mm = gsap.matchMedia()
@@ -316,11 +433,64 @@ useGsap(root, ({ gsap, root }) => {
     }
   })
 
-  return () => mm.revert()
+  return () => {
+    mm.revert()
+    cleanupEntrance()
+  }
 })
 </script>
 
 <template>
+  <Teleport to="body">
+    <div
+      v-if="introVisible"
+      ref="introEl"
+      class="site-intro"
+      aria-hidden="true"
+      @click="skipSiteIntro"
+    >
+      <span class="site-intro__panel site-intro__panel--1"></span>
+      <span class="site-intro__panel site-intro__panel--2"></span>
+      <span class="site-intro__panel site-intro__panel--3"></span>
+
+      <div class="site-intro__content">
+        <div class="container site-intro__frame">
+          <div class="site-intro__head">
+            <p class="site-intro__brand" data-intro-head>
+              Anthony&nbsp;<span class="site-intro__brand-accent">S.</span>
+            </p>
+            <p class="site-intro__role" data-intro-head>{{ t('hero.role') }}</p>
+          </div>
+
+          <div class="site-intro__stage">
+            <span
+              v-for="(word, wordIndex) in nameWords"
+              :key="word.key"
+              class="site-intro__mask"
+              :class="{ 'site-intro__mask--offset': wordIndex > 0 }"
+            >
+              <span class="site-intro__name">
+                {{ word.before
+                }}<span v-if="word.target" class="site-intro__name-target">{{
+                  word.target
+                }}</span
+                >{{ word.after }}
+              </span>
+            </span>
+          </div>
+
+          <div class="site-intro__foot">
+            <span class="site-intro__meta" data-intro-foot>{{ t('hero.location') }}</span>
+            <span class="site-intro__track" data-intro-foot aria-hidden="true">
+              <span class="site-intro__bar"></span>
+            </span>
+            <span class="site-intro__tagline" data-intro-foot>{{ t('hero.tagline') }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Teleport>
+
   <section
     id="home"
     ref="root"
@@ -937,6 +1107,195 @@ useGsap(root, ({ gsap, root }) => {
   }
 
   .hero__scroll {
+    display: none;
+  }
+}
+
+// ── Site intro: editorial overture curtain ───────────────────────────────────
+// Teleported to <body>, so it uses the page's normal theme tokens while the
+// hero underneath waits in its inverted intro palette. Three vertical panels
+// lift away in a stagger, revealing the hero as its type settles in.
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.site-intro__panel {
+  position: absolute;
+  inset-block: 0;
+  inline-size: calc(33.3334% + 2px);
+  background-color: var(--color-bg);
+  will-change: transform;
+
+  // Thin accent edge riding with the curtain.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    background-color: var(--color-accent);
+  }
+
+  &--1 {
+    inset-inline-start: 0;
+  }
+
+  &--2 {
+    inset-inline-start: 33.3333%;
+  }
+
+  &--3 {
+    inset-inline-start: 66.6666%;
+  }
+}
+
+.site-intro__content {
+  position: relative;
+  z-index: 1;
+  block-size: 100%;
+  display: flex;
+  will-change: transform, opacity;
+}
+
+.site-intro__frame {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
+}
+
+.site-intro__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.site-intro__brand {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.site-intro__brand-accent {
+  color: var(--color-accent);
+}
+
+.site-intro__role {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-align: right;
+  text-transform: uppercase;
+
+  @include respond-below(md) {
+    display: none;
+  }
+}
+
+.site-intro__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: 0;
+  padding-block: clamp(1rem, 4svh, 2.5rem);
+}
+
+.site-intro__mask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.04em 0.16em;
+  margin-block: -0.04em -0.16em;
+
+  &--offset {
+    padding-inline-start: clamp(1.25rem, 10vw, 9.5rem);
+  }
+}
+
+.site-intro__name {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 15vw, 13.5rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+  transform-origin: 0% 100%;
+  will-change: transform;
+}
+
+.site-intro__name-target {
+  color: var(--color-accent);
+}
+
+.site-intro__foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 20px;
+  padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
+  border-block-start: 1px solid var(--color-border);
+
+  @include respond(md) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+.site-intro__meta {
+  color: var(--color-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-intro__track {
+  position: relative;
+  display: block;
+  block-size: 2px;
+  overflow: hidden;
+  background-color: var(--color-border);
+}
+
+.site-intro__bar {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+}
+
+.site-intro__tagline {
+  display: none;
+  max-inline-size: 30ch;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: right;
+
+  @include respond(md) {
+    display: block;
+  }
+}
+
+@include reduced-motion {
+  .site-intro {
     display: none;
   }
 }
