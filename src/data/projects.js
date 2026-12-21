@@ -39,7 +39,8 @@ export const projects = [
   },
   {
     id: 'raha-raha',
-    image: '/projects/raha-raha.webp',
+    // Versioned URL so browsers that cached the old screenshot fetch the new one immediately.
+    image: '/projects/raha-raha.webp?v=2',
     demo: 'https://raha-raha.onrender.com',
     code: 'https://github.com/KennYParK-167/Raharaha-symfony',
     tech: ['Symfony'],

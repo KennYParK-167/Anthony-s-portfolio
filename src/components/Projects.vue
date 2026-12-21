@@ -321,6 +321,7 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .projects {
+  overflow: hidden;
   background-color: var(--color-bg);
   color: var(--color-text);
 

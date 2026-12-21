@@ -15,5 +15,6 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Project screenshots — refresh them with `npm run capture`
+# Always revalidate so replacing a screenshot becomes visible right away.
 /projects/*
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
