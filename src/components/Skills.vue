@@ -364,10 +364,10 @@ useGsap(root, ({ gsap, root }) => {
   flex: none;
   inline-size: 46px;
   block-size: 46px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-xs);
   background-color: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-accent);
 }
 
 .skill-other__title {

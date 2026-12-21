@@ -1,5 +1,6 @@
 import '@fontsource-variable/inter'
 import '@fontsource-variable/inter-tight'
+import '@fontsource/dorsa'
 import './assets/styles/main.scss'
 
 import { createApp } from 'vue'

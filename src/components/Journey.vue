@@ -147,16 +147,16 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .journey {
-  // Journey section. All boxes use the single blue accent with white text.
-  --j-brown: #4464ad;
-  --j-amber: #4464ad;
-  --j-cream: #4464ad;
-  --j-ink: #ffffff;
-  --j-border: #ffffff;
+  // Journey section. All boxes use the single sky-blue accent with dark text.
+  --j-brown: #5b9bd5;
+  --j-amber: #5b9bd5;
+  --j-cream: #5b9bd5;
+  --j-ink: #0a0a0a;
+  --j-border: #0a0a0a;
 
-  // Keep focus/selection/accents on the same single blue inside the section.
+  // Keep focus/selection/accents on the same single sky blue inside the section.
   --color-accent: var(--j-amber);
-  --color-accent-soft: rgba(68, 100, 173, 0.16);
+  --color-accent-soft: rgba(91, 155, 213, 0.16);
   --color-focus: var(--j-cream);
   --color-selection-bg: var(--j-amber);
   --color-selection-text: var(--j-ink);
