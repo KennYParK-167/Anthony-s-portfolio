@@ -147,18 +147,16 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .journey {
-  // Journey section. The boxes themselves are filled with the three palette
-  // colours (solid, alternating: amber → cream → bronze), with dark ink text
-  // for contrast. No alpha, no gradients, flat and sober.
-  --j-brown: #c8641b;
-  --j-amber: #ffb020;
-  --j-cream: #ffd166;
-  --j-ink: #1a130c;
-  --j-border: #1a130c;
+  // Journey section. All boxes use the single blue accent with white text.
+  --j-brown: #4464ad;
+  --j-amber: #4464ad;
+  --j-cream: #4464ad;
+  --j-ink: #ffffff;
+  --j-border: #ffffff;
 
-  // Keep focus/selection/accents in the same warm family inside the section.
+  // Keep focus/selection/accents on the same single blue inside the section.
   --color-accent: var(--j-amber);
-  --color-accent-soft: #33261a;
+  --color-accent-soft: rgba(68, 100, 173, 0.16);
   --color-focus: var(--j-cream);
   --color-selection-bg: var(--j-amber);
   --color-selection-text: var(--j-ink);

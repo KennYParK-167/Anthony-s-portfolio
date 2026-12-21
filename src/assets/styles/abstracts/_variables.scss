@@ -2,23 +2,22 @@
 // Design tokens (SCSS side)
 // Runtime values live in themes/_tokens.scss as CSS custom properties.
 // The visual language is editorial: warm "paper" tones, deep "ink" tones,
-// oversized tight display type and a warm bronze/amber accent trio.
+// oversized tight display type and a single saturated blue accent (#4464ad).
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Brand — saturated warm bronze/amber/cream trio (#c8641b, #ffd166, #ffb020)
-$warm-brown: #c8641b;
-$warm-amber: #ffb020;
-$warm-cream: #ffd166;
+// Brand — one single blue accent (#4464ad), no colour variations.
+$warm-brown: #4464ad;
+$warm-amber: #4464ad;
+$warm-cream: #4464ad;
 
-// Light surfaces use the deep saturated amber so text stays AA on white.
-$accent: #b45309;
-$accent-hover: #92400e;
-$accent-soft: rgba(180, 83, 9, 0.14);
-// Dark surfaces use the vivid amber; the brighter cream is its hover state.
-$accent-dark: #ffb020;
-$accent-dark-hover: #ffd166;
-$accent-dark-soft: rgba(255, 176, 32, 0.16);
-$accent-dark-contrast: #1a130c;
+// Every accent state uses the exact same blue on light and dark surfaces.
+$accent: #4464ad;
+$accent-hover: #4464ad;
+$accent-soft: rgba(68, 100, 173, 0.14);
+$accent-dark: #4464ad;
+$accent-dark-hover: #4464ad;
+$accent-dark-soft: rgba(68, 100, 173, 0.16);
+$accent-dark-contrast: #ffffff;
 
 // Paper palette (light theme) — clean white surfaces
 $paper-bg: #ffffff;
