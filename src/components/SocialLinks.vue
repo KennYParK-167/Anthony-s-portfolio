@@ -40,6 +40,7 @@ const items = computed(() => {
     <li v-for="item in items" :key="item.id">
       <a
         class="social-link"
+        :class="{ 'social-link--github': item.id === 'github' }"
         :href="item.href"
         :target="item.external ? '_blank' : undefined"
         :rel="item.external ? 'noopener noreferrer' : undefined"
@@ -88,6 +89,18 @@ const items = computed(() => {
     background-color: var(--color-accent-soft);
     color: var(--color-accent);
     transform: translateY(-2px);
+  }
+
+  &--github {
+    border-color: #fde74c;
+    background-color: #fde74c;
+    color: #111111;
+
+    @include hover {
+      border-color: #fde74c;
+      background-color: #fde74c;
+      color: #111111;
+    }
   }
 
   @include reduced-motion {

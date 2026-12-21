@@ -233,6 +233,9 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .skills {
+  --skills-accent: #fde74c;
+  --skills-tile: #0a0a0a;
+
   background-color: var(--color-bg);
   color: var(--color-text);
 }
@@ -285,10 +288,10 @@ useGsap(root, ({ gsap, root }) => {
   flex: none;
   inline-size: 50px;
   block-size: 50px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--skills-accent);
   border-radius: var(--radius-xs);
-  background-color: transparent;
-  color: var(--color-accent);
+  background-color: var(--skills-tile);
+  color: var(--skills-accent);
 }
 
 .skill-group__description {
@@ -329,10 +332,15 @@ useGsap(root, ({ gsap, root }) => {
   white-space: normal;
   text-align: start;
   .badge__icon {
+    display: block;
+    box-sizing: content-box;
     flex: none;
     inline-size: 20px;
     block-size: 20px;
-    color: var(--color-accent);
+    padding: 3px;
+    border-radius: var(--radius-xs);
+    background-color: var(--skills-tile);
+    color: var(--skills-accent);
   }
 }
 
@@ -364,10 +372,10 @@ useGsap(root, ({ gsap, root }) => {
   flex: none;
   inline-size: 46px;
   block-size: 46px;
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--skills-accent);
   border-radius: var(--radius-xs);
-  background-color: transparent;
-  color: var(--color-accent);
+  background-color: var(--skills-tile);
+  color: var(--skills-accent);
 }
 
 .skill-other__title {

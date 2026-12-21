@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Buttons — sky-blue accent (#5b9bd5) fills and outlines, 50px touch targets,
+// Buttons — solid yellow (#fde74c) with dark ink, 50px touch targets,
 // architectural 2px corners.
 // ─────────────────────────────────────────────────────────────────────────────
 .btn {
@@ -58,28 +58,28 @@
     transition: transform var(--transition-base);
   }
 
-  // Primary: solid sky-blue accent.
+  // Primary: solid yellow button.
   &--primary {
-    background-color: var(--color-accent);
-    color: var(--color-accent-contrast);
+    background-color: #fde74c;
+    color: #111111;
 
     @include hover {
-      background-color: var(--color-accent);
-      color: var(--color-accent-contrast);
+      background-color: #fde74c;
+      color: #111111;
       transform: translateY(-2px);
     }
   }
 
-  // Secondary: quiet sky-blue outlined button.
+  // Secondary: yellow button using the same solid treatment.
   &--secondary {
-    background-color: transparent;
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+    background-color: #fde74c;
+    border-color: #fde74c;
+    color: #111111;
 
     @include hover {
-      border-color: var(--color-accent);
-      background-color: var(--color-accent-soft);
-      color: var(--color-accent);
+      border-color: #fde74c;
+      background-color: #fde74c;
+      color: #111111;
       transform: translateY(-2px);
     }
   }

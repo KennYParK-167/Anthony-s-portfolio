@@ -681,10 +681,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
               class="site-intro__mask"
               :class="{ 'site-intro__mask--offset': wordIndex > 0 }"
             >
-              <span
-                class="site-intro__name"
-                :class="{ 'site-intro__name--dorsa': word.isLast }"
-              >
+              <span class="site-intro__name">
                 {{ word.before
                 }}<span v-if="word.target" class="site-intro__name-target">{{
                   word.target
@@ -724,7 +721,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
               class="hero__name"
             >
               <template v-for="word in nameWords" :key="word.key">
-                <span class="hero__word" :class="{ 'hero__word--dorsa': word.isLast }">
+                <span class="hero__word">
                   <span
                     v-for="ch in word.chars"
                     :key="ch.key"
@@ -946,14 +943,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__word {
   display: inline-block;
   white-space: nowrap;
-
-  &--dorsa {
-    font-family: 'Dorsa', var(--font-display);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0;
-    font-synthesis: style;
-  }
 }
 
 .hero__char {
@@ -1911,14 +1900,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   letter-spacing: -0.07em;
   transform-origin: 0% 100%;
   will-change: transform;
-
-  &--dorsa {
-    font-family: 'Dorsa', var(--font-display);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0;
-    font-synthesis: style;
-  }
 }
 
 .site-intro__name-target {
