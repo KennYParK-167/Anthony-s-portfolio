@@ -10,49 +10,49 @@ $warm-brown: #a57548;
 $warm-amber: #f6c28b;
 $warm-cream: #fcd7ad;
 
-// Light surfaces use the deep bronze so text stays AA on paper tones.
-$accent: #8a5a2b;
-$accent-hover: #6f4620;
-$accent-soft: rgba(138, 90, 43, 0.12);
+// Light surfaces use the bronze itself; dark surfaces use amber/cream.
+$accent: #a57548;
+$accent-hover: #8a5a2b;
+$accent-soft: rgba(165, 117, 72, 0.14);
 // Dark surfaces use the amber; cream is its hover state.
 $accent-dark: #f6c28b;
 $accent-dark-hover: #fcd7ad;
-$accent-dark-soft: rgba(246, 194, 139, 0.12);
+$accent-dark-soft: rgba(246, 194, 139, 0.14);
 $accent-dark-contrast: #1a130c;
 
-// Paper palette (light theme) — warm cream paper
-$paper-bg: #f6efe3;
-$paper-bg-subtle: #eee4d3;
-$paper-surface: #fffaf1;
-$paper-surface-muted: #f1e7d7;
-$paper-text: #171614;
-$paper-text-muted: #6a625a;
-$paper-placeholder: #776e65;
-$paper-border: #e0d2be;
-$paper-border-strong: #c4ae92;
+// Paper palette (light theme) — clean white surfaces
+$paper-bg: #ffffff;
+$paper-bg-subtle: #f4f4f4;
+$paper-surface: #ffffff;
+$paper-surface-muted: #f2f2f2;
+$paper-text: #111111;
+$paper-text-muted: #5c5c5c;
+$paper-placeholder: #737373;
+$paper-border: #e2e2e2;
+$paper-border-strong: #c2c2c2;
 
 // Ink palette (always-dark sections: hero, projects, journey, footer)
-// Neutral, sober modern black — the warmth comes from accents only.
+// Neutral modern black with pure white text — colour comes from accents only.
 $ink-bg: #0a0a0a;
-$ink-bg-subtle: #101010;
-$ink-surface: #161616;
-$ink-surface-muted: #1e1e1e;
-$ink-text: #f5f4f1;
-$ink-text-muted: #a6a5a1;
-$ink-placeholder: #8c8b87;
-$ink-border: #272727;
-$ink-border-strong: #3d3d3d;
+$ink-bg-subtle: #111111;
+$ink-surface: #171717;
+$ink-surface-muted: #1f1f1f;
+$ink-text: #ffffff;
+$ink-text-muted: #a8a8a8;
+$ink-placeholder: #8f8f8f;
+$ink-border: #292929;
+$ink-border-strong: #404040;
 
 // Charcoal palette (dark theme for paper sections) — neutral dark grey
-$charcoal-bg: #121212;
-$charcoal-bg-subtle: #181818;
-$charcoal-surface: #1c1c1c;
-$charcoal-surface-muted: #242424;
-$charcoal-text: #f5f4f1;
-$charcoal-text-muted: #a6a5a1;
-$charcoal-placeholder: #8c8b87;
-$charcoal-border: #2d2d2d;
-$charcoal-border-strong: #454545;
+$charcoal-bg: #131313;
+$charcoal-bg-subtle: #191919;
+$charcoal-surface: #1d1d1d;
+$charcoal-surface-muted: #252525;
+$charcoal-text: #ffffff;
+$charcoal-text-muted: #a8a8a8;
+$charcoal-placeholder: #8f8f8f;
+$charcoal-border: #2e2e2e;
+$charcoal-border-strong: #474747;
 
 // Feedback colours
 $error-light: #b42318;

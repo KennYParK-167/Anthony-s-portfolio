@@ -143,12 +143,12 @@ const introShowcaseChars = introShowcaseWords.flatMap((word, wordIndex) =>
 // src/assets/styles/abstracts/_variables.scss).
 const PALETTES = {
   intro: {
-    light: { bg: [10, 10, 10], text: [245, 244, 241] }, // ink palette
-    dark: { bg: [246, 239, 227], text: [23, 22, 20] }, // paper (light) palette
+    light: { bg: [10, 10, 10], text: [255, 255, 255] }, // ink palette
+    dark: { bg: [255, 255, 255], text: [17, 17, 17] }, // paper (light) palette
   },
   normal: {
-    light: { bg: [246, 239, 227], text: [23, 22, 20] }, // paper (light)
-    dark: { bg: [18, 18, 18], text: [245, 244, 241] }, // charcoal (dark)
+    light: { bg: [255, 255, 255], text: [17, 17, 17] }, // paper (light)
+    dark: { bg: [19, 19, 19], text: [255, 255, 255] }, // charcoal (dark)
   },
 }
 
@@ -852,10 +852,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     --color-accent: #{$accent};
     --color-accent-hover: #{$accent-hover};
     --color-accent-soft: #{$accent-soft};
-    --color-accent-contrast: #fff8ef;
+    --color-accent-contrast: #ffffff;
     --color-focus: #{$accent};
     --color-selection-bg: #{$accent};
-    --color-selection-text: #fff8ef;
+    --color-selection-text: #ffffff;
   }
 }
 
@@ -1349,7 +1349,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   overflow: hidden;
   color: var(--third-ink);
   --third-bg: #{$accent};
-  --third-ink: #fffaf1;
+  --third-ink: #ffffff;
   --third-muted: rgba(255, 250, 241, 0.78);
   --third-line: rgba(255, 250, 241, 0.26);
   --third-edge: rgba(255, 250, 241, 0.92);

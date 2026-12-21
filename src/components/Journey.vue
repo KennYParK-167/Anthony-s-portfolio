@@ -147,17 +147,14 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .journey {
-  // Journey section. Accents use the warm palette; surfaces stay neutral
-  // black/charcoal (solid colours, no alpha, no gradients) to keep the boxes
-  // sober.
+  // Journey section. The boxes themselves are filled with the three palette
+  // colours (solid, alternating: amber → cream → bronze), with dark ink text
+  // for contrast. No alpha, no gradients, flat and sober.
   --j-brown: #a57548;
   --j-amber: #f6c28b;
   --j-cream: #fcd7ad;
   --j-ink: #1a130c;
-  --j-surface: #161616;
-  --j-panel: #1f1f1f;
-  --j-body: #b3b1ac;
-  --j-border: #a57548;
+  --j-border: #1a130c;
 
   // Keep focus/selection/accents in the same warm family inside the section.
   --color-accent: var(--j-amber);
@@ -206,6 +203,19 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .timeline__item {
+
+  &:nth-child(1) .timeline__card {
+    background-color: var(--j-amber);
+  }
+
+  &:nth-child(2) .timeline__card {
+    background-color: var(--j-cream);
+  }
+
+  &:nth-child(3) .timeline__card {
+    background-color: var(--j-brown);
+  }
+
   position: sticky;
   inset-block-start: calc(var(--stack-top) + var(--stack-index, 0) * var(--stack-step));
   z-index: calc(var(--stack-index, 0) + 1);
@@ -220,7 +230,7 @@ useGsap(root, ({ gsap, root }) => {
   min-block-size: min(80svh, calc(100svh - var(--header-height) - 4.5rem));
   padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;
-  background-color: var(--j-surface);
+  color: var(--j-ink);
   border: 1px solid var(--j-border);
   border-radius: 0;
   box-shadow: none;
@@ -240,17 +250,17 @@ useGsap(root, ({ gsap, root }) => {
   justify-content: center;
   inline-size: 42px;
   block-size: 42px;
-  background-color: var(--j-amber);
-  color: var(--j-ink);
+  background-color: var(--j-ink);
+  color: var(--j-amber);
 }
 
 .timeline__status {
   gap: 8px;
   min-block-size: 30px;
   padding: 4px 12px;
-  background-color: var(--j-panel);
-  border: 1px solid var(--j-brown);
-  color: var(--j-cream);
+  background-color: var(--j-ink);
+  border: 1px solid var(--j-ink);
+  color: var(--j-amber);
   font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -271,7 +281,7 @@ useGsap(root, ({ gsap, root }) => {
 
 .timeline__title {
   max-inline-size: 24ch;
-  color: var(--j-cream);
+  color: var(--j-ink);
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 1.25rem + 2.4vw, 3.5rem);
   font-weight: 750;
@@ -283,7 +293,7 @@ useGsap(root, ({ gsap, root }) => {
 .timeline__description {
   margin-block-start: clamp(0.75rem, 1.6vw, 1.15rem);
   max-inline-size: 52ch;
-  color: var(--j-body);
+  color: var(--j-ink);
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
   line-height: 1.65;
   text-wrap: pretty;
@@ -294,7 +304,7 @@ useGsap(root, ({ gsap, root }) => {
   position: absolute;
   inset-block-start: clamp(1.35rem, 3vw, 2.75rem);
   inset-inline-end: clamp(1.35rem, 3vw, 2.75rem);
-  color: var(--j-amber);
+  color: var(--j-ink);
 
   @include respond(lg) {
     display: block;
