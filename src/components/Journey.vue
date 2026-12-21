@@ -117,7 +117,7 @@ useGsap(root, ({ gsap, root }) => {
                 <component :is="item.icon" :size="20" :stroke-width="1.8" />
               </span>
 
-              <span class="badge badge--accent timeline__status">
+              <span class="badge timeline__status">
                 <span class="timeline__status-dot" aria-hidden="true"></span>
                 {{ t(`journey.items.${item.id}.status`) }}
               </span>
@@ -193,15 +193,10 @@ useGsap(root, ({ gsap, root }) => {
   min-block-size: min(80svh, calc(100svh - var(--header-height) - 4.5rem));
   padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;
-  background-color: var(--color-surface);
-  background-image: radial-gradient(
-    120% 150% at 100% 0%,
-    rgba(94, 234, 212, 0.09),
-    transparent 46%
-  );
-  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 0;
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
   will-change: transform, filter;
 }
 
@@ -216,20 +211,20 @@ useGsap(root, ({ gsap, root }) => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 42px;
-  block-size: 42px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  color: var(--color-accent);
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--color-text-muted);
 }
 
 .timeline__status {
   gap: 8px;
-  min-block-size: 30px;
-  padding: 4px 13px;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-muted);
   font-size: 0.6875rem;
-  font-weight: 650;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
