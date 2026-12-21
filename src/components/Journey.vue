@@ -165,11 +165,11 @@ useGsap(root, ({ gsap, root }) => {
   color: var(--color-text);
 
   :deep(.section-heading__eyebrow) {
-    border-block-start-color: var(--j-border);
+    border-block-start-color: var(--color-border-strong);
   }
 
   :deep(.section-heading__label) {
-    color: var(--j-amber);
+    color: var(--color-accent);
   }
 }
 

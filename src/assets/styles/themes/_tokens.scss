@@ -5,8 +5,8 @@
 //
 //   paper  → follows the theme: warm cream in light mode, charcoal in dark mode
 //            (used by About, Skills, Contact and the page background)
-//   ink    → always near-black with warm off-white text
-//            (used by the header, Hero, Projects, Journey and Footer)
+//   ink    → theme-aware editorial band: warm sand in light mode, deep ink in
+//            dark mode (used by the header, Hero, Projects, Journey and Footer)
 //
 // Custom properties are declared on the tone root itself, so any subtree with
 // [data-tone] overrides the inherited theme for every component inside it.
@@ -188,7 +188,13 @@
   @include palette-charcoal;
 }
 
-// Ink sections and the header are always dark.
+// Ink sections follow the theme too: warm sand band in light mode, deep ink
+// in dark mode. Components keep reading the same semantic tokens.
 [data-tone='ink'] {
+  @include palette-paper;
+  --color-bg: #{$paper-bg-subtle};
+}
+
+:root[data-theme='dark'] [data-tone='ink'] {
   @include palette-ink;
 }
