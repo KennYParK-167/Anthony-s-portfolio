@@ -896,22 +896,22 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 }
 
 // Portrait from the v1 portfolio: black & white transparent cut-out, sitting
-// behind the first name on the left of the hero and fading toward the right
-// and bottom. It inverts to white when the hero surface is dark.
+// behind the first name on the right of the hero and fading toward the left
+// and bottom.
 .hero__portrait {
   position: absolute;
-  inset-block-start: clamp(8rem, 26svh, 14rem);
-  inset-inline-start: 0;
+  inset-block-start: clamp(10rem, 30svh, 16rem);
+  inset-inline-end: 0;
   z-index: 0;
   inline-size: min(72vw, 22rem);
   pointer-events: none;
   user-select: none;
   opacity: 0.16;
   -webkit-mask-image:
-    linear-gradient(90deg, #000 0%, #000 56%, transparent 100%),
+    linear-gradient(to left, #000 0%, #000 56%, transparent 100%),
     linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
   mask-image:
-    linear-gradient(90deg, #000 0%, #000 56%, transparent 100%),
+    linear-gradient(to left, #000 0%, #000 56%, transparent 100%),
     linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
@@ -921,20 +921,18 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     inline-size: 100%;
     block-size: auto;
     filter: grayscale(1) contrast(1.05);
-    transition: filter var(--transition-base);
   }
 
   @include respond(lg) {
-    inset-block-start: calc(var(--header-height) + clamp(0.5rem, 2svh, 1.5rem));
+    inset-block-start: calc(var(--header-height) + clamp(2rem, 5svh, 3.5rem));
     inline-size: clamp(20rem, 38vw, 30rem);
     opacity: 0.22;
   }
 }
 
-// White version on dark hero surfaces: light intro on light theme, and the
-// normal charcoal hero on dark theme. Light surfaces keep the black version.
-:root[data-theme='dark'] .hero:not(.is-intro) .hero__portrait img,
-:root:not([data-theme='dark']) .hero.is-intro .hero__portrait img {
+// White version on the normal dark-theme hero surface only (no inversion
+// during the light intro / theme change).
+:root[data-theme='dark'] .hero:not(.is-intro) .hero__portrait img {
   filter: grayscale(1) invert(1) contrast(1.05);
 }
 
