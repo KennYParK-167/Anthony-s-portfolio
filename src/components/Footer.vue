@@ -25,6 +25,11 @@ useGsap(root, ({ gsap, root }) => {
   const topLink = root.querySelector('.site-footer__top-link')
   const bottom = root.querySelector('.site-footer__bottom')
 
+  // Every start position is wrapped in clamp(): on very tall viewports the
+  // footer sits within the last few percent of the page, so a plain "top 92%"
+  // can fall past the maximum scroll position and never fire — leaving the
+  // footer stuck at opacity 0. clamp() falls back to the very bottom of the
+  // page, so the reveal always plays on any screen size.
   if (logo) {
     gsap.from(logo, {
       yPercent: 48,
@@ -32,7 +37,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 1.15,
       ease: 'expo.out',
-      scrollTrigger: { trigger: root, start: 'top 92%', once: true },
+      scrollTrigger: { trigger: root, start: 'clamp(top 92%)', once: true },
     })
   }
 
@@ -43,7 +48,7 @@ useGsap(root, ({ gsap, root }) => {
       duration: 0.9,
       delay: 0.12,
       ease: 'power3.out',
-      scrollTrigger: { trigger: root, start: 'top 88%', once: true },
+      scrollTrigger: { trigger: root, start: 'clamp(top 88%)', once: true },
     })
   }
 
@@ -53,7 +58,11 @@ useGsap(root, ({ gsap, root }) => {
     duration: 0.6,
     ease: 'back.out(1.8)',
     stagger: 0.06,
-    scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 92%', once: true },
+    scrollTrigger: {
+      trigger: root.querySelector('.site-footer__middle'),
+      start: 'clamp(top 92%)',
+      once: true,
+    },
   })
 
   if (topLink) {
@@ -62,7 +71,11 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 0.65,
       ease: 'back.out(1.8)',
-      scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 92%', once: true },
+      scrollTrigger: {
+        trigger: root.querySelector('.site-footer__middle'),
+        start: 'clamp(top 92%)',
+        once: true,
+      },
     })
   }
 
@@ -72,7 +85,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 0.8,
       ease: 'power3.out',
-      scrollTrigger: { trigger: bottom, start: 'top 96%', once: true },
+      scrollTrigger: { trigger: bottom, start: 'clamp(top 96%)', once: true },
     })
   }
 })
@@ -117,7 +130,7 @@ useGsap(root, ({ gsap, root }) => {
 
 .site-footer {
   overflow: clip;
-  padding-block: clamp(3.5rem, 8vw, 7rem) 28px;
+  padding-block: clamp(3.5rem, 8vw, 7rem) 1.75rem;
   background-color: var(--color-bg);
   color: var(--color-text);
 }
@@ -174,9 +187,9 @@ useGsap(root, ({ gsap, root }) => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px 24px;
+  gap: 1.25rem 1.5rem;
   margin-block-start: clamp(2.25rem, 5vw, 4rem);
-  padding-block: 24px;
+  padding-block: 1.5rem;
   border-block-start: 1px solid var(--color-border);
   border-block-end: 1px solid var(--color-border);
 }
@@ -185,7 +198,7 @@ useGsap(root, ({ gsap, root }) => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
+  gap: 0.75rem 1rem;
 }
 
 .site-footer__socials-label {
@@ -202,8 +215,8 @@ useGsap(root, ({ gsap, root }) => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  padding-block-start: 24px;
+  gap: 1rem 1.5rem;
+  padding-block-start: 1.5rem;
 }
 
 .site-footer__legal {
@@ -228,9 +241,9 @@ useGsap(root, ({ gsap, root }) => {
 .site-footer__top-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-block-size: 44px;
-  padding: 8px 16px;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);
   color: var(--color-text);

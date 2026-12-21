@@ -9,9 +9,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-block-size: 50px;
-  padding: 0 24px;
+  gap: 0.625rem;
+  min-block-size: 3.125rem;
+  padding: 0 1.5rem;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-size: 0.9375rem;
@@ -36,7 +36,7 @@
   &::after {
     content: '';
     position: absolute;
-    inset: -4px;
+    inset: -0.25rem;
     border-radius: inherit;
   }
 
@@ -53,8 +53,8 @@
 
   &__icon {
     flex: none;
-    inline-size: 18px;
-    block-size: 18px;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
     transition: transform var(--transition-base);
   }
 
@@ -95,8 +95,8 @@
   }
 
   &--sm {
-    min-block-size: 44px;
-    padding-inline: 16px;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
     font-size: 0.875rem;
   }
 
@@ -106,7 +106,7 @@
 
   @include hover {
     .btn__icon--shift {
-      transform: translateX(3px);
+      transform: translateX(0.1875rem);
     }
   }
 }

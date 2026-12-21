@@ -80,7 +80,7 @@ useGsap(root, ({ gsap, root }) => {
 
     // Row + header: bouncy reveal when the group enters the viewport.
     const headerTl = gsap.timeline({
-      scrollTrigger: { trigger: group, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: group, start: 'clamp(top 50%)', once: true },
       defaults: { ease: 'back.out(1.9)' },
     })
     headerTl.to(group, { opacity: 1, y: 0, duration: 0.9, ease: 'back.out(1.35)' }, 0)
@@ -126,7 +126,7 @@ useGsap(root, ({ gsap, root }) => {
       // Created inside gsap.context() so it is reverted on unmount.
       ScrollTrigger.create({
         trigger: badgesList,
-        start: 'top 50%',
+        start: 'clamp(top 50%)',
         once: true,
         onEnter: revealBadges,
       })
@@ -146,7 +146,7 @@ useGsap(root, ({ gsap, root }) => {
     if (badges.length) gsap.set(badges, { opacity: 0, scale: 0.6, y: 12 })
 
     const otherTl = gsap.timeline({
-      scrollTrigger: { trigger: other, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: other, start: 'clamp(top 50%)', once: true },
       defaults: { ease: 'back.out(2)' },
     })
     otherTl.to(other, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)
@@ -255,7 +255,7 @@ useGsap(root, ({ gsap, root }) => {
 // ── Toolbox rows (editorial, no framed cards) ────────────────────────────────
 .skill-group {
   min-inline-size: 0;
-  padding-block-start: clamp(14px, 1.4vw, 20px);
+  padding-block-start: clamp(0.875rem, 1.4vw, 1.25rem);
   border-block-start: 1px solid var(--color-border-strong);
   background-color: transparent;
 }
@@ -272,7 +272,7 @@ useGsap(root, ({ gsap, root }) => {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 0.875rem;
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem);
@@ -286,8 +286,8 @@ useGsap(root, ({ gsap, root }) => {
   align-items: center;
   justify-content: center;
   flex: none;
-  inline-size: 50px;
-  block-size: 50px;
+  inline-size: 3.125rem;
+  block-size: 3.125rem;
   border: 1px solid var(--skills-accent);
   border-radius: var(--radius-xs);
   background-color: var(--skills-tile);
@@ -295,7 +295,7 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .skill-group__description {
-  margin-block-start: 14px;
+  margin-block-start: 0.875rem;
   max-inline-size: 36ch;
   color: var(--color-text-muted);
   font-size: 1rem;
@@ -306,7 +306,7 @@ useGsap(root, ({ gsap, root }) => {
 .skill-group__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.75rem;
   margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
 
   > li {
@@ -318,10 +318,10 @@ useGsap(root, ({ gsap, root }) => {
 
 .skill-badge {
   max-inline-size: 100%;
-  min-block-size: 54px;
+  min-block-size: 3.375rem;
   justify-content: flex-start;
-  gap: 10px;
-  padding: 10px 18px;
+  gap: 0.625rem;
+  padding: 0.625rem 1.125rem;
   border-color: var(--color-border-strong);
   border-radius: var(--radius-sm);
   background-color: transparent;
@@ -335,9 +335,9 @@ useGsap(root, ({ gsap, root }) => {
     display: block;
     box-sizing: content-box;
     flex: none;
-    inline-size: 20px;
-    block-size: 20px;
-    padding: 3px;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding: 0.1875rem;
     border-radius: var(--radius-xs);
     background-color: var(--skills-tile);
     color: var(--skills-accent);
@@ -350,9 +350,9 @@ useGsap(root, ({ gsap, root }) => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 28px;
+  gap: 1.125rem 1.75rem;
   margin-block-start: clamp(2rem, 4vw, 3rem);
-  padding: clamp(18px, 2.5vw, 26px);
+  padding: clamp(1.125rem, 2.5vw, 1.625rem);
   border: 1px dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
   background-color: transparent;
@@ -361,7 +361,7 @@ useGsap(root, ({ gsap, root }) => {
 .skill-other__heading {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
   min-inline-size: 0;
 }
 
@@ -370,8 +370,8 @@ useGsap(root, ({ gsap, root }) => {
   align-items: center;
   justify-content: center;
   flex: none;
-  inline-size: 46px;
-  block-size: 46px;
+  inline-size: 2.875rem;
+  block-size: 2.875rem;
   border: 1px solid var(--skills-accent);
   border-radius: var(--radius-xs);
   background-color: var(--skills-tile);
@@ -387,7 +387,7 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .skill-other__description {
-  margin-block-start: 4px;
+  margin-block-start: 0.25rem;
   color: var(--color-text-muted);
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -396,11 +396,11 @@ useGsap(root, ({ gsap, root }) => {
 .skill-other__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 
   .badge {
-    min-block-size: 46px;
-    padding: 8px 18px;
+    min-block-size: 2.875rem;
+    padding: 0.5rem 1.125rem;
     border-radius: var(--radius-sm);
     background-color: transparent;
     font-size: 1rem;

@@ -63,15 +63,15 @@ const items = computed(() => {
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background-color: transparent;

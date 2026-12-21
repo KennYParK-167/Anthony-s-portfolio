@@ -49,10 +49,10 @@ defineProps({
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0.5rem;
   inline-size: 100%;
   block-size: 100%;
-  padding: 24px;
+  padding: 1.5rem;
   background:
     radial-gradient(circle at 20% 15%, var(--color-accent-soft), transparent 55%),
     linear-gradient(135deg, var(--color-surface-muted), var(--color-surface));
@@ -63,9 +63,9 @@ defineProps({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 56px;
-  block-size: 56px;
-  margin-block-end: 4px;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  margin-block-end: 0.25rem;
   border-radius: var(--radius-sm);
   background-color: var(--color-accent);
   color: var(--color-accent-contrast);

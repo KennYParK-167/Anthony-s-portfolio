@@ -43,6 +43,10 @@ useGsap(root, ({ gsap, root }) => {
   const list = root.querySelector('.channels')
   const card = root.querySelector('.contact__form-card')
 
+  // clamp() keeps these reveals reachable on very tall viewports, where the
+  // contact block sits inside the last 50% of the page and a plain "top 50%"
+  // would fall past the maximum scroll position (see Footer.vue).
+
   // Callout wipes open from the left; channels slide in from alternating sides.
   if (notice && info) {
     gsap.fromTo(
@@ -53,7 +57,7 @@ useGsap(root, ({ gsap, root }) => {
         x: 0,
         duration: 0.9,
         ease: 'expo.out',
-        scrollTrigger: { trigger: info, start: 'top 50%', once: true },
+        scrollTrigger: { trigger: info, start: 'clamp(top 50%)', once: true },
       },
     )
   }
@@ -65,7 +69,7 @@ useGsap(root, ({ gsap, root }) => {
       duration: 0.8,
       ease: 'power3.out',
       stagger: 0.09,
-      scrollTrigger: { trigger: list, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: list, start: 'clamp(top 50%)', once: true },
     })
   }
 
@@ -77,7 +81,7 @@ useGsap(root, ({ gsap, root }) => {
       scale: 0.94,
       duration: 0.95,
       ease: 'back.out(1.5)',
-      scrollTrigger: { trigger: card, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: card, start: 'clamp(top 50%)', once: true },
     })
   }
 })
@@ -488,9 +492,9 @@ async function resetForm() {
 .contact__notice {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-block-end: 24px;
-  padding: 14px 16px;
+  gap: 0.75rem;
+  margin-block-end: 1.5rem;
+  padding: 0.875rem 1rem;
   border: 1px solid var(--color-border);
   border-inline-start: 2px solid var(--color-accent);
   border-radius: 0;
@@ -515,9 +519,9 @@ async function resetForm() {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  min-block-size: 76px;
-  padding: 14px 4px;
+  gap: 0.875rem;
+  min-block-size: 4.75rem;
+  padding: 0.875rem 0.25rem;
   border-block-end: 1px solid var(--color-border);
   color: var(--color-text);
   transition: color var(--transition-fast);
@@ -529,7 +533,7 @@ async function resetForm() {
 
     .channel__arrow {
       color: var(--color-accent);
-      transform: translate(3px, -3px);
+      transform: translate(0.1875rem, -3px);
     }
 
     .channel__icon {
@@ -544,8 +548,8 @@ async function resetForm() {
   align-items: center;
   justify-content: center;
   flex: none;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   color: var(--color-text-muted);
@@ -589,7 +593,7 @@ async function resetForm() {
 
 // ── Right column: form card ──────────────────────────────────────────────────
 .contact__form-card {
-  padding: clamp(22px, 3.5vw, 40px);
+  padding: clamp(1.375rem, 3.5vw, 2.5rem);
   border-radius: var(--radius-lg);
   box-shadow: none;
 }
@@ -603,7 +607,7 @@ async function resetForm() {
 }
 
 .contact-form__subtitle {
-  margin-block-start: 6px;
+  margin-block-start: 0.375rem;
   color: var(--color-text-muted);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -612,14 +616,14 @@ async function resetForm() {
 .contact-form__fields {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-block-start: 24px;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
 }
 
 .contact-form__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 1rem;
 
   @include respond(md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -627,7 +631,7 @@ async function resetForm() {
 }
 
 .contact-form__submit {
-  margin-block-start: 24px;
+  margin-block-start: 1.5rem;
 }
 
 .contact-form__spinner {
@@ -644,9 +648,9 @@ async function resetForm() {
 .form-alert {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin-block-start: 16px;
-  padding: 12px 16px;
+  gap: 0.625rem;
+  margin-block-start: 1rem;
+  padding: 0.75rem 1rem;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font-size: 0.875rem;
@@ -679,7 +683,7 @@ async function resetForm() {
   color: var(--color-accent);
   font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.1875rem;
 
   @include focus-ring(2px);
 }
@@ -690,7 +694,7 @@ async function resetForm() {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-block-size: 420px;
+  min-block-size: 26.25rem;
 
   &:focus {
     outline: none;
@@ -701,9 +705,9 @@ async function resetForm() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 56px;
-  block-size: 56px;
-  margin-block-end: 20px;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  margin-block-end: 1.25rem;
   border-radius: var(--radius-sm);
   background-color: var(--color-accent-soft);
   color: var(--color-accent);
@@ -717,14 +721,14 @@ async function resetForm() {
 }
 
 .form-state__text {
-  margin-block-start: 8px;
+  margin-block-start: 0.5rem;
   max-inline-size: 46ch;
   color: var(--color-text-muted);
   line-height: 1.7;
 }
 
 .form-state__button {
-  margin-block-start: 24px;
+  margin-block-start: 1.5rem;
 }
 
 // ── Transitions ──────────────────────────────────────────────────────────────
@@ -738,7 +742,7 @@ async function resetForm() {
 .form-state-enter-from,
 .form-state-leave-to {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(0.5rem);
 }
 
 // ── Reduced motion ───────────────────────────────────────────────────────────

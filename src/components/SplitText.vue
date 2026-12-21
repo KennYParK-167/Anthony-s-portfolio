@@ -86,7 +86,9 @@ function play() {
         ...tween,
         scrollTrigger: {
           trigger: root.value,
-          start: props.start,
+          // clamp() keeps the reveal reachable on very tall viewports, where a
+          // percentage start can sit past the maximum scroll position.
+          start: props.start.startsWith('clamp(') ? props.start : `clamp(${props.start})`,
           once: true,
         },
       })

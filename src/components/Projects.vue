@@ -229,7 +229,7 @@ useGsap(root, ({ gsap, root }) => {
         duration: 0.85,
         delay: index * 0.06,
         ease: 'back.out(1.5)',
-        scrollTrigger: { trigger: track, start: 'top 50%', once: true },
+        scrollTrigger: { trigger: track, start: 'clamp(top 50%)', once: true },
       })
     })
 
@@ -339,7 +339,7 @@ useGsap(root, ({ gsap, root }) => {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px 16px;
+  gap: 0.625rem 1rem;
   margin-block-end: clamp(1rem, 2vw, 1.5rem);
   color: var(--color-text-muted);
   font-size: 0.6875rem;
@@ -353,7 +353,7 @@ useGsap(root, ({ gsap, root }) => {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 14px;
+  gap: 0.375rem 0.875rem;
   min-inline-size: 0;
 }
 
@@ -362,7 +362,7 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .projects__rail-count {
-  padding-inline-start: 14px;
+  padding-inline-start: 0.875rem;
   border-inline-start: 1px solid var(--color-border-strong);
 }
 
@@ -398,8 +398,8 @@ useGsap(root, ({ gsap, root }) => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);
   background-color: transparent;
@@ -450,7 +450,7 @@ useGsap(root, ({ gsap, root }) => {
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: flex-end;
-    gap: 6px 14px;
+    gap: 0.375rem 0.875rem;
     min-inline-size: 0;
   }
 
@@ -466,7 +466,7 @@ useGsap(root, ({ gsap, root }) => {
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
   }
 }
 
@@ -494,7 +494,7 @@ useGsap(root, ({ gsap, root }) => {
     inline-size: max-content;
     margin-inline: 0;
     padding-inline: var(--gutter);
-    padding-block: 6px 14px;
+    padding-block: 0.375rem 0.875rem;
   }
 
   .projects__panel {
@@ -510,7 +510,7 @@ useGsap(root, ({ gsap, root }) => {
   .projects__rail-nav {
     display: inline-flex;
     flex: none;
-    gap: 6px;
+    gap: 0.375rem;
   }
 }
 
@@ -520,7 +520,7 @@ useGsap(root, ({ gsap, root }) => {
     display: flex;
     flex-direction: column;
     block-size: 100svh;
-    padding-block: calc(var(--header-height) + 14px) 18px;
+    padding-block: calc(var(--header-height) + 0.875rem) 1.125rem;
   }
 
   .projects.is-pinned .projects__rail-meta {

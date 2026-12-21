@@ -161,7 +161,7 @@ watch(
   flex-direction: column;
   inline-size: 100%;
   min-inline-size: 0;
-  scroll-margin-top: calc(var(--header-height) + 24px);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
 
   @include hover {
     .project-card__image {
@@ -213,7 +213,7 @@ watch(
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding-block-start: clamp(18px, 2.4vw, 28px);
+  padding-block-start: clamp(1.125rem, 2.4vw, 1.75rem);
 }
 
 .project-card__title {
@@ -227,7 +227,7 @@ watch(
 }
 
 .project-card__description {
-  margin-block-start: 10px;
+  margin-block-start: 0.625rem;
   max-inline-size: 46ch;
   color: var(--color-text-muted);
   font-size: 1rem;
@@ -237,15 +237,15 @@ watch(
 .project-card__tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-block-start: 16px;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
 }
 
 .project-card__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-block-start: 24px;
+  gap: 0.625rem;
+  margin-block-start: 1.5rem;
 }
 
 @include reduced-motion {

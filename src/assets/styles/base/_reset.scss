@@ -16,9 +16,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  // Fluid root: 16px up to a 1440×900 reference, then scales uniformly with
+  // the limiting viewport dimension (width or height, whichever is tighter)
+  // so text, buttons, icons and spacing keep their exact proportions.
+  font-size: 16px;
+  font-size: clamp(16px, min(100vw / 90, 100vh / 56.25), 40px);
+  font-size: clamp(16px, min(100vw / 90, 100svh / 56.25), 40px);
   scroll-behavior: smooth;
   // Keep anchor targets clear of the sticky header.
-  scroll-padding-top: calc(var(--header-height) + 16px);
+  scroll-padding-top: calc(var(--header-height) + 1rem);
   background-color: var(--color-bg);
   overflow-x: clip;
 
@@ -41,11 +47,27 @@ body {
   overflow-x: clip;
 }
 
+// While the inverted hero acts as a full-bleed opening, match the side
+// letterbox bands to its palette (JS keeps this in sync during the crossfade).
+body:has(.hero.is-intro) {
+  background-color: $ink-bg;
+}
+
+:root[data-theme='dark'] body:has(.hero.is-intro) {
+  background-color: $paper-bg;
+}
+
+// Displayed content is capped at a 20:9 aspect ratio on ultra-wide screens;
+// narrower screens use the full viewport width.
 #app {
   display: flex;
   flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: calc(100vh / 0.45);
+  max-inline-size: calc(100svh / 0.45);
   min-height: 100vh;
   min-height: 100dvh;
+  margin-inline: auto;
 }
 
 main {

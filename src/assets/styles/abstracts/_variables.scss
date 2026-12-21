@@ -72,13 +72,13 @@ $breakpoints: (
   xl: 1440px,
 );
 
-// Layout — spacing follows an 8px scale
-$space-unit: 8px;
-$container-max: 1280px;
-$header-height-mobile: 64px;
-$header-height-desktop: 72px;
-$gutter-mobile: 20px;
-$gutter-desktop: 32px;
+// Layout — spacing follows an 8px scale (rem-based so the whole UI scales together)
+$space-unit: 0.5rem;
+$container-max: 80rem;
+$header-height-mobile: 4rem;
+$header-height-desktop: 4.5rem;
+$gutter-mobile: 1.25rem;
+$gutter-desktop: 2rem;
 
 // Radii — deliberately crisp and architectural: hairline corners, no pills.
 $radius-xs: 2px;

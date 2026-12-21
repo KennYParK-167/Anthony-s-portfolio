@@ -6,14 +6,14 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
   min-inline-size: 0;
 }
 
 .form-label {
   display: inline-flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 0.25rem;
   color: var(--color-text);
   font-size: 0.875rem;
   font-weight: 600;
@@ -27,8 +27,8 @@
 
 .form-control {
   inline-size: 100%;
-  min-block-size: 48px;
-  padding: 12px 16px;
+  min-block-size: 3rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);
   background-color: var(--color-bg);
@@ -58,22 +58,22 @@
 }
 
 textarea.form-control {
-  min-block-size: 152px;
+  min-block-size: 9.5rem;
   resize: vertical;
 }
 
 .form-error {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 0.375rem;
   color: var(--color-error);
   font-size: 0.8125rem;
   line-height: 1.45;
 
   svg {
     flex: none;
-    inline-size: 15px;
-    block-size: 15px;
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
     margin-block-start: 1px;
   }
 }

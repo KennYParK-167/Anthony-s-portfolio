@@ -22,7 +22,7 @@ useGsap(root, ({ gsap, root }) => {
     duration: 1.1,
     ease: 'power2.inOut',
     stagger: 0.12,
-    scrollTrigger: { trigger: root, start: 'top 50%', once: true },
+    scrollTrigger: { trigger: root, start: 'clamp(top 50%)', once: true },
   })
 
   gsap.fromTo(
@@ -33,7 +33,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 1,
       duration: 0.9,
       ease: 'expo.out',
-      scrollTrigger: { trigger: root, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: root, start: 'clamp(top 50%)', once: true },
     },
   )
 })
@@ -68,7 +68,7 @@ useGsap(root, ({ gsap, root }) => {
 <style scoped lang="scss">
 .arrow-mark {
   display: block;
-  inline-size: clamp(72px, 9vw, 128px);
+  inline-size: clamp(4.5rem, 9vw, 8rem);
   block-size: auto;
   overflow: visible;
   color: currentColor;

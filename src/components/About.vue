@@ -40,8 +40,8 @@ useGsap(root, ({ gsap, root }) => {
         stagger: 0.08,
         scrollTrigger: {
           trigger: root.querySelector('.about__bio'),
-          start: 'top 50%',
-          end: 'bottom 58%',
+          start: 'clamp(top 50%)',
+          end: 'clamp(bottom 58%)',
           scrub: 0.6,
         },
       },
@@ -56,7 +56,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 0.7,
       ease: 'power3.out',
-      scrollTrigger: { trigger: factsEl, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: factsEl, start: 'clamp(top 50%)', once: true },
     })
 
     gsap.from(factsEl.querySelectorAll('.fact'), {
@@ -65,7 +65,7 @@ useGsap(root, ({ gsap, root }) => {
       duration: 0.85,
       ease: 'power3.out',
       stagger: 0.11,
-      scrollTrigger: { trigger: factsEl.querySelector('.facts'), start: 'top 50%', once: true },
+      scrollTrigger: { trigger: factsEl.querySelector('.facts'), start: 'clamp(top 50%)', once: true },
     })
   }
 })
@@ -147,13 +147,13 @@ useGsap(root, ({ gsap, root }) => {
   min-inline-size: 0;
 
   @include respond(lg) {
-    padding-block-start: 10px;
+    padding-block-start: 0.625rem;
   }
 }
 
 .about__facts-title {
-  margin-block-end: 8px;
-  padding-block-end: 14px;
+  margin-block-end: 0.5rem;
+  padding-block-end: 0.875rem;
   border-block-end: 1px solid var(--color-border-strong);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
@@ -173,8 +173,8 @@ useGsap(root, ({ gsap, root }) => {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 12px;
-  padding-block: 18px;
+  gap: 0.75rem;
+  padding-block: 1.125rem;
   border-block-end: 1px solid var(--color-border);
 
   &:last-child {
@@ -186,8 +186,8 @@ useGsap(root, ({ gsap, root }) => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 34px;
-  block-size: 34px;
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);
   color: var(--color-accent);
@@ -196,7 +196,7 @@ useGsap(root, ({ gsap, root }) => {
 .fact__body {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 0.1875rem;
   min-inline-size: 0;
 }
 

@@ -1,6 +1,7 @@
 @use '../abstracts' as *;
 
-// Centred content column: max 1200px, 24px gutter on mobile / 32px from 768px.
+// Centred content column whose width and gutters scale with the root size
+// (max 1280px / 32px at 1440×900), so every screen keeps the same proportions.
 .container {
   inline-size: min(calc(100% - 2 * var(--gutter)), var(--container-max));
   margin-inline: auto;

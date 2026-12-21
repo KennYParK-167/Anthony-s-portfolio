@@ -310,7 +310,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
   block-size: 100%;
 }
 
@@ -338,7 +338,7 @@ onBeforeUnmount(() => {
   @include respond(lg) {
     display: flex;
     align-items: center;
-    gap: clamp(2px, 1vw, 12px);
+    gap: clamp(2px, 1vw, 0.75rem);
   }
 }
 
@@ -346,8 +346,8 @@ onBeforeUnmount(() => {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-block-size: 40px;
-  padding: 0 12px;
+  min-block-size: 2.5rem;
+  padding: 0 0.75rem;
   border-radius: var(--radius-xs);
   color: var(--color-text-muted);
   font-size: 0.8125rem;
@@ -367,8 +367,8 @@ onBeforeUnmount(() => {
   &::after {
     content: '';
     position: absolute;
-    inset-inline: 12px;
-    inset-block-end: 8px;
+    inset-inline: 0.75rem;
+    inset-block-end: 0.5rem;
     block-size: 1px;
     background-color: currentColor;
     transform: scaleX(0);
@@ -396,7 +396,7 @@ onBeforeUnmount(() => {
 .navbar__controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   flex: none;
   margin-inline-start: auto;
 }
@@ -410,7 +410,7 @@ onBeforeUnmount(() => {
 // Compact controls on the narrowest phones so logo + switches + burger fit at 320px.
 @include respond-below(sm) {
   .navbar {
-    gap: 8px;
+    gap: 0.5rem;
   }
 
   .navbar__logo {
@@ -418,22 +418,22 @@ onBeforeUnmount(() => {
   }
 
   .navbar__controls {
-    gap: 4px;
+    gap: 0.25rem;
 
     :deep(.icon-button) {
-      inline-size: 40px;
-      block-size: 40px;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
     }
 
     :deep(.lang-switch) {
-      block-size: 42px;
+      block-size: 2.625rem;
       padding: 2px;
     }
 
     :deep(.lang-switch__btn) {
-      min-inline-size: 30px;
-      block-size: 36px;
-      padding-inline: 5px;
+      min-inline-size: 1.875rem;
+      block-size: 2.25rem;
+      padding-inline: 0.3125rem;
     }
   }
 }
@@ -456,7 +456,7 @@ onBeforeUnmount(() => {
   inset-block-start: 100%;
   z-index: 1;
   max-block-size: calc(100dvh - var(--header-height));
-  padding: 8px var(--gutter) 28px;
+  padding: 0.5rem var(--gutter) 1.75rem;
   overflow-y: auto;
   border-block-end: 1px solid var(--color-border);
   background-color: var(--color-surface);
@@ -475,9 +475,9 @@ onBeforeUnmount(() => {
 .mobile-menu__link {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-block-size: 60px;
-  padding: 8px 4px;
+  gap: 1rem;
+  min-block-size: 3.75rem;
+  padding: 0.5rem 0.25rem;
   border-block-end: 1px solid var(--color-border);
   border-radius: 0;
   color: var(--color-text);
@@ -510,7 +510,7 @@ onBeforeUnmount(() => {
 
 .mobile-menu__link:hover .mobile-menu__arrow,
 .mobile-menu__link:focus-visible .mobile-menu__arrow {
-  transform: translateX(4px);
+  transform: translateX(0.25rem);
 }
 
 // ── Transitions ──────────────────────────────────────────────────────────────

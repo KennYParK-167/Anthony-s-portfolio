@@ -410,8 +410,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     }
 
     const metrics = () => {
-      const vw = window.innerWidth
-      const vh = window.innerHeight
+      // Use the pinned stage size rather than the raw viewport so the zoom
+      // lands dead-centre even when the app is capped to a 20:9 stage.
+      const vw = pin.clientWidth || window.innerWidth
+      const vh = pin.clientHeight || window.innerHeight
       const glyph = glyphCenter()
       const namePos = offsetWithin(name, pin)
       const oPos = offsetWithin(oChar, pin)
@@ -441,6 +443,12 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
     const applyPalette = (value) => {
       paletteT = Math.min(1, Math.max(0, value))
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+      const bg = mixColor(PALETTES.intro[theme].bg, PALETTES.normal[theme].bg, paletteT)
+
+      // Keep the letterbox bands outside the capped 20:9 stage in sync with the
+      // opening palette crossfade so the full-bleed hero stays seamless.
+      document.body.style.backgroundColor = bg
 
       if (paletteT <= 0) {
         heroSection.style.removeProperty('--color-bg')
@@ -448,11 +456,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
         return
       }
 
-      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
-      heroSection.style.setProperty(
-        '--color-bg',
-        mixColor(PALETTES.intro[theme].bg, PALETTES.normal[theme].bg, paletteT),
-      )
+      heroSection.style.setProperty('--color-bg', bg)
       heroSection.style.setProperty(
         '--color-text',
         mixColor(PALETTES.intro[theme].text, PALETTES.normal[theme].text, paletteT),
@@ -532,6 +536,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
       heroSection.classList.remove('is-zooming')
       heroSection.style.removeProperty('--color-bg')
       heroSection.style.removeProperty('--color-text')
+      document.body.style.removeProperty('background-color')
       introActive.value = false
     }
   })
@@ -893,7 +898,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__greeting {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   margin-block-end: clamp(0.4rem, 1.3svh, 1rem);
   color: var(--color-accent);
   font-size: 0.8125rem;
@@ -904,7 +909,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   &::before {
     content: '';
-    inline-size: 28px;
+    inline-size: 1.75rem;
     block-size: 2px;
     background-color: currentColor;
   }
@@ -954,7 +959,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__lower {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(12px, 2.4svh, 24px);
+  gap: clamp(0.75rem, 2.4svh, 1.5rem);
   margin-block-start: auto;
   padding-block-start: clamp(0.6rem, 2svh, 1.75rem);
   border-block-start: 1px solid var(--color-border);
@@ -969,7 +974,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(6px, 1.4svh, 14px) 32px;
+  gap: clamp(0.375rem, 1.4svh, 0.875rem) 2rem;
 
   @include respond(md) {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -999,7 +1004,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 14px;
+  gap: 0.75rem 0.875rem;
 
   @include respond-below(sm) {
     .btn {
@@ -1014,7 +1019,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 0.75rem 1.5rem;
   margin-block-start: clamp(0.6rem, 2svh, 2rem);
   padding-block-start: clamp(0.6rem, 1.8svh, 1.25rem);
   border-block-start: 1px solid var(--color-border);
@@ -1024,13 +1029,13 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
+  gap: 0.75rem 1rem;
 }
 
 .hero__location {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 500;
@@ -1044,15 +1049,15 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .hero__meta-divider {
   inline-size: 1px;
-  block-size: 24px;
+  block-size: 1.5rem;
   background-color: var(--color-border-strong);
 }
 
 .hero__scroll {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-block-size: 44px;
+  gap: 0.75rem;
+  min-block-size: 2.75rem;
   color: var(--color-text-muted);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1074,7 +1079,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 }
 
 .hero__scroll-line {
-  inline-size: clamp(28px, 5vw, 64px);
+  inline-size: clamp(1.75rem, 5vw, 4rem);
   block-size: 1px;
   background-color: var(--color-border-strong);
 }
@@ -1097,7 +1102,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   50% {
-    transform: translateY(3px);
+    transform: translateY(0.1875rem);
   }
 }
 
@@ -1123,12 +1128,12 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__lower {
-    gap: 8px;
+    gap: 0.5rem;
     padding-block-start: 0.4rem;
   }
 
   .hero__intro {
-    gap: 3px 24px;
+    gap: 0.1875rem 1.5rem;
   }
 
   .hero__role {
@@ -1141,21 +1146,21 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__actions {
-    gap: 8px 12px;
+    gap: 0.5rem 0.75rem;
   }
 
   .hero__meta-row {
-    gap: 8px 16px;
+    gap: 0.5rem 1rem;
     margin-block-start: 0.4rem;
     padding-block-start: 0.5rem;
   }
 
   .hero__meta {
-    gap: 8px 10px;
+    gap: 0.5rem 0.625rem;
   }
 
   .hero__meta-divider {
-    block-size: 20px;
+    block-size: 1.25rem;
   }
 
   .hero__location {
@@ -1194,7 +1199,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: stretch;
-    column-gap: clamp(8px, 2.4vw, 14px);
+    column-gap: clamp(0.5rem, 2.4vw, 0.875rem);
   }
 
   .hero__surname {
@@ -1268,14 +1273,14 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   .hero__lower {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 8px 20px;
+    gap: 0.5rem 1.25rem;
     margin-block-start: auto;
     padding-block-start: 0.35rem;
   }
 
   .hero__intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1px 20px;
+    gap: 1px 1.25rem;
   }
 
   .hero__role {
@@ -1291,10 +1296,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   .hero__actions {
     flex-wrap: nowrap;
-    gap: 6px 8px;
+    gap: 0.375rem 0.5rem;
 
     .btn {
-      min-block-size: 42px;
+      min-block-size: 2.625rem;
       padding-block: 0.5rem;
       font-size: 0.8125rem;
     }
@@ -1303,15 +1308,15 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   .hero__meta-row {
     margin-block-start: 0.3rem;
     padding-block-start: 0.35rem;
-    gap: 6px 16px;
+    gap: 0.375rem 1rem;
   }
 
   .hero__meta {
-    gap: 6px 10px;
+    gap: 0.375rem 0.625rem;
   }
 
   .hero__meta-divider {
-    block-size: 18px;
+    block-size: 1.125rem;
   }
 
   .hero__location {
@@ -1405,7 +1410,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
   padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
   border-block-end: 1px solid var(--third-line);
 }
@@ -1508,7 +1513,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__third-badge-ring {
   position: absolute;
-  inset: -14px;
+  inset: -0.875rem;
   border: 1.5px dashed var(--third-ink);
   border-radius: 50%;
   background-color: var(--third-bg);
@@ -1546,7 +1551,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
+  gap: 1rem 1.5rem;
   padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
   border-block-start: 1px solid var(--third-line);
 }
@@ -1665,7 +1670,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
   padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
   border-block-end: 1px solid var(--veil-border);
 }
@@ -1755,7 +1760,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
+  gap: 1rem 1.5rem;
   padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
   border-block-start: 1px solid var(--veil-border);
 }
@@ -1839,7 +1844,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
   padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
   border-block-end: 1px solid var(--color-border);
 }
@@ -1910,7 +1915,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 12px 20px;
+  gap: 0.75rem 1.25rem;
   padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
   border-block-start: 1px solid var(--color-border);
 

@@ -42,7 +42,7 @@ useGsap(root, ({ gsap, root }) => {
     if (arrow) gsap.set(arrow, { opacity: 0, scale: 0.5, rotate: -35 })
 
     const entrance = gsap.timeline({
-      scrollTrigger: { trigger: items[index], start: 'top 50%', once: true },
+      scrollTrigger: { trigger: items[index], start: 'clamp(top 50%)', once: true },
       defaults: { ease: 'expo.out' },
     })
 
@@ -182,7 +182,7 @@ useGsap(root, ({ gsap, root }) => {
 
 .timeline {
   --stack-top: calc(var(--header-height) + clamp(0.75rem, 2.4svh, 1.75rem));
-  --stack-step: clamp(12px, 1.8vw, 24px);
+  --stack-step: clamp(0.75rem, 1.8vw, 1.5rem);
 
   display: flex;
   flex-direction: column;
@@ -239,23 +239,23 @@ useGsap(root, ({ gsap, root }) => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .timeline__marker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 42px;
-  block-size: 42px;
+  inline-size: 2.625rem;
+  block-size: 2.625rem;
   background-color: var(--j-ink);
   color: var(--j-amber);
 }
 
 .timeline__status {
-  gap: 8px;
-  min-block-size: 30px;
-  padding: 4px 12px;
+  gap: 0.5rem;
+  min-block-size: 1.875rem;
+  padding: 0.25rem 0.75rem;
   background-color: var(--j-ink);
   border: 1px solid var(--j-ink);
   color: var(--j-amber);
@@ -266,8 +266,8 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .timeline__status-dot {
-  inline-size: 6px;
-  block-size: 6px;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
   border-radius: 50%;
   background-color: var(--j-amber);
 }
