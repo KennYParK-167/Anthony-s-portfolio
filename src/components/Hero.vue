@@ -901,12 +901,12 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__portrait {
   position: absolute;
   inset-block-start: clamp(10rem, 30svh, 16rem);
-  inset-inline-end: clamp(0rem, 4vw, 1.5rem);
+  inset-inline-end: clamp(0rem, 5vw, 1.5rem);
   z-index: 0;
   inline-size: min(72vw, 22rem);
   pointer-events: none;
   user-select: none;
-  opacity: 0.22;
+  opacity: 0.27;
   -webkit-mask-image:
     linear-gradient(to left, #000 0%, #000 56%, transparent 100%),
     linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
@@ -925,9 +925,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   @include respond(lg) {
     inset-block-start: calc(var(--header-height) + clamp(2rem, 5svh, 3.5rem));
-    inset-inline-end: clamp(3rem, 10vw, 10rem);
+    inset-inline-end: clamp(3.5rem, 11vw, 11rem);
     inline-size: clamp(20rem, 38vw, 30rem);
-    opacity: 0.3;
+    opacity: 0.36;
   }
 }
 
