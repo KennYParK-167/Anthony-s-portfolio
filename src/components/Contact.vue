@@ -53,7 +53,7 @@ useGsap(root, ({ gsap, root }) => {
         x: 0,
         duration: 0.9,
         ease: 'expo.out',
-        scrollTrigger: { trigger: info, start: 'top 84%', once: true },
+        scrollTrigger: { trigger: info, start: 'top 50%', once: true },
       },
     )
   }
@@ -65,7 +65,7 @@ useGsap(root, ({ gsap, root }) => {
       duration: 0.8,
       ease: 'power3.out',
       stagger: 0.09,
-      scrollTrigger: { trigger: list, start: 'top 86%', once: true },
+      scrollTrigger: { trigger: list, start: 'top 50%', once: true },
     })
   }
 
@@ -77,7 +77,7 @@ useGsap(root, ({ gsap, root }) => {
       scale: 0.94,
       duration: 0.95,
       ease: 'back.out(1.5)',
-      scrollTrigger: { trigger: card, start: 'top 86%', once: true },
+      scrollTrigger: { trigger: card, start: 'top 50%', once: true },
     })
   }
 })

@@ -24,7 +24,6 @@ import { prefersReducedMotion } from '@/motion/gsap'
 import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
-const year = new Date().getFullYear()
 const root = ref(null)
 const pinEl = ref(null)
 const nameEl = ref(null)
@@ -88,7 +87,6 @@ const mixColor = (from, to, t) =>
   `rgb(${mixChannel(from[0], to[0], t)}, ${mixChannel(from[1], to[1], t)}, ${mixChannel(from[2], to[2], t)})`
 
 useGsap(root, ({ gsap, root }) => {
-  const topbar = root.querySelector('.hero__topbar')
   const greeting = root.querySelector('.hero__greeting')
   const surname = root.querySelector('.hero__surname')
   const name = nameEl.value
@@ -100,7 +98,7 @@ useGsap(root, ({ gsap, root }) => {
   const metaItems = root.querySelectorAll('.hero__meta > *, .hero__scroll')
 
   /* ── Mount entrance: staggered typographic reveal ─────────────────────── */
-  gsap.set([topbar, greeting], { opacity: 0, y: 18 })
+  gsap.set(greeting, { opacity: 0, y: 18 })
   gsap.set(surname, { opacity: 0, letterSpacing: '0.5em' })
   gsap.set(chars, { opacity: 0, yPercent: 112, rotate: 5 })
   gsap.set(role, { opacity: 0, y: 24 })
@@ -111,7 +109,6 @@ useGsap(root, ({ gsap, root }) => {
   const intro = gsap.timeline({ defaults: { ease: 'expo.out', force3D: false }, delay: 0.1 })
 
   intro
-    .to(topbar, { opacity: 1, y: 0, duration: 0.8 })
     .to(greeting, { opacity: 1, y: 0, duration: 0.8 }, 0.12)
     .to(surname, { opacity: 1, letterSpacing: '0.24em', duration: 1.15 }, 0.2)
     .to(
@@ -257,7 +254,6 @@ useGsap(root, ({ gsap, root }) => {
     })
 
     const fadeTargets = [
-      topbar,
       greeting,
       surname,
       lower,
@@ -334,14 +330,6 @@ useGsap(root, ({ gsap, root }) => {
   >
     <div ref="pinEl" class="hero__pin">
       <div class="container hero__inner">
-        <div class="hero__topbar">
-          <p class="hero__topbar-label">
-            <span class="hero__dot" aria-hidden="true"></span>
-            {{ t('hero.presentation') }}
-          </p>
-          <p class="hero__topbar-year">{{ year }}</p>
-        </div>
-
         <div class="hero__content">
           <p class="hero__greeting">{{ t('hero.greeting') }}</p>
 
@@ -490,7 +478,6 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .hero.is-zooming {
-  .hero__topbar,
   .hero__lower,
   .hero__meta-row {
     pointer-events: none;
@@ -514,42 +501,6 @@ useGsap(root, ({ gsap, root }) => {
   display: flex;
   flex-direction: column;
   min-block-size: 0;
-}
-
-// ── Top meta row ─────────────────────────────────────────────────────────────
-.hero__topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: clamp(0.4rem, 1.4svh, 0.875rem) clamp(0.5rem, 1.8svh, 1.125rem);
-  border-block-end: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.hero__topbar-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--color-text);
-}
-
-.hero__dot {
-  inline-size: 7px;
-  block-size: 7px;
-  border-radius: 50%;
-  background-color: var(--color-accent);
-}
-
-.hero__topbar-year {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
 }
 
 // ── Greeting + name ──────────────────────────────────────────────────────────
@@ -777,10 +728,6 @@ useGsap(root, ({ gsap, root }) => {
 // Compact spacing on short portrait screens (e.g. 320×568) so the whole hero
 // still fits inside the pinned 100svh stage.
 @media (max-height: 620px) {
-  .hero__topbar {
-    padding-block: 0.25rem 0.35rem;
-  }
-
   .hero__content {
     padding-block: 0.4rem;
   }
@@ -921,11 +868,6 @@ useGsap(root, ({ gsap, root }) => {
 @media (max-height: 480px) and (orientation: landscape) {
   .hero__pin {
     padding-block: calc(var(--header-height) + 0.15rem) 0.5rem;
-  }
-
-  .hero__topbar {
-    padding-block: 0.15rem 0.3rem;
-    font-size: 0.6875rem;
   }
 
   .hero__content {

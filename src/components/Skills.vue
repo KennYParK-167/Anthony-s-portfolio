@@ -80,7 +80,7 @@ useGsap(root, ({ gsap, root }) => {
 
     // Row + header: bouncy reveal when the group enters the viewport.
     const headerTl = gsap.timeline({
-      scrollTrigger: { trigger: group, start: 'top 84%', once: true },
+      scrollTrigger: { trigger: group, start: 'top 50%', once: true },
       defaults: { ease: 'back.out(1.9)' },
     })
     headerTl.to(group, { opacity: 1, y: 0, duration: 0.9, ease: 'back.out(1.35)' }, 0)
@@ -126,7 +126,7 @@ useGsap(root, ({ gsap, root }) => {
       // Created inside gsap.context() so it is reverted on unmount.
       ScrollTrigger.create({
         trigger: badgesList,
-        start: 'top 90%',
+        start: 'top 50%',
         once: true,
         onEnter: revealBadges,
       })
@@ -146,7 +146,7 @@ useGsap(root, ({ gsap, root }) => {
     if (badges.length) gsap.set(badges, { opacity: 0, scale: 0.6, y: 12 })
 
     const otherTl = gsap.timeline({
-      scrollTrigger: { trigger: other, start: 'top 88%', once: true },
+      scrollTrigger: { trigger: other, start: 'top 50%', once: true },
       defaults: { ease: 'back.out(2)' },
     })
     otherTl.to(other, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)

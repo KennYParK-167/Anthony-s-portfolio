@@ -161,6 +161,20 @@ export function initSmoothScroll() {
     touchMultiplier: 1.05,
     autoRaf: false,
     respectReducedMotion: true,
+    // Let the browser handle a downward pull at the very top so native
+    // pull-to-refresh keeps working on phones.
+    virtualScroll: ({ deltaY, event }) => {
+      if (
+        event.type.includes('touch') &&
+        deltaY < 0 &&
+        lenis &&
+        !lenis.isStopped &&
+        !lenis.isLocked &&
+        lenis.actualScroll <= 0
+      ) {
+        return false
+      }
+    },
   })
 
   lenis.on('scroll', ScrollTrigger.update)

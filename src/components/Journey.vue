@@ -37,7 +37,7 @@ useGsap(root, ({ gsap, root }) => {
           scaleX: 1,
           duration: 1.15,
           ease: 'expo.out',
-          scrollTrigger: { trigger: row, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: row, start: 'top 50%', once: true },
         },
       )
     }
@@ -48,7 +48,7 @@ useGsap(root, ({ gsap, root }) => {
       duration: 0.7,
       ease: 'power3.out',
       stagger: 0.07,
-      scrollTrigger: { trigger: row, start: 'top 86%', once: true },
+      scrollTrigger: { trigger: row, start: 'top 50%', once: true },
     })
 
     if (title) {
@@ -60,7 +60,7 @@ useGsap(root, ({ gsap, root }) => {
           y: 0,
           duration: 1,
           ease: 'expo.out',
-          scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+          scrollTrigger: { trigger: row, start: 'top 50%', once: true },
         },
       )
     }
@@ -72,7 +72,7 @@ useGsap(root, ({ gsap, root }) => {
         duration: 0.85,
         delay: 0.14,
         ease: 'power3.out',
-        scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+        scrollTrigger: { trigger: row, start: 'top 50%', once: true },
       })
     }
 
@@ -84,7 +84,7 @@ useGsap(root, ({ gsap, root }) => {
         duration: 0.7,
         delay: 0.2,
         ease: 'back.out(2)',
-        scrollTrigger: { trigger: row, start: 'top 84%', once: true },
+        scrollTrigger: { trigger: row, start: 'top 50%', once: true },
       })
     }
   })

@@ -114,7 +114,11 @@ function closeMenu({ restoreFocus = false } = {}) {
 }
 
 function toggleMenu() {
-  isMenuOpen.value = !isMenuOpen.value
+  if (isMenuOpen.value) {
+    closeMenu()
+    return
+  }
+  isMenuOpen.value = true
 }
 
 function handleNavClick(id, event) {

@@ -36,7 +36,7 @@ export const reveal = {
         ease: 'expo.out',
         scrollTrigger: {
           trigger: el,
-          start: 'top 90%',
+          start: 'top 50%',
           once: true,
         },
         onComplete() {

@@ -40,7 +40,7 @@ useGsap(root, ({ gsap, root }) => {
         stagger: 0.08,
         scrollTrigger: {
           trigger: root.querySelector('.about__bio'),
-          start: 'top 84%',
+          start: 'top 50%',
           end: 'bottom 58%',
           scrub: 0.6,
         },
@@ -56,7 +56,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 0.7,
       ease: 'power3.out',
-      scrollTrigger: { trigger: factsEl, start: 'top 86%', once: true },
+      scrollTrigger: { trigger: factsEl, start: 'top 50%', once: true },
     })
 
     gsap.from(factsEl.querySelectorAll('.fact'), {
@@ -65,7 +65,7 @@ useGsap(root, ({ gsap, root }) => {
       duration: 0.85,
       ease: 'power3.out',
       stagger: 0.11,
-      scrollTrigger: { trigger: factsEl.querySelector('.facts'), start: 'top 86%', once: true },
+      scrollTrigger: { trigger: factsEl.querySelector('.facts'), start: 'top 50%', once: true },
     })
   }
 })

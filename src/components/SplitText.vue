@@ -44,7 +44,7 @@ const props = defineProps({
   /** ScrollTrigger start position for mode="scroll". */
   start: {
     type: String,
-    default: 'top 88%',
+    default: 'top 50%',
   },
 })
 

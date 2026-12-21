@@ -229,7 +229,7 @@ useGsap(root, ({ gsap, root }) => {
         duration: 0.85,
         delay: index * 0.06,
         ease: 'back.out(1.5)',
-        scrollTrigger: { trigger: track, start: 'top 88%', once: true },
+        scrollTrigger: { trigger: track, start: 'top 50%', once: true },
       })
     })
 
