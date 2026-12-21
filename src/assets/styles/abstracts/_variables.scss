@@ -10,25 +10,29 @@ $warm-brown: #5b9bd5;
 $warm-amber: #5b9bd5;
 $warm-cream: #5b9bd5;
 
-// Every accent state uses the exact same sky blue on light and dark surfaces.
-$accent: #5b9bd5;
-$accent-hover: #5b9bd5;
-$accent-soft: rgba(91, 155, 213, 0.14);
+// Every accent state derives from the single sky-blue brand hue.
+// Light (paper) surfaces use a deeper shade so accent text keeps AA contrast
+// on cream, while ink / dark surfaces keep the original bright sky blue.
+$accent: #2c6696;
+$accent-hover: #22527a;
+$accent-soft: rgba(44, 102, 150, 0.12);
+$accent-contrast: #ffffff;
 $accent-dark: #5b9bd5;
 $accent-dark-hover: #5b9bd5;
 $accent-dark-soft: rgba(91, 155, 213, 0.16);
 $accent-dark-contrast: #111111;
 
-// Paper palette (light theme) — clean white surfaces
-$paper-bg: #ffffff;
-$paper-bg-subtle: #f4f4f4;
-$paper-surface: #ffffff;
-$paper-surface-muted: #f2f2f2;
-$paper-text: #111111;
-$paper-text-muted: #5c5c5c;
-$paper-placeholder: #737373;
-$paper-border: #e2e2e2;
-$paper-border-strong: #c2c2c2;
+// Paper palette (light theme) — warm cream surfaces with layered tones that
+// mirror the depth of the charcoal palette instead of flat white.
+$paper-bg: #f2efe7;
+$paper-bg-subtle: #e9e4d8;
+$paper-surface: #fbf9f4;
+$paper-surface-muted: #e6e0d3;
+$paper-text: #16130e;
+$paper-text-muted: #5c5548;
+$paper-placeholder: #6f6656;
+$paper-border: #d6cebd;
+$paper-border-strong: #b3a88f;
 
 // Ink palette (always-dark sections: hero, projects, journey, footer)
 // Neutral modern black with pure white text — colour comes from accents only.

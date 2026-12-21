@@ -233,8 +233,9 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .skills {
-  --skills-accent: #fde74c;
-  --skills-tile: #0a0a0a;
+  // Small dark ink chip keeps the bright sky-blue icon legible in both themes.
+  --skills-accent: #{$accent-dark};
+  --skills-tile: #{$ink-bg};
 
   background-color: var(--color-bg);
   color: var(--color-text);

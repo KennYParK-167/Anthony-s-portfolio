@@ -144,10 +144,10 @@ const introShowcaseChars = introShowcaseWords.flatMap((word, wordIndex) =>
 const PALETTES = {
   intro: {
     light: { bg: [10, 10, 10], text: [255, 255, 255] }, // ink palette
-    dark: { bg: [255, 255, 255], text: [17, 17, 17] }, // paper (light) palette
+    dark: { bg: [242, 239, 231], text: [22, 19, 14] }, // paper (light) palette
   },
   normal: {
-    light: { bg: [255, 255, 255], text: [17, 17, 17] }, // paper (light)
+    light: { bg: [242, 239, 231], text: [22, 19, 14] }, // paper (light)
     dark: { bg: [19, 19, 19], text: [255, 255, 255] }, // charcoal (dark)
   },
 }
@@ -869,10 +869,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     --color-accent: #{$accent};
     --color-accent-hover: #{$accent-hover};
     --color-accent-soft: #{$accent-soft};
-    --color-accent-contrast: #111111;
+    --color-accent-contrast: #{$accent-contrast};
     --color-focus: #{$accent};
     --color-selection-bg: #{$accent};
-    --color-selection-text: #111111;
+    --color-selection-text: #{$accent-contrast};
   }
 }
 

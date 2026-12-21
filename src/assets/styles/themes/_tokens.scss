@@ -30,29 +30,29 @@
   --color-accent: #{$accent};
   --color-accent-hover: #{$accent-hover};
   --color-accent-soft: #{$accent-soft};
-  --color-accent-contrast: #111111;
+  --color-accent-contrast: #{$accent-contrast};
   --color-selection-bg: #{$accent};
-  --color-selection-text: #111111;
+  --color-selection-text: #{$accent-contrast};
 
   // Feedback
   --color-error: #{$error-light};
-  --color-error-soft: #fef3f2;
-  --color-error-border: #fecdca;
+  --color-error-soft: #fdf1ed;
+  --color-error-border: #f3c9bc;
   --color-success: #{$success-light};
-  --color-success-soft: #ecfdf3;
-  --color-success-border: #abefc6;
+  --color-success-soft: #edf8ef;
+  --color-success-border: #bfe3c6;
 
   // Header, focus & overlays
-  --color-header-bg: rgba(10, 10, 10, 0.9);
-  --color-backdrop: rgba(26, 26, 26, 0.48);
+  --color-header-bg: rgba(22, 19, 14, 0.9);
+  --color-backdrop: rgba(22, 19, 14, 0.48);
   --color-focus: #{$accent};
-  --color-grid-line: rgba(17, 17, 17, 0.06);
+  --color-grid-line: rgba(22, 19, 14, 0.06);
 
   // Elevation
-  --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.06);
-  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.05), 0 18px 40px -26px rgba(17, 17, 17, 0.28);
-  --shadow-card-hover: 0 2px 4px rgba(17, 17, 17, 0.06), 0 34px 60px -30px rgba(17, 17, 17, 0.4);
-  --shadow-accent: 0 14px 30px -16px rgba(91, 155, 213, 0.5);
+  --shadow-xs: 0 1px 2px rgba(22, 19, 14, 0.06);
+  --shadow-card: 0 1px 2px rgba(22, 19, 14, 0.05), 0 18px 40px -26px rgba(22, 19, 14, 0.22);
+  --shadow-card-hover: 0 2px 4px rgba(22, 19, 14, 0.07), 0 34px 60px -30px rgba(22, 19, 14, 0.32);
+  --shadow-accent: 0 14px 30px -16px rgba(44, 102, 150, 0.42);
 }
 
 @mixin palette-ink {

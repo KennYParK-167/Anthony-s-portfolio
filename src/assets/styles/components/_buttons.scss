@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Buttons — solid yellow (#fde74c) with dark ink, 50px touch targets,
+// Buttons — solid accent with contrasting ink, 50px touch targets,
 // architectural 2px corners.
 // ─────────────────────────────────────────────────────────────────────────────
 .btn {
@@ -58,28 +58,28 @@
     transition: transform var(--transition-base);
   }
 
-  // Primary: solid yellow button.
+  // Primary: solid accent button.
   &--primary {
-    background-color: #fde74c;
-    color: #111111;
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
 
     @include hover {
-      background-color: #fde74c;
-      color: #111111;
+      background-color: var(--color-accent-hover);
+      color: var(--color-accent-contrast);
       transform: translateY(-2px);
     }
   }
 
-  // Secondary: yellow button using the same solid treatment.
+  // Secondary: accent button using the same solid treatment.
   &--secondary {
-    background-color: #fde74c;
-    border-color: #fde74c;
-    color: #111111;
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
 
     @include hover {
-      border-color: #fde74c;
-      background-color: #fde74c;
-      color: #111111;
+      border-color: var(--color-accent-hover);
+      background-color: var(--color-accent-hover);
+      color: var(--color-accent-contrast);
       transform: translateY(-2px);
     }
   }

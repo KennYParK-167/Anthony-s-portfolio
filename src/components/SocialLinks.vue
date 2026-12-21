@@ -92,14 +92,14 @@ const items = computed(() => {
   }
 
   &--github {
-    border-color: #fde74c;
-    background-color: #fde74c;
-    color: #111111;
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
 
     @include hover {
-      border-color: #fde74c;
-      background-color: #fde74c;
-      color: #111111;
+      border-color: var(--color-accent-hover);
+      background-color: var(--color-accent-hover);
+      color: var(--color-accent-contrast);
     }
   }
 
