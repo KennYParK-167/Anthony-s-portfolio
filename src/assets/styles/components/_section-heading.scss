@@ -1,9 +1,9 @@
 @use '../abstracts' as *;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Section heading — editorial meta row (label + "01 / 05"), oversized tight
-// display title revealed word by word through <SplitText>, and an optional
-// lead paragraph sitting in the right-hand column on desktop.
+// Section heading — editorial meta label, oversized tight display title
+// revealed word by word through <SplitText>, and an optional lead paragraph
+// sitting in the right-hand column on desktop.
 // ─────────────────────────────────────────────────────────────────────────────
 .section-heading {
   display: grid;
@@ -29,15 +29,6 @@
 
   &__label {
     color: var(--color-text);
-  }
-
-  &__index {
-    flex: none;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
   }
 
   &__title {

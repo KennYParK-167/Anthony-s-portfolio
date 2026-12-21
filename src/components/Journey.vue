@@ -23,7 +23,7 @@ const timelineItems = [
 useGsap(root, ({ gsap, root }) => {
   root.querySelectorAll('.timeline__item').forEach((row, rowIndex) => {
     const rule = row.querySelector('.timeline__rule')
-    const metaItems = row.querySelectorAll('.timeline__index, .timeline__marker, .timeline__status')
+    const metaItems = row.querySelectorAll('.timeline__marker, .timeline__status')
     const title = row.querySelector('.timeline__title')
     const description = row.querySelector('.timeline__description')
     const arrow = row.querySelector('.timeline__arrow')
@@ -101,7 +101,6 @@ useGsap(root, ({ gsap, root }) => {
   >
     <div class="container">
       <SectionHeading
-        index="04"
         :eyebrow="t('journey.eyebrow')"
         :title="t('journey.title')"
         :lead="t('journey.lead')"
@@ -113,12 +112,10 @@ useGsap(root, ({ gsap, root }) => {
       </div>
 
       <ol class="timeline" :aria-label="t('journey.timelineLabel')">
-        <li v-for="(item, index) in timelineItems" :key="item.id" class="timeline__item">
+        <li v-for="item in timelineItems" :key="item.id" class="timeline__item">
           <span class="timeline__rule" aria-hidden="true"></span>
 
           <div class="timeline__meta">
-            <span class="timeline__index" aria-hidden="true">0{{ index + 1 }}</span>
-
             <span class="timeline__marker" aria-hidden="true">
               <component :is="item.icon" :size="20" :stroke-width="1.8" />
             </span>
@@ -191,14 +188,6 @@ useGsap(root, ({ gsap, root }) => {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-}
-
-.timeline__index {
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
 }
 
 .timeline__marker {

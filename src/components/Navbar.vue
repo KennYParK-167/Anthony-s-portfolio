@@ -105,7 +105,7 @@ function closeMenu({ restoreFocus = false } = {}) {
 
   // Unlock scrolling synchronously so a link click can start its smooth scroll
   // right away (the watcher below only locks + moves focus when opening).
-  document.body.style.overflow = ''
+  document.documentElement.style.overflow = ''
   startSmoothScroll()
 
   if (restoreFocus) {
@@ -152,10 +152,15 @@ function handleKeydown(event) {
 watch(isMenuOpen, async (open) => {
   if (!open) return
 
-  document.body.style.overflow = 'hidden'
+  // Lock the document scrollport (not <body>): setting overflow on <body>
+  // turns it into a scroll container and detaches the sticky header, sending
+  // the open menu off-screen above the current scroll position.
+  document.documentElement.style.overflow = 'hidden'
   stopSmoothScroll()
   await nextTick()
-  menuPanel.value?.querySelector('a')?.focus()
+  // preventScroll: the panel lives inside the sticky header, so a plain focus()
+  // would scroll the page back to the top before the visitor picks a section.
+  menuPanel.value?.querySelector('a')?.focus({ preventScroll: true })
 })
 
 onMounted(() => {
@@ -169,7 +174,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('resize', handleResize)
   window.removeEventListener('keydown', handleKeydown)
-  document.body.style.overflow = ''
+  document.documentElement.style.overflow = ''
   startSmoothScroll()
 })
 </script>
@@ -242,7 +247,7 @@ onBeforeUnmount(() => {
         :aria-label="t('nav.mobileLabel')"
       >
         <ul class="mobile-menu__list" role="list">
-          <li v-for="(item, index) in navItems" :key="item.id">
+          <li v-for="item in navItems" :key="item.id">
             <a
               :href="`#${item.id}`"
               class="mobile-menu__link"
@@ -250,7 +255,6 @@ onBeforeUnmount(() => {
               :aria-current="activeSection === item.id ? 'location' : undefined"
               @click="handleNavClick(item.id, $event)"
             >
-              <span class="mobile-menu__index" aria-hidden="true">0{{ index + 1 }}</span>
               <span class="mobile-menu__label">{{ item.label }}</span>
               <ArrowRight class="mobile-menu__arrow" :size="20" :stroke-width="1.8" aria-hidden="true" />
             </a>
@@ -488,15 +492,6 @@ onBeforeUnmount(() => {
   &.is-active {
     color: var(--color-accent);
   }
-}
-
-.mobile-menu__index {
-  flex: none;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
 }
 
 .mobile-menu__label {

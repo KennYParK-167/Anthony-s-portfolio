@@ -23,10 +23,7 @@ import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
 const root = ref(null)
-const currentEl = ref(null)
 const fillEl = ref(null)
-
-const pad = (value) => String(value).padStart(2, '0')
 
 /* ── Rail progress (used by the pinned scroll and the native carousel) ─────── */
 let viewportEl = null
@@ -37,11 +34,6 @@ function setProgress(value) {
 
   if (fillEl.value) {
     fillEl.value.style.transform = `scaleX(${Math.max(0.035, p)})`
-  }
-
-  if (currentEl.value) {
-    const index = Math.min(projects.length, Math.max(1, Math.round(p * (projects.length - 1)) + 1))
-    currentEl.value.textContent = pad(index)
   }
 }
 
@@ -268,7 +260,6 @@ useGsap(root, ({ gsap, root }) => {
   >
     <div class="container">
       <SectionHeading
-        index="02"
         :eyebrow="t('projects.eyebrow')"
         :title="t('projects.title')"
         :lead="t('projects.lead')"
@@ -277,7 +268,7 @@ useGsap(root, ({ gsap, root }) => {
     </div>
 
     <div class="projects__pin">
-      <!-- Editorial rail header: index, count, hint + live progress -->
+      <!-- Editorial rail header: label, count, hint + live progress -->
       <div class="container projects__rail-meta">
         <div class="projects__rail-left">
           <span class="projects__rail-label">{{ t('projects.indexLabel') }}</span>
@@ -286,10 +277,6 @@ useGsap(root, ({ gsap, root }) => {
 
         <div class="projects__rail-right">
           <span class="projects__rail-hint">{{ t('projects.scrollHint') }}</span>
-          <span class="projects__rail-current" aria-hidden="true">
-            <span ref="currentEl">01</span>
-            <span class="projects__rail-total">/ {{ pad(projects.length) }}</span>
-          </span>
         </div>
 
         <div class="projects__rail-bottom">
@@ -321,8 +308,8 @@ useGsap(root, ({ gsap, root }) => {
       <!-- Rail viewport: pinned on desktop, native carousel on mobile, grid as fallback -->
       <div class="projects__viewport" role="region" :aria-label="t('projects.indexAria')">
         <div class="projects__track">
-          <div v-for="(project, index) in projects" :key="project.id" class="projects__panel">
-            <ProjectCard :project="project" :index="index" />
+          <div v-for="project in projects" :key="project.id" class="projects__panel">
+            <ProjectCard :project="project" />
           </div>
         </div>
       </div>
@@ -347,7 +334,7 @@ useGsap(root, ({ gsap, root }) => {
   background-color: var(--color-bg);
 }
 
-// ── Rail meta: index, count, hint + progress line ────────────────────────────
+// ── Rail meta: label, count, hint + progress line ────────────────────────────
 .projects__rail-meta {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -385,18 +372,6 @@ useGsap(root, ({ gsap, root }) => {
 .projects__rail-bottom,
 .projects__rail-nav {
   display: none;
-}
-
-.projects__rail-current {
-  color: var(--color-text);
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.projects__rail-total {
-  color: var(--color-text-muted);
 }
 
 .projects__rail-line {

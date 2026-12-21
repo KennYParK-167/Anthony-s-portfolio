@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Skills — editorial toolbox rows: index, framed icon, oversized group title,
+ * Skills — editorial toolbox rows: framed icon, oversized group title,
  * simple inline badges (no percentages, no skill bars).
  *
  * With motion allowed, each row reveals with a springy bounce and its badges
@@ -29,7 +29,6 @@ useGsap(root, ({ gsap, root }) => {
   const cleanups = []
 
   root.querySelectorAll('.skill-group').forEach((group) => {
-    const index = group.querySelector('.skill-group__index')
     const icon = group.querySelector('.skill-group__icon')
     const title = group.querySelector('.skill-group__title')
     const description = group.querySelector('.skill-group__description')
@@ -74,7 +73,6 @@ useGsap(root, ({ gsap, root }) => {
 
     // Initial states (only reached when motion is allowed).
     gsap.set(group, { opacity: 0, y: 34 })
-    if (index) gsap.set(index, { opacity: 0, x: -16 })
     if (icon) gsap.set(icon, { opacity: 0, scale: 0.35, rotate: -90 })
     if (title) gsap.set(title, { opacity: 0, y: 22, clipPath: 'inset(0 0 100% 0)' })
     if (description) gsap.set(description, { opacity: 0, y: 16 })
@@ -86,7 +84,6 @@ useGsap(root, ({ gsap, root }) => {
       defaults: { ease: 'back.out(1.9)' },
     })
     headerTl.to(group, { opacity: 1, y: 0, duration: 0.9, ease: 'back.out(1.35)' }, 0)
-    if (index) headerTl.to(index, { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out' }, 0.06)
     if (icon) headerTl.to(icon, { opacity: 1, scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(2.4)' }, 0.08)
     if (title) {
       headerTl.to(
@@ -168,7 +165,6 @@ useGsap(root, ({ gsap, root }) => {
   <section id="skills" ref="root" class="section skills" aria-labelledby="skills-title">
     <div class="container">
       <SectionHeading
-        index="03"
         :eyebrow="t('skills.eyebrow')"
         :title="t('skills.title')"
         :lead="t('skills.lead')"
@@ -176,14 +172,8 @@ useGsap(root, ({ gsap, root }) => {
       />
 
       <div class="skills__grid">
-        <article
-          v-for="(group, groupIndex) in skillGroups"
-          :key="group.id"
-          class="skill-group"
-        >
+        <article v-for="group in skillGroups" :key="group.id" class="skill-group">
           <div class="skill-group__header">
-            <span class="skill-group__index" aria-hidden="true">0{{ groupIndex + 1 }}</span>
-
             <div class="skill-group__text">
               <h3 class="skill-group__title">
                 <span class="skill-group__icon">
@@ -268,24 +258,7 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .skill-group__header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-
-  @include respond(md) {
-    gap: 18px;
-  }
-}
-
-.skill-group__index {
-  padding-block-start: 4px;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.6;
+  min-inline-size: 0;
 }
 
 .skill-group__text {

@@ -1,8 +1,8 @@
 <script setup>
 /**
  * About — editorial "Hello" spread: oversized heading, large bio statement on
- * the left whose words light up as you scroll, and a numbered index of key
- * facts sliding in on the right.
+ * the left whose words light up as you scroll, and a short list of key facts
+ * sliding in on the right.
  * All copy lives in src/i18n/locales/{fr,en}.json → about.*
  */
 import { computed, ref } from 'vue'
@@ -75,7 +75,6 @@ useGsap(root, ({ gsap, root }) => {
   <section id="about" ref="root" class="section about" aria-labelledby="about-title">
     <div class="container">
       <SectionHeading
-        index="01"
         :eyebrow="t('about.eyebrow')"
         :title="t('about.title')"
         title-id="about-title"
@@ -92,9 +91,7 @@ useGsap(root, ({ gsap, root }) => {
           <h3 class="about__facts-title">{{ t('about.factsLabel') }}</h3>
 
           <ul class="facts" role="list">
-            <li v-for="(fact, index) in facts" :key="fact.id" class="fact">
-              <span class="fact__index" aria-hidden="true">0{{ index + 1 }}</span>
-
+            <li v-for="fact in facts" :key="fact.id" class="fact">
               <span class="fact__icon" aria-hidden="true">
                 <component :is="fact.icon" :size="18" :stroke-width="1.8" />
               </span>
@@ -174,7 +171,7 @@ useGsap(root, ({ gsap, root }) => {
 
 .fact {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 12px;
   padding-block: 18px;
@@ -183,16 +180,6 @@ useGsap(root, ({ gsap, root }) => {
   &:last-child {
     border-block-end: 0;
   }
-}
-
-.fact__index {
-  padding-block-start: 3px;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.6;
 }
 
 .fact__icon {

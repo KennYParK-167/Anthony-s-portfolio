@@ -244,7 +244,6 @@ async function resetForm() {
   <section id="contact" ref="root" class="section contact" aria-labelledby="contact-title">
     <div class="container">
       <SectionHeading
-        index="05"
         :eyebrow="t('contact.eyebrow')"
         :title="t('contact.title')"
         :lead="t('contact.lead')"

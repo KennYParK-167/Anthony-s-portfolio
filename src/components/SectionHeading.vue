@@ -7,11 +7,6 @@
 import SplitText from './SplitText.vue'
 
 defineProps({
-  /** Two-digit section number, e.g. "01" (decorative). */
-  index: {
-    type: String,
-    required: true,
-  },
   /** Short uppercase label, e.g. "About". */
   eyebrow: {
     type: String,
@@ -32,11 +27,6 @@ defineProps({
     type: String,
     default: '',
   },
-  /** Total number of sections shown in the meta row ("01 / 05"). */
-  total: {
-    type: String,
-    default: '05',
-  },
 })
 </script>
 
@@ -44,7 +34,6 @@ defineProps({
   <header class="section-heading">
     <p class="section-heading__eyebrow">
       <span class="section-heading__label">{{ eyebrow }}</span>
-      <span class="section-heading__index" aria-hidden="true">{{ index }} / {{ total }}</span>
     </p>
 
     <h2 :id="titleId" class="section-heading__title">

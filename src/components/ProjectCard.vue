@@ -23,11 +23,6 @@ const props = defineProps({
     type: Object,
     required: true,
   },
-  /** Zero-based position, displayed as "01", "02"… */
-  index: {
-    type: Number,
-    default: 0,
-  },
 })
 
 const { t } = useI18n()
@@ -36,7 +31,6 @@ const itemKey = computed(() => `projects.items.${props.project.id}`)
 const title = computed(() => t(`${itemKey.value}.title`))
 const description = computed(() => t(`${itemKey.value}.description`))
 const alt = computed(() => t(`${itemKey.value}.alt`))
-const number = computed(() => String(props.index + 1).padStart(2, '0'))
 
 // Screenshot fallback chain: local file → thum.io (only if there is a demo) → placeholder.
 const imageStage = ref('local') // 'local' | 'remote' | 'fallback'
@@ -104,8 +98,6 @@ watch(
           :alt="`${title} — ${t('projects.fallbackLabel')}`"
         />
       </div>
-
-      <span class="project-card__index" aria-hidden="true">{{ number }}</span>
     </div>
 
     <!-- Text content -->
@@ -179,10 +171,6 @@ watch(
     .project-card__title {
       color: var(--color-accent);
     }
-
-    .project-card__index {
-      color: var(--color-accent);
-    }
   }
 }
 
@@ -218,28 +206,6 @@ watch(
   &.is-loaded {
     opacity: 1;
   }
-}
-
-.project-card__index {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 42px;
-  block-size: 32px;
-  padding-inline: 12px;
-  border-end-end-radius: var(--radius-xs);
-  background-color: #0b0b0a;
-  color: #f4f1e8;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
-  pointer-events: none;
 }
 
 // ── Body ─────────────────────────────────────────────────────────────────────
