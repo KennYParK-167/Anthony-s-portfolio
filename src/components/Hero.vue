@@ -143,12 +143,12 @@ const introShowcaseChars = introShowcaseWords.flatMap((word, wordIndex) =>
 // src/assets/styles/abstracts/_variables.scss).
 const PALETTES = {
   intro: {
-    light: { bg: [11, 11, 10], text: [244, 241, 232] }, // ink palette
-    dark: { bg: [242, 239, 231], text: [13, 13, 12] }, // paper (light) palette
+    light: { bg: [15, 11, 8], text: [251, 241, 227] }, // ink palette
+    dark: { bg: [246, 239, 227], text: [28, 20, 16] }, // paper (light) palette
   },
   normal: {
-    light: { bg: [242, 239, 231], text: [13, 13, 12] }, // paper (light)
-    dark: { bg: [18, 18, 17], text: [242, 239, 231] }, // charcoal (dark)
+    light: { bg: [246, 239, 227], text: [28, 20, 16] }, // paper (light)
+    dark: { bg: [21, 16, 12], text: [251, 241, 227] }, // charcoal (dark)
   },
 }
 
@@ -829,7 +829,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     --color-border-strong: #{$ink-border-strong};
     --color-accent: #{$accent-dark};
     --color-accent-hover: #{$accent-dark-hover};
-    --color-accent-soft: rgba(94, 234, 212, 0.12);
+    --color-accent-soft: #{$accent-dark-soft};
     --color-accent-contrast: #{$accent-dark-contrast};
     --color-focus: #{$accent-dark};
     --color-selection-bg: #{$accent-dark};
@@ -852,10 +852,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     --color-accent: #{$accent};
     --color-accent-hover: #{$accent-hover};
     --color-accent-soft: #{$accent-soft};
-    --color-accent-contrast: #ffffff;
+    --color-accent-contrast: #fff8ef;
     --color-focus: #{$accent};
     --color-selection-bg: #{$accent};
-    --color-selection-text: #ffffff;
+    --color-selection-text: #fff8ef;
   }
 }
 
@@ -1349,18 +1349,18 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   overflow: hidden;
   color: var(--third-ink);
   --third-bg: #{$accent};
-  --third-ink: #{$paper-surface};
-  --third-muted: rgba(251, 250, 246, 0.72);
-  --third-line: rgba(251, 250, 246, 0.24);
-  --third-edge: rgba(251, 250, 246, 0.92);
+  --third-ink: #fffaf1;
+  --third-muted: rgba(255, 250, 241, 0.78);
+  --third-line: rgba(255, 250, 241, 0.26);
+  --third-edge: rgba(255, 250, 241, 0.92);
 }
 
 :root[data-theme='dark'] .site-intro__third {
   --third-bg: #{$accent-dark};
   --third-ink: #{$ink-bg};
-  --third-muted: rgba(11, 11, 10, 0.68);
-  --third-line: rgba(11, 11, 10, 0.2);
-  --third-edge: rgba(11, 11, 10, 0.9);
+  --third-muted: rgba(15, 11, 8, 0.7);
+  --third-line: rgba(15, 11, 8, 0.22);
+  --third-edge: rgba(15, 11, 8, 0.9);
 }
 
 .site-intro__third-bg {

@@ -2,49 +2,56 @@
 // Design tokens (SCSS side)
 // Runtime values live in themes/_tokens.scss as CSS custom properties.
 // The visual language is editorial: warm "paper" tones, deep "ink" tones,
-// oversized tight display type and a single teal accent.
+// oversized tight display type and a warm bronze/amber accent trio.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Brand — one discreet accent colour (teal)
-$accent: #0f766e;
-$accent-hover: #0b5f59;
-$accent-soft: rgba(15, 118, 110, 0.1);
-$accent-dark: #5eead4;
-$accent-dark-hover: #8ff2e2;
-$accent-dark-contrast: #04211f;
+// Brand — warm bronze/amber/cream trio (#a57548, #fcd7ad, #f6c28b)
+$warm-brown: #a57548;
+$warm-amber: #f6c28b;
+$warm-cream: #fcd7ad;
 
-// Paper palette (light theme)
-$paper-bg: #f2efe7;
-$paper-bg-subtle: #e9e5db;
-$paper-surface: #fbfaf6;
-$paper-surface-muted: #e9e5db;
-$paper-text: #0d0d0c;
-$paper-text-muted: #57554f;
-$paper-placeholder: #6e6b64;
-$paper-border: #d8d3c6;
-$paper-border-strong: #b1ab9d;
+// Light surfaces use the deep bronze so text stays AA on paper tones.
+$accent: #8a5a2b;
+$accent-hover: #6f4620;
+$accent-soft: rgba(138, 90, 43, 0.12);
+// Dark surfaces use the amber; cream is its hover state.
+$accent-dark: #f6c28b;
+$accent-dark-hover: #fcd7ad;
+$accent-dark-soft: rgba(246, 194, 139, 0.12);
+$accent-dark-contrast: #1a130c;
+
+// Paper palette (light theme) — warm cream paper
+$paper-bg: #f6efe3;
+$paper-bg-subtle: #eee4d3;
+$paper-surface: #fffaf1;
+$paper-surface-muted: #f1e7d7;
+$paper-text: #1c1410;
+$paper-text-muted: #6b5a4c;
+$paper-placeholder: #786756;
+$paper-border: #e0d2be;
+$paper-border-strong: #c4ae92;
 
 // Ink palette (always-dark sections: hero, projects, journey, footer)
-$ink-bg: #0b0b0a;
-$ink-bg-subtle: #101010;
-$ink-surface: #151514;
-$ink-surface-muted: #1d1d1b;
-$ink-text: #f4f1e8;
-$ink-text-muted: #a9a69d;
-$ink-placeholder: #908d85;
-$ink-border: #262624;
-$ink-border-strong: #3b3a36;
+$ink-bg: #0f0b08;
+$ink-bg-subtle: #15100c;
+$ink-surface: #1a140f;
+$ink-surface-muted: #241b13;
+$ink-text: #fbf1e3;
+$ink-text-muted: #b9a58f;
+$ink-placeholder: #978470;
+$ink-border: #2e241b;
+$ink-border-strong: #493827;
 
-// Charcoal palette (dark theme for paper sections)
-$charcoal-bg: #121211;
-$charcoal-bg-subtle: #181816;
-$charcoal-surface: #1b1b19;
-$charcoal-surface-muted: #222220;
-$charcoal-text: #f2efe7;
-$charcoal-text-muted: #a6a39a;
-$charcoal-placeholder: #8d8a82;
-$charcoal-border: #2c2b28;
-$charcoal-border-strong: #44423d;
+// Charcoal palette (dark theme for paper sections) — warm charcoal
+$charcoal-bg: #15100c;
+$charcoal-bg-subtle: #1b140f;
+$charcoal-surface: #1f1812;
+$charcoal-surface-muted: #2a2017;
+$charcoal-text: #fbf1e3;
+$charcoal-text-muted: #b9a58f;
+$charcoal-placeholder: #978470;
+$charcoal-border: #33281e;
+$charcoal-border-strong: #4d3c2b;
 
 // Feedback colours
 $error-light: #b42318;

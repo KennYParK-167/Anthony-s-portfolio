@@ -147,20 +147,20 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .journey {
-  // Warm editorial accent trio scoped to the Journey section:
-  // brown = structure/borders, amber = pop accent, cream = headings/text.
+  // Warm palette scoped to the Journey section. Surfaces and accents are
+  // solid colours (no alpha, no gradients) to keep the boxes sober.
   --j-brown: #a57548;
   --j-amber: #f6c28b;
   --j-cream: #fcd7ad;
   --j-ink: #1a130c;
-  --j-surface: #14100c;
-  --j-surface-2: #1b150f;
+  --j-surface: #15100c;
+  --j-panel: #211810;
   --j-body: #cdb79e;
-  --j-border: rgba(165, 117, 72, 0.72);
+  --j-border: #a57548;
 
   // Keep focus/selection/accents in the same warm family inside the section.
   --color-accent: var(--j-amber);
-  --color-accent-soft: rgba(246, 194, 139, 0.14);
+  --color-accent-soft: #33261a;
   --color-focus: var(--j-cream);
   --color-selection-bg: var(--j-amber);
   --color-selection-text: var(--j-ink);
@@ -220,14 +220,9 @@ useGsap(root, ({ gsap, root }) => {
   padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;
   background-color: var(--j-surface);
-  background-image: linear-gradient(
-    155deg,
-    var(--j-surface-2) 0%,
-    var(--j-surface) 58%
-  );
   border: 1px solid var(--j-border);
   border-radius: 0;
-  box-shadow: inset 0 1px 0 rgba(252, 215, 173, 0.06);
+  box-shadow: none;
   will-change: transform, filter;
 }
 
@@ -252,8 +247,8 @@ useGsap(root, ({ gsap, root }) => {
   gap: 8px;
   min-block-size: 30px;
   padding: 4px 12px;
-  background-color: rgba(165, 117, 72, 0.16);
-  border: 1px solid rgba(165, 117, 72, 0.55);
+  background-color: var(--j-panel);
+  border: 1px solid var(--j-brown);
   color: var(--j-cream);
   font-size: 0.6875rem;
   font-weight: 650;
