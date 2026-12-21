@@ -5,11 +5,12 @@
  * sliding in on the right.
  * All copy lives in src/i18n/locales/{fr,en}.json → about.*
  */
-import { computed, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookOpenCheck, GraduationCap, MapPin } from '@lucide/vue'
 
 import SectionHeading from './SectionHeading.vue'
+import { gsap, prefersReducedMotion } from '@/motion/gsap'
 import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
@@ -26,11 +27,23 @@ const facts = [
   { id: 'selfTaught', icon: BookOpenCheck },
 ]
 
-useGsap(root, ({ gsap, root }) => {
-  // Reading effect: words go from dim to full contrast while the bio scrolls.
-  const words = root.querySelectorAll('.about__word')
+// The bio words are re-rendered when the language changes, so their GSAP
+// context must be rebuilt on the new spans — otherwise the fresh words stay
+// fully visible with no reading animation.
+let bioCtx = null
 
-  if (words.length) {
+function setupBio() {
+  bioCtx?.revert()
+  bioCtx = null
+
+  if (!root.value || prefersReducedMotion()) return
+
+  const bio = root.value.querySelector('.about__bio')
+  const words = bio ? bio.querySelectorAll('.about__word') : []
+  if (!bio || !words.length) return
+
+  bioCtx = gsap.context(() => {
+    // Reading effect: words go from dim to full contrast while the bio scrolls.
     gsap.fromTo(
       words,
       { opacity: 0.16 },
@@ -39,15 +52,34 @@ useGsap(root, ({ gsap, root }) => {
         ease: 'none',
         stagger: 0.08,
         scrollTrigger: {
-          trigger: root.querySelector('.about__bio'),
+          trigger: bio,
           start: 'clamp(top 50%)',
           end: 'clamp(bottom 58%)',
           scrub: 0.6,
         },
       },
     )
-  }
+  }, root.value)
+}
 
+onMounted(setupBio)
+
+watch(
+  () => t('about.bio'),
+  async () => {
+    bioCtx?.revert()
+    bioCtx = null
+    await nextTick()
+    setupBio()
+  },
+)
+
+onBeforeUnmount(() => {
+  bioCtx?.revert()
+  bioCtx = null
+})
+
+useGsap(root, ({ gsap, root }) => {
   // Facts panel: title drops in, then rows slide from the right one by one.
   const factsEl = root.querySelector('.about__facts')
   if (factsEl) {
