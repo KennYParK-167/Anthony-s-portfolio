@@ -35,10 +35,10 @@ useGsap(root, ({ gsap, root }) => {
     const description = card.querySelector('.timeline__description')
     const arrow = card.querySelector('.timeline__arrow')
 
-    gsap.set(card, { opacity: 0, x: 96, filter: 'brightness(1)' })
-    gsap.set(meta, { opacity: 0, x: 26 })
-    gsap.set(title, { opacity: 0, x: 38 })
-    gsap.set(description, { opacity: 0, x: 30 })
+    gsap.set(card, { opacity: 0, y: 54, filter: 'brightness(1)' })
+    gsap.set(meta, { opacity: 0, y: 16 })
+    gsap.set(title, { opacity: 0, y: 22 })
+    gsap.set(description, { opacity: 0, y: 16 })
     if (arrow) gsap.set(arrow, { opacity: 0, scale: 0.5, rotate: -35 })
 
     const entrance = gsap.timeline({
@@ -47,10 +47,10 @@ useGsap(root, ({ gsap, root }) => {
     })
 
     entrance
-      .to(card, { opacity: 1, x: 0, duration: 0.95 }, 0)
-      .to(meta, { opacity: 1, x: 0, duration: 0.65 }, 0.12)
-      .to(title, { opacity: 1, x: 0, duration: 0.8 }, 0.18)
-      .to(description, { opacity: 1, x: 0, duration: 0.7 }, 0.26)
+      .to(card, { opacity: 1, y: 0, duration: 0.85 }, 0)
+      .to(meta, { opacity: 1, y: 0, duration: 0.55 }, 0.12)
+      .to(title, { opacity: 1, y: 0, duration: 0.75 }, 0.18)
+      .to(description, { opacity: 1, y: 0, duration: 0.65 }, 0.26)
 
     if (arrow) {
       entrance.to(
@@ -75,7 +75,7 @@ useGsap(root, ({ gsap, root }) => {
       ease: 'none',
       scrollTrigger: {
         trigger: items[index + 1],
-        start: 'top 38%',
+        start: 'top 92%',
         end: 'top 12%',
         scrub: true,
       },
@@ -164,7 +164,7 @@ useGsap(root, ({ gsap, root }) => {
 
   display: flex;
   flex-direction: column;
-  gap: clamp(2.5rem, 12vh, 7rem);
+  gap: clamp(1.25rem, 4svh, 2.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -174,7 +174,7 @@ useGsap(root, ({ gsap, root }) => {
   &::after {
     content: '';
     flex: 0 0 auto;
-    block-size: clamp(4rem, 36vh, 14rem);
+    block-size: clamp(3rem, 24svh, 12rem);
   }
 }
 
@@ -187,10 +187,11 @@ useGsap(root, ({ gsap, root }) => {
 
 .timeline__card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.1rem, 2.2vw, 1.75rem);
-  padding: clamp(1.35rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 8svh, 4.5rem);
+  min-block-size: min(80svh, calc(100svh - var(--header-height) - 4.5rem));
+  padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;
   background-color: var(--color-surface);
   background-image: radial-gradient(
@@ -202,12 +203,6 @@ useGsap(root, ({ gsap, root }) => {
   border-radius: 0;
   box-shadow: var(--shadow-card);
   will-change: transform, filter;
-
-  @include respond(lg) {
-    grid-template-columns: minmax(180px, 0.3fr) minmax(0, 1fr) auto;
-    align-items: start;
-    gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  }
 }
 
 .timeline__meta {
@@ -215,12 +210,6 @@ useGsap(root, ({ gsap, root }) => {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-
-  @include respond(lg) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
 }
 
 .timeline__marker {
@@ -253,35 +242,38 @@ useGsap(root, ({ gsap, root }) => {
 
 .timeline__body {
   min-inline-size: 0;
+  margin-block-start: auto;
 }
 
 .timeline__title {
   max-inline-size: 24ch;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1rem + 2.1vw, 3rem);
+  font-size: clamp(1.85rem, 1.25rem + 2.4vw, 3.5rem);
   font-weight: 750;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 .timeline__description {
-  margin-block-start: clamp(0.65rem, 1.4vw, 0.95rem);
+  margin-block-start: clamp(0.75rem, 1.6vw, 1.15rem);
   max-inline-size: 52ch;
   color: var(--color-text-muted);
-  font-size: clamp(0.9875rem, 0.95rem + 0.25vw, 1.125rem);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
   line-height: 1.65;
   text-wrap: pretty;
 }
 
 .timeline__arrow {
   display: none;
+  position: absolute;
+  inset-block-start: clamp(1.35rem, 3vw, 2.75rem);
+  inset-inline-end: clamp(1.35rem, 3vw, 2.75rem);
   color: var(--color-text-muted);
 
   @include respond(lg) {
     display: block;
-    margin-block-start: 4px;
   }
 }
 
