@@ -35,10 +35,10 @@ useGsap(root, ({ gsap, root }) => {
     const description = card.querySelector('.timeline__description')
     const arrow = card.querySelector('.timeline__arrow')
 
-    gsap.set(card, { opacity: 0, y: 54, filter: 'brightness(1)' })
-    gsap.set(meta, { opacity: 0, y: 16 })
-    gsap.set(title, { opacity: 0, y: 22 })
-    gsap.set(description, { opacity: 0, y: 16 })
+    gsap.set(card, { opacity: 0, x: 96, filter: 'brightness(1)' })
+    gsap.set(meta, { opacity: 0, x: 26 })
+    gsap.set(title, { opacity: 0, x: 38 })
+    gsap.set(description, { opacity: 0, x: 30 })
     if (arrow) gsap.set(arrow, { opacity: 0, scale: 0.5, rotate: -35 })
 
     const entrance = gsap.timeline({
@@ -47,10 +47,10 @@ useGsap(root, ({ gsap, root }) => {
     })
 
     entrance
-      .to(card, { opacity: 1, y: 0, duration: 0.85 }, 0)
-      .to(meta, { opacity: 1, y: 0, duration: 0.55 }, 0.12)
-      .to(title, { opacity: 1, y: 0, duration: 0.75 }, 0.18)
-      .to(description, { opacity: 1, y: 0, duration: 0.65 }, 0.26)
+      .to(card, { opacity: 1, x: 0, duration: 0.95 }, 0)
+      .to(meta, { opacity: 1, x: 0, duration: 0.65 }, 0.12)
+      .to(title, { opacity: 1, x: 0, duration: 0.8 }, 0.18)
+      .to(description, { opacity: 1, x: 0, duration: 0.7 }, 0.26)
 
     if (arrow) {
       entrance.to(
@@ -199,7 +199,7 @@ useGsap(root, ({ gsap, root }) => {
     transparent 46%
   );
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-xl);
+  border-radius: 0;
   box-shadow: var(--shadow-card);
   will-change: transform, filter;
 
