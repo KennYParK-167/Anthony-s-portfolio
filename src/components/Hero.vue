@@ -123,7 +123,21 @@ const nameWords = computed(() => {
   })
 })
 
-const surnameChars = computed(() => Array.from(t('hero.surname')))
+// Fixed showcase title for the intro's second beat ("PORTFOLIO V2"), split
+// into letters so it can rise out of a mask. The version is accented.
+const introShowcaseWords = [
+  { text: 'PORTFOLIO', accent: false },
+  { text: 'V2', accent: true },
+]
+
+const introShowcaseChars = introShowcaseWords.flatMap((word, wordIndex) =>
+  Array.from(word.text).map((char, charIndex) => ({
+    char,
+    accent: word.accent,
+    key: `${wordIndex}-${charIndex}-${char}`,
+    spaceBefore: wordIndex > 0 && charIndex === 0,
+  })),
+)
 
 // Palette endpoints for the scroll-driven crossfade (kept in sync with
 // src/assets/styles/abstracts/_variables.scss).
@@ -181,9 +195,15 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     )
     .to(metaItems, { opacity: 1, y: 0, duration: 0.55, stagger: 0.04 }, 0.58)
 
-  /* ── Site intro: 5s editorial overture with layered transitions ───────── */
+  /* ── Site intro: ~5.8s editorial overture with three scenes ───────────── */
   const introRoot = introEl.value
   if (introVisible.value && introRoot) {
+    const thirdStrips = introRoot.querySelectorAll('.site-intro__third-strip')
+    const thirdInner = introRoot.querySelector('.site-intro__third-inner')
+    const thirdHeadItems = introRoot.querySelectorAll('[data-intro-third-head]')
+    const thirdRows = introRoot.querySelectorAll('[data-intro-third-row]')
+    const thirdBadge = introRoot.querySelector('[data-intro-third-badge]')
+    const thirdFootItems = introRoot.querySelectorAll('[data-intro-third-foot]')
     const panels = introRoot.querySelectorAll('.site-intro__panel')
     const veilTop = introRoot.querySelector('.site-intro__veil-half--top')
     const veilBottom = introRoot.querySelector('.site-intro__veil-half--bottom')
@@ -191,7 +211,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     const content = introRoot.querySelector('.site-intro__content')
     const second = introRoot.querySelector('.site-intro__second')
     const secondItems = introRoot.querySelectorAll('[data-intro-second]')
-    const surnameLetters = introRoot.querySelectorAll('.site-intro__surname-char')
+    const showcaseChars = introRoot.querySelectorAll('.site-intro__showcase-char')
     const secondRule = introRoot.querySelector('.site-intro__second-rule')
     const headItems = introRoot.querySelectorAll('[data-intro-head]')
     const nameLines = introRoot.querySelectorAll('.site-intro__name')
@@ -207,8 +227,18 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     if (bar) gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' })
 
     gsap.set(secondItems, { opacity: 0, y: 14 })
-    gsap.set(surnameLetters, { yPercent: 120 })
+    gsap.set(showcaseChars, { yPercent: 120 })
     if (secondRule) gsap.set(secondRule, { scaleX: 0, transformOrigin: 'left center' })
+
+    gsap.set(thirdStrips, { yPercent: 0 })
+    gsap.set(thirdHeadItems, { opacity: 0, y: -14 })
+    gsap.set(thirdRows, {
+      opacity: 0,
+      xPercent: (i) => (i === 0 ? -12 : 12),
+      skewX: (i) => (i === 0 ? 7 : -7),
+    })
+    gsap.set(thirdBadge, { opacity: 0, scale: 0.35, rotate: -35 })
+    gsap.set(thirdFootItems, { opacity: 0, y: 12 })
 
     // Lock the page while the overture plays, but keep the overlay (teleported
     // to <body>) outside the inert app tree.
@@ -231,47 +261,78 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
     // 1. Scene one: name, role and progress line settle in.
     revealTimeline
-      .to(headItems, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07 }, 0.05)
-      .to(nameLines, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.09 }, 0.1)
-      .to(footItems, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07 }, 0.28)
+      .to(headItems, { opacity: 1, y: 0, duration: 0.65, stagger: 0.06 }, 0.05)
+      .to(nameLines, { yPercent: 0, rotate: 0, duration: 0.85, stagger: 0.08 }, 0.1)
+      .to(footItems, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06 }, 0.26)
 
     if (bar) {
-      revealTimeline.to(bar, { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, 0.05)
+      revealTimeline.to(bar, { scaleX: 1, duration: 0.85, ease: 'power2.inOut' }, 0.05)
     }
 
     // 2. Scene one lifts away; three vertical panels sweep up to reveal scene two.
     revealTimeline
-      .to(content, { y: -48, opacity: 0, duration: 0.38, ease: 'power2.in' }, 1.48)
+      .to(content, { y: -48, opacity: 0, duration: 0.34, ease: 'power2.in' }, 1.15)
       .to(
         panels,
-        { yPercent: -100, duration: 0.95, ease: 'expo.inOut', stagger: 0.07 },
-        1.82,
+        { yPercent: -100, duration: 0.86, ease: 'expo.inOut', stagger: 0.06 },
+        1.42,
       )
 
-    // 3. Scene two: oversized surname rises letter by letter on the ink veil.
+    // 3. Scene two: "PORTFOLIO V2" rises letter by letter on the inverted veil.
     if (secondRule) {
-      revealTimeline.to(secondRule, { scaleX: 1, duration: 0.9 }, 2.05)
+      revealTimeline.to(secondRule, { scaleX: 1, duration: 0.7 }, 1.62)
     }
 
     revealTimeline
-      .to(surnameLetters, { yPercent: 0, duration: 0.9, stagger: 0.025 }, 2.08)
-      .to(secondItems, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06 }, 2.3)
+      .to(showcaseChars, { yPercent: 0, duration: 0.78, stagger: 0.022 }, 1.66)
+      .to(secondItems, { opacity: 1, y: 0, duration: 0.52, stagger: 0.05 }, 1.86)
 
-    // 4. Scene two exits, then the veil splits horizontally like a pair of doors.
+    // 4. Scene two exits, then the veil splits horizontally into scene three.
     revealTimeline
-      .to(second, { y: -36, opacity: 0, duration: 0.38, ease: 'power2.in' }, 3.72)
-      .to(veilEdge, { scaleX: 1, duration: 0.35, ease: 'power2.out' }, 3.98)
+      .to(second, { y: -36, opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.15)
+      .to(veilEdge, { scaleX: 1, duration: 0.28, ease: 'power2.out' }, 3.32)
 
     revealTimeline
-      .to(veilTop, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, 4.02)
-      .to(veilBottom, { yPercent: 100, duration: 0.9, ease: 'expo.inOut' }, 4.08)
+      .to(veilTop, { yPercent: -100, duration: 0.82, ease: 'expo.inOut' }, 3.42)
+      .to(veilBottom, { yPercent: 100, duration: 0.82, ease: 'expo.inOut' }, 3.48)
+
+    // 5. Scene three: accent kinetic marquee with a rotating emblem.
+    revealTimeline
+      .to(thirdHeadItems, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 }, 3.55)
+      .to(
+        thirdRows,
+        {
+          opacity: 1,
+          xPercent: 0,
+          skewX: 0,
+          duration: 0.78,
+          stagger: 0.07,
+          ease: 'expo.out',
+        },
+        3.6,
+      )
+      .to(
+        thirdBadge,
+        { opacity: 1, scale: 1, rotate: 0, duration: 0.72, ease: 'back.out(1.7)' },
+        3.72,
+      )
+      .to(thirdFootItems, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 }, 3.86)
+
+    // 6. Scene three exits through five accent shutters, revealing the hero.
+    revealTimeline
+      .to(thirdInner, { y: -44, opacity: 0, duration: 0.3, ease: 'power2.in' }, 4.78)
+      .to(
+        thirdStrips,
+        { yPercent: -101, duration: 0.78, ease: 'expo.inOut', stagger: 0.045 },
+        4.98,
+      )
       .call(
         () => {
           heroIntro.timeScale(1.3)
           heroIntro.play()
         },
         null,
-        3.98,
+        4.96,
       )
   } else {
     heroIntro.play()
@@ -491,6 +552,70 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
       aria-hidden="true"
       @click="skipSiteIntro"
     >
+      <div class="site-intro__third">
+        <div class="site-intro__third-bg" aria-hidden="true">
+          <span
+            v-for="strip in 5"
+            :key="strip"
+            class="site-intro__third-strip"
+          ></span>
+        </div>
+
+        <div class="site-intro__third-inner">
+          <div class="container site-intro__third-frame">
+            <div class="site-intro__third-head">
+              <p class="site-intro__third-brand" data-intro-third-head>
+                Anthony&nbsp;<span class="site-intro__third-brand-accent">S.</span>
+              </p>
+              <p class="site-intro__third-meta" data-intro-third-head>
+                Portfolio&nbsp;V2
+              </p>
+            </div>
+
+            <div class="site-intro__third-stage">
+              <div class="site-intro__third-row site-intro__third-row--1" data-intro-third-row>
+                <div class="site-intro__third-track">
+                  <span class="site-intro__third-seq">
+                    WEB DESIGN <i>—</i> UI/UX <i>—</i> FRONT-END <i>—</i>
+                  </span>
+                  <span class="site-intro__third-seq" aria-hidden="true">
+                    WEB DESIGN <i>—</i> UI/UX <i>—</i> FRONT-END <i>—</i>
+                  </span>
+                </div>
+              </div>
+
+              <div class="site-intro__third-row site-intro__third-row--2" data-intro-third-row>
+                <div class="site-intro__third-track">
+                  <span class="site-intro__third-seq">
+                    MOTION <i>—</i> INTERFACE <i>—</i> DESIGN <i>—</i>
+                  </span>
+                  <span class="site-intro__third-seq" aria-hidden="true">
+                    MOTION <i>—</i> INTERFACE <i>—</i> DESIGN <i>—</i>
+                  </span>
+                </div>
+              </div>
+
+              <div class="site-intro__third-badge" data-intro-third-badge aria-hidden="true">
+                <span class="site-intro__third-badge-ring"></span>
+                <span class="site-intro__third-badge-core">
+                  <span class="site-intro__third-badge-small">Portfolio V2</span>
+                  <span class="site-intro__third-badge-big">A.S.</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="site-intro__third-foot">
+              <p class="site-intro__third-role" data-intro-third-foot>
+                {{ t('hero.role') }}
+              </p>
+              <p class="site-intro__third-tagline" data-intro-third-foot>
+                {{ t('hero.tagline') }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="site-intro__veil">
         <span class="site-intro__veil-half site-intro__veil-half--top">
           <span class="site-intro__veil-edge" aria-hidden="true"></span>
@@ -508,14 +633,20 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
             <div class="site-intro__second-stage">
               <span class="site-intro__second-rule" aria-hidden="true"></span>
-              <span class="site-intro__surname-mask">
-                <span class="site-intro__surname">
-                  <span
-                    v-for="(ch, charIndex) in surnameChars"
-                    :key="`${charIndex}-${ch}`"
-                    class="site-intro__surname-char"
-                    >{{ ch }}</span
-                  >
+              <span class="site-intro__showcase-mask">
+                <span class="site-intro__showcase">
+                  <template v-for="ch in introShowcaseChars" :key="ch.key">
+                    <span
+                      v-if="ch.spaceBefore"
+                      class="site-intro__showcase-space"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="site-intro__showcase-char"
+                      :class="{ 'site-intro__showcase-char--accent': ch.accent }"
+                      >{{ ch.char }}</span
+                    >
+                  </template>
                 </span>
               </span>
             </div>
@@ -1192,11 +1323,12 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 }
 
-// ── Site intro: 5s editorial overture with layered transitions ──────────────
+// ── Site intro: ~5.8s editorial overture with three scenes and layered wipes ─
 // Teleported to <body>, so scene one uses the page's normal theme tokens while
 // the veil and hero underneath wait in their inverted palettes.
 // Beat 1: name scene on paper → three vertical panels sweep up.
-// Beat 2: giant surname scene on the ink/paper veil → horizontal doors split,
+// Beat 2: "PORTFOLIO V2" on the ink/paper veil → horizontal doors split open.
+// Beat 3: accent kinetic marquee + rotating emblem → five shutters lift,
 // revealing the hero as its own type settles in.
 .site-intro {
   position: fixed;
@@ -1210,10 +1342,264 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   touch-action: none;
 }
 
-.site-intro__veil {
+.site-intro__third {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
+  color: var(--third-ink);
+  --third-bg: #{$accent};
+  --third-ink: #{$paper-surface};
+  --third-muted: rgba(251, 250, 246, 0.72);
+  --third-line: rgba(251, 250, 246, 0.24);
+  --third-edge: rgba(251, 250, 246, 0.92);
+}
+
+:root[data-theme='dark'] .site-intro__third {
+  --third-bg: #{$accent-dark};
+  --third-ink: #{$ink-bg};
+  --third-muted: rgba(11, 11, 10, 0.68);
+  --third-line: rgba(11, 11, 10, 0.2);
+  --third-edge: rgba(11, 11, 10, 0.9);
+}
+
+.site-intro__third-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.site-intro__third-strip {
+  position: relative;
+  flex: 1 1 0;
+  margin-inline-end: -1px;
+  background-color: var(--third-bg);
+  will-change: transform;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    background-color: var(--third-edge);
+  }
+}
+
+.site-intro__third-inner {
+  position: relative;
+  z-index: 1;
+  block-size: 100%;
+  display: flex;
+  will-change: transform, opacity;
+}
+
+.site-intro__third-frame {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
+}
+
+.site-intro__third-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
+  border-block-end: 1px solid var(--third-line);
+}
+
+.site-intro__third-brand {
+  color: var(--third-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.site-intro__third-brand-accent {
+  opacity: 0.62;
+}
+
+.site-intro__third-meta {
+  color: var(--third-muted);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include respond(md) {
+    font-size: 0.6875rem;
+  }
+}
+
+.site-intro__third-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.35rem, 1.6svh, 1rem);
+  min-block-size: 0;
+  padding-block: clamp(0.75rem, 2svh, 1.5rem);
+}
+
+.site-intro__third-row {
+  overflow: hidden;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.site-intro__third-track {
+  display: flex;
+  inline-size: max-content;
+  animation: intro-marquee 24s linear infinite;
+}
+
+.site-intro__third-row--2 .site-intro__third-track {
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+
+.site-intro__third-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.4vw, 2rem);
+  padding-inline-end: clamp(0.75rem, 2.4vw, 2rem);
+  color: var(--third-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8.4vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+
+  i {
+    font-style: normal;
+    font-weight: 500;
+    opacity: 0.45;
+  }
+}
+
+.site-intro__third-row--2 .site-intro__third-seq {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--third-ink);
+
+  @include respond-below(md) {
+    -webkit-text-stroke-width: 1px;
+  }
+}
+
+.site-intro__third-badge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(8.25rem, 20vw, 14rem);
+  block-size: clamp(8.25rem, 20vw, 14rem);
+  margin: auto;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.site-intro__third-badge-ring {
+  position: absolute;
+  inset: -14px;
+  border: 1.5px dashed var(--third-ink);
+  border-radius: 50%;
+  background-color: var(--third-bg);
+  animation: intro-badge-spin 18s linear infinite;
+}
+
+.site-intro__third-badge-core {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--third-ink);
+  text-align: center;
+}
+
+.site-intro__third-badge-small {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.site-intro__third-badge-big {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.site-intro__third-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
+  border-block-start: 1px solid var(--third-line);
+}
+
+.site-intro__third-role {
+  color: var(--third-muted);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+
+  @include respond(md) {
+    max-inline-size: 40ch;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+  }
+}
+
+.site-intro__third-tagline {
+  display: none;
+  max-inline-size: 32ch;
+  color: var(--third-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: right;
+
+  @include respond(md) {
+    display: block;
+  }
+}
+
+@keyframes intro-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes intro-badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.site-intro__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   overflow: hidden;
   color: var(--veil-text);
 
@@ -1330,7 +1716,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   will-change: transform;
 }
 
-.site-intro__surname-mask {
+.site-intro__showcase-mask {
   display: block;
   max-inline-size: 100%;
   overflow: clip;
@@ -1338,22 +1724,31 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   margin-block: -0.05em -0.16em;
 }
 
-.site-intro__surname {
+.site-intro__showcase {
   display: block;
   color: var(--veil-text);
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 10.5vw, 10.5rem);
+  font-size: clamp(1.75rem, 9.2vw, 9.5rem);
   font-weight: 800;
-  line-height: 0.86;
+  line-height: 0.88;
   letter-spacing: -0.055em;
   text-align: center;
   white-space: nowrap;
 }
 
-.site-intro__surname-char {
+.site-intro__showcase-char {
   display: inline-block;
   transform-origin: 50% 100%;
   will-change: transform;
+
+  &--accent {
+    color: var(--veil-accent);
+  }
+}
+
+.site-intro__showcase-space {
+  display: inline-block;
+  inline-size: 0.28em;
 }
 
 .site-intro__second-foot {
@@ -1396,7 +1791,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__panel {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   inset-block: 0;
   inline-size: calc(33.3334% + 2px);
   background-color: var(--color-bg);
@@ -1427,7 +1822,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   block-size: 100%;
   display: flex;
   will-change: transform, opacity;
