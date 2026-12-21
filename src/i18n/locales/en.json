@@ -148,6 +148,11 @@
     "lead": "Two things drive me: my studies and my curiosity.",
     "timelineLabel": "Journey timeline",
     "items": {
+      "baccalaureate": {
+        "status": "Completed",
+        "title": "Baccalaureate — Assez Bien honors",
+        "description": "High school diploma completed with Assez Bien honors."
+      },
       "degree": {
         "status": "Ongoing",
         "title": "Second-year Software Engineering student (L2)",

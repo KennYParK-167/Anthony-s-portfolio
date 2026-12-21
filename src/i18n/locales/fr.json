@@ -148,6 +148,11 @@
     "lead": "Deux fils conducteurs : mes études et ma curiosité.",
     "timelineLabel": "Frise chronologique du parcours",
     "items": {
+      "baccalaureate": {
+        "status": "Obtenu",
+        "title": "Baccalauréat — Mention Assez Bien",
+        "description": "Diplôme de fin d’études secondaires obtenu avec la mention Assez Bien."
+      },
       "degree": {
         "status": "En cours",
         "title": "Licence 2 (L2) en Génie logiciel",
