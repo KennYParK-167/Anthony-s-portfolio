@@ -32,7 +32,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 1.15,
       ease: 'expo.out',
-      scrollTrigger: { trigger: root, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: root, start: 'top 92%', once: true },
     })
   }
 
@@ -43,7 +43,7 @@ useGsap(root, ({ gsap, root }) => {
       duration: 0.9,
       delay: 0.12,
       ease: 'power3.out',
-      scrollTrigger: { trigger: root, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: root, start: 'top 88%', once: true },
     })
   }
 
@@ -53,7 +53,7 @@ useGsap(root, ({ gsap, root }) => {
     duration: 0.6,
     ease: 'back.out(1.8)',
     stagger: 0.06,
-    scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 50%', once: true },
+    scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 92%', once: true },
   })
 
   if (topLink) {
@@ -62,7 +62,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 0.65,
       ease: 'back.out(1.8)',
-      scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 50%', once: true },
+      scrollTrigger: { trigger: root.querySelector('.site-footer__middle'), start: 'top 92%', once: true },
     })
   }
 
@@ -72,7 +72,7 @@ useGsap(root, ({ gsap, root }) => {
       opacity: 0,
       duration: 0.8,
       ease: 'power3.out',
-      scrollTrigger: { trigger: bottom, start: 'top 50%', once: true },
+      scrollTrigger: { trigger: bottom, start: 'top 96%', once: true },
     })
   }
 })
