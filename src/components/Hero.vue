@@ -1235,13 +1235,13 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     min-block-size: 0;
   }
 
-  // The name block takes the free space and sits vertically centred between
-  // the top meta row and the lower CTA/meta block.
+  // The name block sits at the top of the free space, above the portrait,
+  // so the image stays visible underneath instead of being covered by the type.
   .hero__content {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     padding-block: clamp(0.65rem, 2.6svh, 1.5rem);
   }
 
