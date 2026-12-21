@@ -147,15 +147,41 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .journey {
+  // Warm editorial accent trio scoped to the Journey section:
+  // brown = structure/borders, amber = pop accent, cream = headings/text.
+  --j-brown: #a57548;
+  --j-amber: #f6c28b;
+  --j-cream: #fcd7ad;
+  --j-ink: #1a130c;
+  --j-surface: #14100c;
+  --j-surface-2: #1b150f;
+  --j-body: #cdb79e;
+  --j-border: rgba(165, 117, 72, 0.72);
+
+  // Keep focus/selection/accents in the same warm family inside the section.
+  --color-accent: var(--j-amber);
+  --color-accent-soft: rgba(246, 194, 139, 0.14);
+  --color-focus: var(--j-cream);
+  --color-selection-bg: var(--j-amber);
+  --color-selection-text: var(--j-ink);
+
   background-color: var(--color-bg);
   color: var(--color-text);
+
+  :deep(.section-heading__eyebrow) {
+    border-block-start-color: var(--j-border);
+  }
+
+  :deep(.section-heading__label) {
+    color: var(--j-amber);
+  }
 }
 
 .journey__mark {
   display: flex;
   justify-content: flex-end;
   margin-block: clamp(-2rem, -2vw, -1rem) 1.25rem;
-  color: var(--color-text);
+  color: var(--j-brown);
 }
 
 .timeline {
@@ -193,10 +219,15 @@ useGsap(root, ({ gsap, root }) => {
   min-block-size: min(80svh, calc(100svh - var(--header-height) - 4.5rem));
   padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
+  background-color: var(--j-surface);
+  background-image: linear-gradient(
+    155deg,
+    var(--j-surface-2) 0%,
+    var(--j-surface) 58%
+  );
+  border: 1px solid var(--j-border);
   border-radius: 0;
-  box-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(252, 215, 173, 0.06);
   will-change: transform, filter;
 }
 
@@ -211,19 +242,21 @@ useGsap(root, ({ gsap, root }) => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 24px;
-  block-size: 24px;
-  color: var(--color-text-muted);
+  inline-size: 42px;
+  block-size: 42px;
+  background-color: var(--j-amber);
+  color: var(--j-ink);
 }
 
 .timeline__status {
   gap: 8px;
-  min-block-size: 0;
-  padding: 0;
-  border: 0;
-  color: var(--color-text-muted);
+  min-block-size: 30px;
+  padding: 4px 12px;
+  background-color: rgba(165, 117, 72, 0.16);
+  border: 1px solid rgba(165, 117, 72, 0.55);
+  color: var(--j-cream);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -232,7 +265,7 @@ useGsap(root, ({ gsap, root }) => {
   inline-size: 6px;
   block-size: 6px;
   border-radius: 50%;
-  background-color: currentColor;
+  background-color: var(--j-amber);
 }
 
 .timeline__body {
@@ -242,7 +275,7 @@ useGsap(root, ({ gsap, root }) => {
 
 .timeline__title {
   max-inline-size: 24ch;
-  color: var(--color-text);
+  color: var(--j-cream);
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 1.25rem + 2.4vw, 3.5rem);
   font-weight: 750;
@@ -254,7 +287,7 @@ useGsap(root, ({ gsap, root }) => {
 .timeline__description {
   margin-block-start: clamp(0.75rem, 1.6vw, 1.15rem);
   max-inline-size: 52ch;
-  color: var(--color-text-muted);
+  color: var(--j-body);
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
   line-height: 1.65;
   text-wrap: pretty;
@@ -265,7 +298,7 @@ useGsap(root, ({ gsap, root }) => {
   position: absolute;
   inset-block-start: clamp(1.35rem, 3vw, 2.75rem);
   inset-inline-end: clamp(1.35rem, 3vw, 2.75rem);
-  color: var(--color-text-muted);
+  color: var(--j-amber);
 
   @include respond(lg) {
     display: block;
