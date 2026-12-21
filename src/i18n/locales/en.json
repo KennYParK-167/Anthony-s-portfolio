@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Anthony S. — Junior Web Developer & UI/UX Designer",
-    "description": "Portfolio of RINDRANIRINA Anthony Stephano, junior web developer and UI/UX designer based in Madagascar. Explore projects, skills and journey.",
+    "description": "Portfolio of RINDRANIRINA Anthony Stephano, a junior web developer and UI/UX designer based in Madagascar. Explore my projects, skills, and journey.",
     "ogImageAlt": "Anthony S. — Junior Web Developer & UI/UX Designer"
   },
   "a11y": {
@@ -41,20 +41,20 @@
   },
   "hero": {
     "greeting": "Hello, I'm",
-    "scroll": "Scroll",
+    "scroll": "Scroll down",
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
     "role": "Junior Web Developer & UI/UX Designer",
-    "tagline": "Let's move forward in the new world.",
+    "tagline": "Let's move forward together in this new world.",
     "location": "Madagascar",
     "ctaProjects": "View my projects",
-    "ctaContact": "Contact me"
+    "ctaContact": "Get in touch"
   },
   "about": {
     "eyebrow": "About",
     "title": "Design with care, code with purpose.",
-    "bio": "Passionate about web and mobile development, I enjoy designing clean, simple interfaces as much as coding them. As a second-year Software Engineering student and self-taught developer, I learn by building real projects and exploring new tools.",
-    "factsLabel": "Key facts",
+    "bio": "Passionate about web and mobile development, I enjoy designing clean, simple interfaces as much as I enjoy coding them. As a second-year Software Engineering student and self-taught developer, I learn by building real projects and exploring new tools.",
+    "factsLabel": "At a glance",
     "facts": {
       "location": {
         "label": "Location",
@@ -62,50 +62,50 @@
       },
       "education": {
         "label": "Education",
-        "value": "Bachelor's Year 2 (L2) in Software Engineering"
+        "value": "Second-year Software Engineering student (L2)"
       },
       "selfTaught": {
         "label": "Self-taught",
-        "value": "Web development, mobile development and UI/UX design"
+        "value": "Web and mobile development, UI/UX design"
       }
     }
   },
   "projects": {
     "eyebrow": "Projects",
     "title": "Ideas brought to life.",
-    "lead": "Five personal projects built by doing — for the web, for mobile and as useful tools.",
+    "lead": "Five personal projects I built along the way — for the web, for mobile, and as handy tools.",
     "count": "{count} projects",
-    "indexLabel": "Projects index",
+    "indexLabel": "Project index",
     "scrollHint": "Scroll to explore",
-    "indexAria": "Projects index",
+    "indexAria": "Project index",
     "prev": "Previous project",
     "next": "Next project",
     "techLabel": "Technologies used",
-    "techPlaceholder": "Stack to be completed",
+    "techPlaceholder": "Tech stack to be added",
     "demo": "Demo",
     "code": "Code",
     "demoAria": "View the {project} demo (opens in a new tab)",
-    "codeAria": "View the {project} code on GitHub (opens in a new tab)",
+    "codeAria": "View the source code for {project} on GitHub (opens in a new tab)",
     "fallbackLabel": "Project preview unavailable",
     "items": {
       "portfolio": {
         "title": "Portfolio (first version)",
         "description": "My very first portfolio.",
-        "alt": "Screenshot of the Portfolio website, first version"
+        "alt": "Screenshot of the first version of my portfolio website"
       },
       "roddotxgram": {
         "title": "RoddotXGram",
-        "description": "A community platform for studying and discussion.",
+        "description": "A community platform for studying and exchanging ideas.",
         "alt": "Screenshot of the RoddotXGram website"
       },
       "remind-task": {
         "title": "Remind Task",
-        "description": "A mobile to-do app to manage your tasks.",
+        "description": "A mobile to-do app for managing your tasks.",
         "alt": "Screenshot of the Remind Task website"
       },
       "raha-raha": {
         "title": "Raha-Raha",
-        "description": "A complete online to-do application built with Symfony.",
+        "description": "A full-featured online task management app built with Symfony.",
         "alt": "Screenshot of the Raha-Raha website"
       },
       "linux-app": {
@@ -119,7 +119,7 @@
   "skills": {
     "eyebrow": "Skills",
     "title": "A toolkit in the making.",
-    "lead": "Simple badges, no percentages: the tools I use today to learn and build.",
+    "lead": "Simple badges, no percentages — just the tools I use today to learn and build.",
     "groups": {
       "development": {
         "title": "Development",
@@ -127,7 +127,7 @@
       },
       "design": {
         "title": "Design",
-        "description": "Designing clear, simple interfaces that are pleasant to use."
+        "description": "Crafting clear, simple interfaces that are a pleasure to use."
       }
     },
     "items": {
@@ -139,23 +139,23 @@
     "other": {
       "title": "Other tools",
       "description": "This list grows as I learn.",
-      "empty": "To be completed"
+      "empty": "More to come"
     }
   },
   "journey": {
     "eyebrow": "Journey",
     "title": "Always learning.",
-    "lead": "Two guiding threads: my studies and my curiosity.",
+    "lead": "Two things drive me: my studies and my curiosity.",
     "timelineLabel": "Journey timeline",
     "items": {
       "degree": {
         "status": "Ongoing",
-        "title": "Bachelor's Year 2 (L2) in Software Engineering",
-        "description": "Second year of a bachelor's degree in Software Engineering."
+        "title": "Second-year Software Engineering student (L2)",
+        "description": "Currently in my second year of a Software Engineering bachelor's degree."
       },
       "selfTaught": {
-        "status": "Continuous",
-        "title": "Self-taught in web development, mobile development and UI/UX design",
+        "status": "Always learning",
+        "title": "Self-taught in web development, mobile development, and UI/UX design",
         "description": "I learn by building real projects and exploring new tools."
       }
     }
@@ -163,7 +163,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's start a conversation.",
-    "lead": "A question, a collaboration idea, or simply a wish to connect? My inbox is open.",
+    "lead": "Have a question, a collaboration idea, or just want to say hello? My inbox is always open.",
     "availability": "Open to conversations and future collaborations",
     "channelsLabel": "Contact details",
     "channels": {
@@ -188,26 +188,26 @@
       "email": "Email",
       "emailPlaceholder": "you{'@'}example.com",
       "message": "Message",
-      "messagePlaceholder": "Hello Anthony, I'd like to talk to you about…",
+      "messagePlaceholder": "Hi Anthony, I'd like to talk to you about…",
       "required": "required",
       "submit": "Send message",
       "sending": "Sending…",
       "successTitle": "Message sent!",
-      "success": "Thank you, your message has been sent. I'll get back to you as soon as possible.",
+      "success": "Thanks — your message has been sent. I'll get back to you as soon as I can.",
       "sendAnother": "Send another message",
       "errorTitle": "Message not sent",
-      "error": "Your message could not be sent. Please try again, or email me directly at anthonylockj{'@'}gmail.com.",
-      "unconfiguredTitle": "Form not connected yet",
-      "unconfigured": "This form is not connected to a form service yet. In the meantime, feel free to email me directly.",
+      "error": "Your message couldn't be sent. Please try again, or email me directly at anthonylockj{'@'}gmail.com.",
+      "unconfiguredTitle": "Contact form not set up yet",
+      "unconfigured": "This form isn't connected to a sending service yet. In the meantime, feel free to email me directly.",
       "errors": {
         "name": "Please enter your name.",
         "email": "Please enter a valid email address.",
-        "message": "Please write a message of at least 10 characters."
+        "message": "Your message must be at least 10 characters long."
       }
     }
   },
   "footer": {
-    "tagline": "Let's move forward in the new world.",
+    "tagline": "Let's move forward together in this new world.",
     "rights": "All rights reserved.",
     "builtWith": "Designed and built by Anthony S.",
     "backToTop": "Back to top"
