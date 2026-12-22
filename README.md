@@ -80,6 +80,33 @@ Vue 3 · Vite · SCSS · GSAP (ScrollTrigger, Flip) · Lenis · vue-i18n · Luci
 - **Code source** — [github.com/KennYParK-167/Anthony-s-portfolio](https://github.com/KennYParK-167/Anthony-s-portfolio)
 - **Portfolio v1** — [portfolio-anthony-s.netlify.app](https://portfolio-anthony-s.netlify.app)
 
+## Indexation Google
+
+La vérification est déjà préparée dans le dépôt :
+
+- balise meta : `google-site-verification` dans [`index.html`](./index.html)
+- fichier HTML : [`public/google554a729e1a448328.html`](./public/google554a729e1a448328.html)
+- sitemap : [`public/sitemap.xml`](./public/sitemap.xml), déclaré dans [`public/robots.txt`](./public/robots.txt)
+
+Une seule méthode de vérification suffit (balise meta **ou** fichier HTML) ;
+les deux sont présentes pour te laisser le choix.
+
+Après déploiement :
+
+1. Dans Search Console, ajoute une propriété de type **Préfixe d'URL** avec
+   `https://anthony-s-portfolio.app-on.workers.dev/` et valide avec la balise HTML.
+2. Soumets le sitemap : `https://anthony-s-portfolio.app-on.workers.dev/sitemap.xml`.
+3. Pour une propriété de type **Domaine** (uniquement avec un domaine personnalisé
+   que tu contrôles), ajoute ce champ TXT dans la zone DNS
+   (Cloudflare → DNS → Records) :
+
+   ```txt
+   Type    : TXT
+   Nom     : @
+   Contenu : google-site-verification=1I9L2jvmzAQmYKcp8pe2q2W3q14YoMcEUh9KEZqxodk
+   TTL     : Auto
+   ```
+
 ---
 
 <p align="center">
