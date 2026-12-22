@@ -289,7 +289,7 @@ async function resetForm() {
                   aria-hidden="true"
                 />
 
-                <span v-if="channel.external" class="sr-only"> — {{ t('a11y.newTab') }}</span>
+                <span v-if="channel.external" class="sr-only"> - {{ t('a11y.newTab') }}</span>
               </a>
             </li>
           </ul>

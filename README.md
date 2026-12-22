@@ -2,11 +2,11 @@
   <img src="./public/favicon.svg" width="88" height="88" alt="Favicon Anthony S." />
 </p>
 
-<h1 align="center">Anthony S. — Portfolio</h1>
+<h1 align="center">Anthony S. - Portfolio</h1>
 
 <p align="center">
   <strong>RINDRANIRINA Anthony Stephano</strong><br />
-  Développeur web junior &amp; Designer UI/UX · Madagascar
+  Développeur web &amp; Designer UI/UX · Madagascar
 </p>
 
 <p align="center">
@@ -82,11 +82,14 @@ Vue 3 · Vite · SCSS · GSAP (ScrollTrigger, Flip) · Lenis · vue-i18n · Luci
 
 ## Indexation Google
 
-La vérification est déjà préparée dans le dépôt :
+La vérification et les directives d’indexation sont déjà préparées dans le dépôt :
 
+- balise meta `robots` / `googlebot` : `index, follow`, aperçu d’image large et extraits complets
 - balise meta : `google-site-verification` dans [`index.html`](./index.html)
 - fichier HTML : [`public/google554a729e1a448328.html`](./public/google554a729e1a448328.html)
-- sitemap : [`public/sitemap.xml`](./public/sitemap.xml), déclaré dans [`public/robots.txt`](./public/robots.txt)
+- sitemap : [`public/sitemap.xml`](./public/sitemap.xml), avec les images du site, déclaré dans [`public/robots.txt`](./public/robots.txt)
+- données structurées JSON-LD : `WebSite`, `ProfilePage`, `Person` et liste des projets
+- contenu de secours `<noscript>` lisible même sans JavaScript
 
 Une seule méthode de vérification suffit (balise meta **ou** fichier HTML) ;
 les deux sont présentes pour te laisser le choix.
@@ -96,7 +99,10 @@ Après déploiement :
 1. Dans Search Console, ajoute une propriété de type **Préfixe d'URL** avec
    `https://anthony-s-portfolio.app-on.workers.dev/` et valide avec la balise HTML.
 2. Soumets le sitemap : `https://anthony-s-portfolio.app-on.workers.dev/sitemap.xml`.
-3. Pour une propriété de type **Domaine** (uniquement avec un domaine personnalisé
+3. Va dans **Inspection de l’URL**, colle
+   `https://anthony-s-portfolio.app-on.workers.dev/` puis clique sur
+   **Demander l’indexation**.
+4. Pour une propriété de type **Domaine** (uniquement avec un domaine personnalisé
    que tu contrôles), ajoute ce champ TXT dans la zone DNS
    (Cloudflare → DNS → Records) :
 

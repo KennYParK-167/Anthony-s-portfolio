@@ -582,10 +582,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
               <div class="site-intro__third-row site-intro__third-row--1" data-intro-third-row>
                 <div class="site-intro__third-track">
                   <span class="site-intro__third-seq">
-                    WEB DESIGN <i>—</i> UI/UX <i>—</i> FRONT-END <i>—</i>
+                    WEB DESIGN <i>-</i> UI/UX <i>-</i> FRONT-END <i>-</i>
                   </span>
                   <span class="site-intro__third-seq" aria-hidden="true">
-                    WEB DESIGN <i>—</i> UI/UX <i>—</i> FRONT-END <i>—</i>
+                    WEB DESIGN <i>-</i> UI/UX <i>-</i> FRONT-END <i>-</i>
                   </span>
                 </div>
               </div>
@@ -593,10 +593,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
               <div class="site-intro__third-row site-intro__third-row--2" data-intro-third-row>
                 <div class="site-intro__third-track">
                   <span class="site-intro__third-seq">
-                    MOTION <i>—</i> INTERFACE <i>—</i> DESIGN <i>—</i>
+                    MOTION <i>-</i> INTERFACE <i>-</i> DESIGN <i>-</i>
                   </span>
                   <span class="site-intro__third-seq" aria-hidden="true">
-                    MOTION <i>—</i> INTERFACE <i>—</i> DESIGN <i>—</i>
+                    MOTION <i>-</i> INTERFACE <i>-</i> DESIGN <i>-</i>
                   </span>
                 </div>
               </div>

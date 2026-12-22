@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Anthony S. — Développeur web junior & Designer UI/UX",
-    "description": "Portfolio de RINDRANIRINA Anthony Stephano, développeur web junior et designer UI/UX basé à Madagascar. Découvrez ses projets, ses compétences et son parcours.",
-    "ogImageAlt": "Anthony S. — Développeur web junior & Designer UI/UX"
+    "title": "Anthony S. - Portfolio - Développeur & Designer UI/UX",
+    "description": "Anthony S., 18 ans, développeur web et designer UI/UX à Madagascar. Des projets simples, soignés et pensés pour être utiles.",
+    "ogImageAlt": "Anthony S. - Portfolio - Développeur & Designer UI/UX"
   },
   "a11y": {
     "skipToContent": "Aller au contenu principal",
@@ -10,7 +10,7 @@
   },
   "nav": {
     "label": "Navigation principale",
-    "logoLabel": "Anthony S. — Accueil",
+    "logoLabel": "Anthony S. - Accueil",
     "home": "Accueil",
     "about": "À propos",
     "projects": "Projets",
@@ -44,36 +44,40 @@
     "scroll": "Défiler",
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
-    "role": "Développeur web junior & Designer UI/UX",
-    "tagline": "Avançons ensemble dans le nouveau monde.",
+    "role": "Développeur web & Designer UI/UX",
+    "tagline": "Des sites clairs et utiles, tout simplement.",
     "location": "Madagascar",
-    "ctaProjects": "Voir mes projets",
+    "ctaProjects": "Découvrir mes projets",
     "ctaContact": "Me contacter"
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Concevoir avec soin, coder avec envie.",
-    "bio": "Passionné par le développement web et mobile, j’aime autant concevoir des interfaces épurées et simples que les coder. Étudiant en deuxième année de génie logiciel et développeur autodidacte, j’apprends en construisant de vrais projets et en explorant de nouveaux outils.",
+    "title": "Je crée des choses utiles, simplement.",
+    "bio": "J’ai 18 ans et j’ai commencé le développement en Seconde. Aujourd’hui, je suis en deuxième année de licence en génie logiciel et j’apprends aussi par moi-même, en réalisant de vrais projets. J’aime les interfaces claires, les sites agréables à utiliser et le code bien fait. Mon objectif est simple : créer des outils fiables et utiles, accessibles à tous.",
     "factsLabel": "En bref",
     "facts": {
       "location": {
         "label": "Localisation",
         "value": "Madagascar"
       },
+      "age": {
+        "label": "Âge",
+        "value": "18 ans"
+      },
       "education": {
         "label": "Formation",
-        "value": "Licence 2 (L2) en Génie logiciel"
+        "value": "Étudiant en L2 Génie logiciel"
       },
       "selfTaught": {
-        "label": "Autodidacte",
-        "value": "Développement web, mobile et design UI/UX"
+        "label": "Parcours",
+        "value": "Autodidacte, début du code en Seconde"
       }
     }
   },
   "projects": {
     "eyebrow": "Projets",
-    "title": "Des idées devenues réalité.",
-    "lead": "Cinq projets personnels, appris en les construisant : pour le web, pour le mobile et comme outils utiles.",
+    "title": "Des idées transformées en projets concrets.",
+    "lead": "Cinq projets personnels, chacun né d’une idée simple. Découvrez ce que j’ai appris et créé, du site web à l’application mobile.",
     "count": "{count} projets",
     "indexLabel": "Index des projets",
     "scrollHint": "Défilez pour parcourir",
@@ -82,92 +86,97 @@
     "next": "Projet suivant",
     "techLabel": "Technologies utilisées",
     "techPlaceholder": "Stack à compléter",
-    "demo": "Démo",
-    "code": "Code",
+    "demo": "Voir la démo",
+    "code": "Voir le code",
     "demoAria": "Voir la démo de {project} (s’ouvre dans un nouvel onglet)",
     "codeAria": "Voir le code de {project} sur GitHub (s’ouvre dans un nouvel onglet)",
     "fallbackLabel": "Aperçu du projet indisponible",
     "items": {
       "portfolio": {
         "title": "Portfolio (première version)",
-        "description": "Mon tout premier portfolio.",
+        "description": "Mon tout premier portfolio, conçu pour me présenter simplement.",
         "alt": "Capture d’écran du site Portfolio, première version"
       },
       "roddotxgram": {
         "title": "RoddotXGram",
-        "description": "Une plateforme communautaire pour étudier et échanger.",
+        "description": "Un espace en ligne pour réviser et échanger entre étudiants.",
         "alt": "Capture d’écran du site RoddotXGram"
       },
       "remind-task": {
         "title": "Remind Task",
-        "description": "Une application mobile de gestion de tâches.",
+        "description": "Une application mobile simple pour organiser ses tâches et ne rien oublier.",
         "alt": "Capture d’écran du site Remind Task"
       },
       "raha-raha": {
         "title": "Raha-Raha",
-        "description": "Une application complète de gestion de tâches en ligne, développée avec Symfony.",
+        "description": "Une application en ligne complète pour organiser et suivre ses tâches.",
         "alt": "Capture d’écran du site Raha-Raha"
       },
       "linux-app": {
         "title": "Linux App",
-        "description": "Un dépôt de logiciels Linux utiles.",
+        "description": "Une liste pratique de logiciels Linux utiles, à découvrir et installer facilement.",
         "alt": "Capture d’écran de la page GitHub du dépôt Linux App"
       }
     }
   },
   "skills": {
     "eyebrow": "Compétences",
-    "title": "Une boîte à outils en construction.",
-    "lead": "Des badges simples, sans pourcentages : les outils que j’utilise aujourd’hui pour apprendre et créer.",
+    "title": "Les outils que j’utilise pour créer.",
+    "lead": "Pas de chiffres compliqués : voici simplement les outils que j’utilise aujourd’hui pour concevoir et développer.",
     "groups": {
       "development": {
         "title": "Développement",
-        "description": "Construire des interfaces et des applications, du frontend au backend."
+        "description": "Je crée des sites et des applications, de l’interface jusqu’à la partie technique."
       },
       "design": {
         "title": "Design",
-        "description": "Concevoir des interfaces claires, simples et agréables à utiliser."
+        "description": "Je conçois des interfaces claires, agréables et faciles à comprendre."
       }
     },
     "items": {
-      "frontend": "Frontend",
-      "backend": "Backend (avec assistance IA)",
+      "frontend": "Frontend (interfaces)",
+      "backend": "Backend (avec aide de l’IA)",
       "figma": "Figma",
       "penpot": "Penpot"
     },
     "other": {
       "title": "Autres outils",
-      "description": "Cette liste s’enrichit au fil de mes apprentissages.",
-      "empty": "À compléter"
+      "description": "Cette liste s’enrichit au fil de mes découvertes.",
+      "empty": "À découvrir bientôt"
     }
   },
   "journey": {
     "eyebrow": "Parcours",
-    "title": "Apprendre en continu.",
-    "lead": "Deux fils conducteurs : mes études et ma curiosité.",
+    "title": "J’apprends à chaque étape.",
+    "lead": "Les grandes étapes qui m’ont mené jusqu’ici, des premières lignes de code à mes projets d’aujourd’hui.",
     "timelineLabel": "Frise chronologique du parcours",
     "items": {
+      "start": {
+        "status": "Première étape",
+        "title": "Premières lignes de code, en Seconde",
+        "description": "C’est en Seconde que j’ai découvert la programmation. Une révélation qui m’a donné envie de continuer."
+      },
       "baccalaureate": {
         "status": "Obtenu",
-        "title": "Baccalauréat — Mention Assez Bien",
-        "description": "Diplôme de fin d’études secondaires obtenu avec la mention Assez Bien."
+        "title": "Baccalauréat - Mention Assez Bien",
+        "description": "J’ai terminé le lycée avec la mention Assez Bien, tout en continuant à apprendre le développement."
       },
       "degree": {
         "status": "En cours",
         "title": "Licence 2 (L2) en Génie logiciel",
-        "description": "Deuxième année de licence en génie logiciel."
+        "description": "Je suis aujourd’hui en deuxième année pour consolider mes bases et apprendre à travailler proprement."
       },
       "selfTaught": {
         "status": "En continu",
-        "title": "Autodidacte en développement web, mobile et design UI/UX",
-        "description": "J’apprends en construisant de vrais projets et en explorant de nouveaux outils."
+        "title": "J’apprends aussi par moi-même",
+        "description": "Je réalise des projets concrets en développement web, mobile et design UI/UX pour progresser à mon rythme."
       }
     }
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Engageons la conversation.",
-    "lead": "Une question, une idée de collaboration ou simplement l’envie d’échanger ? Ma boîte de réception est ouverte.",
+    "title": "Discutons de votre projet.",
+    "lead": "Une idée, une question ou simplement envie d’échanger ? Écrivez-moi : je lis chaque message avec attention et je vous réponds dès que possible.",
     "availability": "Ouvert aux échanges et aux collaborations futures",
     "channelsLabel": "Coordonnées",
     "channels": {
@@ -185,8 +194,8 @@
       }
     },
     "form": {
-      "title": "Envoyer un message",
-      "subtitle": "Les champs marqués d’un astérisque (*) sont obligatoires.",
+      "title": "Écrivez-moi un message",
+      "subtitle": "Les champs avec * sont obligatoires. Je vous réponds dès que possible.",
       "name": "Nom",
       "namePlaceholder": "Votre nom",
       "email": "E-mail",
@@ -196,13 +205,13 @@
       "required": "obligatoire",
       "submit": "Envoyer le message",
       "sending": "Envoi en cours…",
-      "successTitle": "Message envoyé !",
-      "success": "Merci, votre message a bien été transmis. Je vous répondrai dès que possible.",
+      "successTitle": "Merci, c’est envoyé !",
+      "success": "Votre message m’est bien parvenu. Je vous réponds dès que possible.",
       "sendAnother": "Envoyer un autre message",
-      "errorTitle": "Message non envoyé",
-      "error": "Votre message n’a pas pu être envoyé. Réessayez ou écrivez-moi directement à anthonylockj{'@'}gmail.com.",
-      "unconfiguredTitle": "Formulaire non connecté",
-      "unconfigured": "Ce formulaire n’est pas encore relié à un service d’envoi. En attendant, écrivez-moi directement par e-mail.",
+      "errorTitle": "Le message n’a pas pu être envoyé",
+      "error": "Réessayez dans quelques instants ou écrivez-moi directement à anthonylockj{'@'}gmail.com.",
+      "unconfiguredTitle": "Le formulaire n’est pas encore actif",
+      "unconfigured": "En attendant, écrivez-moi directement :",
       "errors": {
         "name": "Merci d’indiquer votre nom.",
         "email": "Merci d’indiquer une adresse e-mail valide.",
@@ -211,9 +220,9 @@
     }
   },
   "footer": {
-    "tagline": "Avançons ensemble dans le nouveau monde.",
+    "tagline": "Des sites clairs et utiles, tout simplement.",
     "rights": "Tous droits réservés.",
-    "builtWith": "Conçu et développé par Anthony S.",
+    "builtWith": "Conçu et développé avec soin par Anthony S.",
     "backToTop": "Haut de page"
   }
 }

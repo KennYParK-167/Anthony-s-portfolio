@@ -95,7 +95,7 @@ watch(
           :id="project.id"
           :name="title"
           :hint="t('projects.fallbackLabel')"
-          :alt="`${title} — ${t('projects.fallbackLabel')}`"
+          :alt="`${title} - ${t('projects.fallbackLabel')}`"
         />
       </div>
     </div>

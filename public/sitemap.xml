@@ -1,7 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://anthony-s-portfolio.app-on.workers.dev/</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://anthony-s-portfolio.app-on.workers.dev/og-image.jpg</image:loc>
+      <image:title>Anthony S. - Portfolio - Développeur &amp; Designer UI/UX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anthony-s-portfolio.app-on.workers.dev/anthony-portrait.webp</image:loc>
+      <image:title>Portrait d’Anthony S.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anthony-s-portfolio.app-on.workers.dev/projects/portfolio.webp</image:loc>
+      <image:title>Portfolio (première version)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anthony-s-portfolio.app-on.workers.dev/projects/roddotxgram.webp</image:loc>
+      <image:title>RoddotXGram</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anthony-s-portfolio.app-on.workers.dev/projects/remind-task.webp</image:loc>
+      <image:title>Remind Task</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anthony-s-portfolio.app-on.workers.dev/projects/raha-raha.webp</image:loc>
+      <image:title>Raha-Raha</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anthony-s-portfolio.app-on.workers.dev/projects/linux-app.webp</image:loc>
+      <image:title>Linux App</image:title>
+    </image:image>
   </url>
 </urlset>

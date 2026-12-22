@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal portfolio of RINDRANIRINA Anthony Stephano — Junior Web Developer & UI/UX Designer.",
+  "description": "Personal portfolio of RINDRANIRINA Anthony Stephano - Web Developer & UI/UX Designer.",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

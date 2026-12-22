@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Anthony S. — Junior Web Developer & UI/UX Designer",
-    "description": "Portfolio of RINDRANIRINA Anthony Stephano, a junior web developer and UI/UX designer based in Madagascar. Explore my projects, skills, and journey.",
-    "ogImageAlt": "Anthony S. — Junior Web Developer & UI/UX Designer"
+    "title": "Anthony S. - Portfolio - Web Developer & UI/UX Designer",
+    "description": "Anthony S., 18, web developer and UI/UX designer based in Madagascar. Simple, thoughtful projects built to be useful.",
+    "ogImageAlt": "Anthony S. - Portfolio - Web Developer & UI/UX Designer"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -10,7 +10,7 @@
   },
   "nav": {
     "label": "Main navigation",
-    "logoLabel": "Anthony S. — Home",
+    "logoLabel": "Anthony S. - Home",
     "home": "Home",
     "about": "About",
     "projects": "Projects",
@@ -44,36 +44,40 @@
     "scroll": "Scroll down",
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
-    "role": "Junior Web Developer & UI/UX Designer",
-    "tagline": "Let's move forward together in this new world.",
+    "role": "Web Developer & UI/UX Designer",
+    "tagline": "Clear, useful websites. Simple as that.",
     "location": "Madagascar",
-    "ctaProjects": "View my projects",
+    "ctaProjects": "Explore my projects",
     "ctaContact": "Get in touch"
   },
   "about": {
     "eyebrow": "About",
-    "title": "Design with care, code with purpose.",
-    "bio": "Passionate about web and mobile development, I enjoy designing clean, simple interfaces as much as I enjoy coding them. As a second-year Software Engineering student and self-taught developer, I learn by building real projects and exploring new tools.",
+    "title": "I build useful things, simply.",
+    "bio": "I'm 18 and started coding in 10th grade (Seconde). Today I'm in my second year of a Software Engineering degree, and I also teach myself by building real projects. I love clear interfaces, websites that are easy to use, and clean, well-made code. My goal is simple: to create reliable tools that are useful and accessible to everyone.",
     "factsLabel": "At a glance",
     "facts": {
       "location": {
         "label": "Location",
         "value": "Madagascar"
       },
+      "age": {
+        "label": "Age",
+        "value": "18"
+      },
       "education": {
         "label": "Education",
         "value": "Second-year Software Engineering student (L2)"
       },
       "selfTaught": {
-        "label": "Self-taught",
-        "value": "Web and mobile development, UI/UX design"
+        "label": "Journey",
+        "value": "Self-taught, started coding in 10th grade"
       }
     }
   },
   "projects": {
     "eyebrow": "Projects",
-    "title": "Ideas brought to life.",
-    "lead": "Five personal projects I built along the way — for the web, for mobile, and as handy tools.",
+    "title": "Ideas turned into real projects.",
+    "lead": "Five personal projects, each born from a simple idea. See what I've learned and built, from websites to mobile apps.",
     "count": "{count} projects",
     "indexLabel": "Project index",
     "scrollHint": "Scroll to explore",
@@ -82,92 +86,97 @@
     "next": "Next project",
     "techLabel": "Technologies used",
     "techPlaceholder": "Tech stack to be added",
-    "demo": "Demo",
-    "code": "Code",
+    "demo": "View demo",
+    "code": "View code",
     "demoAria": "View the {project} demo (opens in a new tab)",
     "codeAria": "View the source code for {project} on GitHub (opens in a new tab)",
     "fallbackLabel": "Project preview unavailable",
     "items": {
       "portfolio": {
         "title": "Portfolio (first version)",
-        "description": "My very first portfolio.",
+        "description": "My very first portfolio, designed to introduce myself simply.",
         "alt": "Screenshot of the first version of my portfolio website"
       },
       "roddotxgram": {
         "title": "RoddotXGram",
-        "description": "A community platform for studying and exchanging ideas.",
+        "description": "An online space for students to study and share ideas.",
         "alt": "Screenshot of the RoddotXGram website"
       },
       "remind-task": {
         "title": "Remind Task",
-        "description": "A mobile to-do app for managing your tasks.",
+        "description": "A simple mobile app to organise your tasks and never forget a thing.",
         "alt": "Screenshot of the Remind Task website"
       },
       "raha-raha": {
         "title": "Raha-Raha",
-        "description": "A full-featured online task management app built with Symfony.",
+        "description": "A complete online app to organise and track your tasks.",
         "alt": "Screenshot of the Raha-Raha website"
       },
       "linux-app": {
         "title": "Linux App",
-        "description": "A repository of useful Linux software.",
+        "description": "A handy list of useful Linux software to discover and install easily.",
         "alt": "Screenshot of the Linux App GitHub repository page"
       }
     }
   },
   "skills": {
     "eyebrow": "Skills",
-    "title": "A toolkit in the making.",
-    "lead": "Simple badges, no percentages — just the tools I use today to learn and build.",
+    "title": "The tools I use to create.",
+    "lead": "No complicated numbers: just the tools I use today to design and build.",
     "groups": {
       "development": {
         "title": "Development",
-        "description": "Building interfaces and applications, from frontend to backend."
+        "description": "I build websites and apps, from the interface to the technical side."
       },
       "design": {
         "title": "Design",
-        "description": "Crafting clear, simple interfaces that are a pleasure to use."
+        "description": "I design clear, pleasant interfaces that are easy to understand."
       }
     },
     "items": {
-      "frontend": "Frontend",
-      "backend": "Backend (with AI assistance)",
+      "frontend": "Frontend (interfaces)",
+      "backend": "Backend (with AI help)",
       "figma": "Figma",
       "penpot": "Penpot"
     },
     "other": {
       "title": "Other tools",
-      "description": "This list grows as I learn.",
+      "description": "This list grows as I discover new things.",
       "empty": "More to come"
     }
   },
   "journey": {
     "eyebrow": "Journey",
-    "title": "Always learning.",
-    "lead": "Two things drive me: my studies and my curiosity.",
+    "title": "I learn at every step.",
+    "lead": "The key milestones that brought me here, from my first lines of code to the projects I build today.",
     "timelineLabel": "Journey timeline",
     "items": {
+      "start": {
+        "status": "First step",
+        "title": "My first lines of code, in 10th grade",
+        "description": "I discovered programming in 10th grade (Seconde). It clicked right away and made me want to keep learning."
+      },
       "baccalaureate": {
         "status": "Completed",
-        "title": "Baccalaureate — Assez Bien honors",
-        "description": "High school diploma completed with Assez Bien honors."
+        "title": "Baccalaureate - Assez Bien honors",
+        "description": "I finished high school with Assez Bien honors while continuing to learn development."
       },
       "degree": {
         "status": "Ongoing",
         "title": "Second-year Software Engineering student (L2)",
-        "description": "Currently in my second year of a Software Engineering bachelor's degree."
+        "description": "I'm now in my second year, strengthening my basics and learning to work cleanly."
       },
       "selfTaught": {
         "status": "Always learning",
-        "title": "Self-taught in web development, mobile development, and UI/UX design",
-        "description": "I learn by building real projects and exploring new tools."
+        "title": "I also learn on my own",
+        "description": "I build real projects in web development, mobile development and UI/UX design to keep improving at my own pace."
       }
     }
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Let's start a conversation.",
-    "lead": "Have a question, a collaboration idea, or just want to say hello? My inbox is always open.",
+    "title": "Let's talk about your project.",
+    "lead": "An idea, a question, or just want to say hello? Send me a message: I read every one carefully and get back to you as soon as I can.",
     "availability": "Open to conversations and future collaborations",
     "channelsLabel": "Contact details",
     "channels": {
@@ -185,8 +194,8 @@
       }
     },
     "form": {
-      "title": "Send a message",
-      "subtitle": "Fields marked with an asterisk (*) are required.",
+      "title": "Send me a message",
+      "subtitle": "Fields marked with * are required. I'll get back to you as soon as I can.",
       "name": "Name",
       "namePlaceholder": "Your name",
       "email": "Email",
@@ -196,13 +205,13 @@
       "required": "required",
       "submit": "Send message",
       "sending": "Sending…",
-      "successTitle": "Message sent!",
-      "success": "Thanks — your message has been sent. I'll get back to you as soon as I can.",
+      "successTitle": "Thanks, it's sent!",
+      "success": "Your message has reached me. I'll get back to you as soon as I can.",
       "sendAnother": "Send another message",
-      "errorTitle": "Message not sent",
-      "error": "Your message couldn't be sent. Please try again, or email me directly at anthonylockj{'@'}gmail.com.",
-      "unconfiguredTitle": "Contact form not set up yet",
-      "unconfigured": "This form isn't connected to a sending service yet. In the meantime, feel free to email me directly.",
+      "errorTitle": "Your message couldn't be sent",
+      "error": "Try again in a moment or email me directly at anthonylockj{'@'}gmail.com.",
+      "unconfiguredTitle": "The form isn't active yet",
+      "unconfigured": "In the meantime, email me directly:",
       "errors": {
         "name": "Please enter your name.",
         "email": "Please enter a valid email address.",
@@ -211,9 +220,9 @@
     }
   },
   "footer": {
-    "tagline": "Let's move forward together in this new world.",
+    "tagline": "Clear, useful websites. Simple as that.",
     "rights": "All rights reserved.",
-    "builtWith": "Designed and built by Anthony S.",
+    "builtWith": "Designed and built with care by Anthony S.",
     "backToTop": "Back to top"
   }
 }

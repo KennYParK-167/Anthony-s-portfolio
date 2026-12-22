@@ -1,15 +1,15 @@
 <script setup>
 /**
- * Journey — stacked editorial cards (baccalaureate + studies + self-learning)
+ * Journey — stacked editorial cards (first code + baccalaureate + studies + self-learning)
  * on the ink background. Cards stick to the top of the viewport and pile up
  * as the next one scrolls over; earlier cards scale back and dim via
  * ScrollTrigger while the visitor scrolls.
- * No invented dates: the status badges only say "Completed" / "Ongoing" / "Continuous".
+ * No invented dates: the status badges only describe the current stage.
  * Copy lives in src/i18n/locales/{fr,en}.json → journey.*
  */
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowUpRight, Award, BookOpenCheck, GraduationCap } from '@lucide/vue'
+import { ArrowUpRight, Award, BookOpenCheck, Code2, GraduationCap } from '@lucide/vue'
 
 import ArrowMark from './ArrowMark.vue'
 import SectionHeading from './SectionHeading.vue'
@@ -19,6 +19,7 @@ const { t } = useI18n()
 const root = ref(null)
 
 const timelineItems = [
+  { id: 'start', icon: Code2 },
   { id: 'baccalaureate', icon: Award },
   { id: 'degree', icon: GraduationCap },
   { id: 'selfTaught', icon: BookOpenCheck },
@@ -191,7 +192,7 @@ useGsap(root, ({ gsap, root }) => {
   padding: 0;
   list-style: none;
 
-  // Scroll room after the last card so all three can hold their stacked
+  // Scroll room after the last card so all cards can hold their stacked
   // position before the section scrolls away.
   &::after {
     content: '';
@@ -228,6 +229,7 @@ useGsap(root, ({ gsap, root }) => {
   min-block-size: min(80svh, calc(100svh - var(--header-height) - 4.5rem));
   padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;
+  background-color: var(--j-amber);
   color: var(--j-ink);
   border: 1px solid var(--j-border);
   border-radius: 0;

@@ -50,7 +50,7 @@ const items = computed(() => {
         <component :is="item.icon" v-else :size="18" :stroke-width="1.75" aria-hidden="true" />
 
         <span class="sr-only">
-          {{ t(`socials.${item.id}`) }}<template v-if="item.external"> — {{ t('a11y.newTab') }}</template>
+          {{ t(`socials.${item.id}`) }}<template v-if="item.external"> - {{ t('a11y.newTab') }}</template>
         </span>
       </a>
     </li>
