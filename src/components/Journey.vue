@@ -186,18 +186,17 @@ useGsap(root, ({ gsap, root }) => {
   --stack-top: calc(var(--header-height) + clamp(0.75rem, 2.4vh, 1.75rem));
   --stack-step: clamp(0.75rem, 1.8vw, 1.5rem);
 
-  @supports (height: 1svh) {
-    --stack-top: calc(var(--header-height) + clamp(0.75rem, 2.4svh, 1.75rem));
-  }
-
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   gap: clamp(1.25rem, 4vh, 2.5rem);
-  gap: clamp(1.25rem, 4svh, 2.5rem);
+  gap: clamp(1.25rem, calc(var(--app-svh, 100vh) * 0.04), 2.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
+  --stack-top: calc(
+    var(--header-height) + clamp(0.75rem, calc(var(--app-svh, 100vh) * 0.024), 1.75rem)
+  );
 
   // Scroll room after the last card so all cards can hold their stacked
   // position before the section scrolls away.
@@ -205,7 +204,7 @@ useGsap(root, ({ gsap, root }) => {
     content: '';
     flex: 0 0 auto;
     height: clamp(3rem, 24vh, 12rem);
-    height: clamp(3rem, 24svh, 12rem);
+    height: clamp(3rem, calc(var(--app-svh, 100vh) * 0.24), 12rem);
   }
 }
 
@@ -235,7 +234,7 @@ useGsap(root, ({ gsap, root }) => {
   flex-direction: column;
   gap: 2rem;
   gap: clamp(2rem, 8vh, 4.5rem);
-  gap: clamp(2rem, 8svh, 4.5rem);
+  gap: clamp(2rem, calc(var(--app-svh, 100vh) * 0.08), 4.5rem);
   // Plain fallbacks first for browsers without min()/clamp()/svh.
   min-height: 80vh;
   min-height: min(80vh, calc(100vh - var(--header-height) - 4.5rem));
@@ -243,7 +242,10 @@ useGsap(root, ({ gsap, root }) => {
     calc(var(--app-vh, 100vh) * 0.8),
     calc(var(--app-vh, 100vh) - var(--header-height) - 4.5rem)
   );
-  min-height: min(80svh, calc(100svh - var(--header-height) - 4.5rem));
+  min-height: min(
+    calc(var(--app-svh, 100vh) * 0.8),
+    calc(var(--app-svh, 100vh) - var(--header-height) - 4.5rem)
+  );
   padding: 1.35rem;
   padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;
