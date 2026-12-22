@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Anthony S. - Portfolio - Web Developer & UI/UX Designer",
-    "description": "Anthony S., 18, web developer and UI/UX designer based in Madagascar. Simple, thoughtful projects built to be useful.",
+    "description": "Anthony S., 20, web developer and UI/UX designer based in Madagascar. Simple, thoughtful projects built to be useful.",
     "ogImageAlt": "Anthony S. - Portfolio - Web Developer & UI/UX Designer"
   },
   "a11y": {
@@ -45,15 +45,15 @@
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
     "role": "Web Developer & UI/UX Designer",
-    "tagline": "Clear, useful websites. Simple as that.",
+    "tagline": "Simple and functional websites and applications.",
     "location": "Madagascar",
     "ctaProjects": "Explore my projects",
     "ctaContact": "Get in touch"
   },
   "about": {
     "eyebrow": "About",
-    "title": "I build useful things, simply.",
-    "bio": "I'm 18 and started coding in 10th grade (Seconde). Today I'm in my second year of a Software Engineering degree, and I also teach myself by building real projects. I love clear interfaces, websites that are easy to use, and clean, well-made code. My goal is simple: to create reliable tools that are useful and accessible to everyone.",
+    "title": "I build simply, but as useful as possible.",
+    "bio": "I'm 20 and a second-year Software Engineering student. I'm interested in web development and UI/UX design, and I learn by building real projects with one simple goal: creating reliable, clear tools that are useful to everyone.",
     "factsLabel": "At a glance",
     "facts": {
       "location": {
@@ -62,7 +62,7 @@
       },
       "age": {
         "label": "Age",
-        "value": "18"
+        "value": "20"
       },
       "education": {
         "label": "Education",
@@ -70,14 +70,14 @@
       },
       "selfTaught": {
         "label": "Journey",
-        "value": "Self-taught, started coding in 10th grade"
+        "value": "Self-taught and loves learning"
       }
     }
   },
   "projects": {
     "eyebrow": "Projects",
     "title": "Ideas turned into real projects.",
-    "lead": "Five personal projects, each born from a simple idea. See what I've learned and built, from websites to mobile apps.",
+    "lead": "Here are a few of my projects to show my progress and what I can do.",
     "count": "{count} projects",
     "indexLabel": "Project index",
     "scrollHint": "Scroll to explore",
@@ -121,7 +121,7 @@
   },
   "skills": {
     "eyebrow": "Skills",
-    "title": "The tools I use to create.",
+    "title": "The stacks and tools I use.",
     "lead": "No complicated numbers: just the tools I use today to design and build.",
     "groups": {
       "development": {
@@ -131,13 +131,22 @@
       "design": {
         "title": "Design",
         "description": "I design clear, pleasant interfaces that are easy to understand."
+      },
+      "collaboration": {
+        "title": "Collaboration",
+        "description": "I version my code and work cleanly with Git and Docker."
       }
     },
     "items": {
       "frontend": "Frontend (interfaces)",
       "backend": "Backend (with AI help)",
+      "javascript": "JavaScript",
+      "php": "PHP",
+      "java": "Java",
       "figma": "Figma",
-      "penpot": "Penpot"
+      "penpot": "Penpot",
+      "git": "Git",
+      "docker": "Docker"
     },
     "other": {
       "title": "Other tools",
@@ -147,7 +156,7 @@
   },
   "journey": {
     "eyebrow": "Journey",
-    "title": "I learn at every step.",
+    "title": "My journey, one step at a time.",
     "lead": "The key milestones that brought me here, from my first lines of code to the projects I build today.",
     "timelineLabel": "Journey timeline",
     "items": {
@@ -220,7 +229,7 @@
     }
   },
   "footer": {
-    "tagline": "Clear, useful websites. Simple as that.",
+    "tagline": "Simple and functional websites and applications.",
     "rights": "All rights reserved.",
     "builtWith": "Designed and built with care by Anthony S.",
     "backToTop": "Back to top"

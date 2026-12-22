@@ -145,7 +145,7 @@ const html = `<!doctype html>
     <div class="bottom">
       <div>
         <p class="role">Web Developer &amp; UI/UX Designer</p>
-        <p class="tagline">Clear, useful websites. Simple as that.</p>
+        <p class="tagline">Simple and functional websites and applications.</p>
       </div>
       <div class="meta">
         <span class="brand">Anthony <span>S.</span></span>

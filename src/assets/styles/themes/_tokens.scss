@@ -17,7 +17,6 @@
 
   // Surfaces & text
   --color-bg: #{$paper-bg};
-  --color-bg-subtle: #{$paper-bg-subtle};
   --color-surface: #{$paper-surface};
   --color-surface-muted: #{$paper-surface-muted};
   --color-text: #{$paper-text};
@@ -28,7 +27,6 @@
 
   // Accent
   --color-accent: #{$accent};
-  --color-accent-hover: #{$accent-hover};
   --color-accent-soft: #{$accent-soft};
   --color-accent-contrast: #{$accent-contrast};
   --color-selection-bg: #{$accent};
@@ -53,7 +51,6 @@
 
   // Surfaces & text
   --color-bg: #{$ink-bg};
-  --color-bg-subtle: #{$ink-bg-subtle};
   --color-surface: #{$ink-surface};
   --color-surface-muted: #{$ink-surface-muted};
   --color-text: #{$ink-text};
@@ -64,7 +61,6 @@
 
   // Accent
   --color-accent: #{$accent-dark};
-  --color-accent-hover: #{$accent-dark-hover};
   --color-accent-soft: #{$accent-dark-soft};
   --color-accent-contrast: #{$accent-dark-contrast};
   --color-selection-bg: #{$accent-dark};
@@ -89,7 +85,6 @@
 
   // Surfaces & text
   --color-bg: #{$charcoal-bg};
-  --color-bg-subtle: #{$charcoal-bg-subtle};
   --color-surface: #{$charcoal-surface};
   --color-surface-muted: #{$charcoal-surface-muted};
   --color-text: #{$charcoal-text};
@@ -100,7 +95,6 @@
 
   // Accent
   --color-accent: #{$accent-dark};
-  --color-accent-hover: #{$accent-dark-hover};
   --color-accent-soft: #{$accent-dark-soft};
   --color-accent-contrast: #{$accent-dark-contrast};
   --color-selection-bg: #{$accent-dark};

@@ -51,19 +51,6 @@ strong {
   }
 }
 
-// Small uppercase label used for meta rows and eyebrows.
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // SplitText — words rise from behind a mask (animated by GSAP at runtime,
 // fully visible by default without JS or with prefers-reduced-motion).
@@ -76,8 +63,11 @@ strong {
   display: inline-block;
   overflow: hidden;
   overflow: clip;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  // Keep enough clip room above, below and around each word so ascenders,
+  // accents and descenders are never cut off by the reveal mask. The negative
+  // margin cancels the padding so the line layout stays exactly the same.
+  padding: 0.2em 0.05em;
+  margin: -0.2em -0.05em;
   vertical-align: bottom;
 }
 

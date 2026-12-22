@@ -1,5 +1,5 @@
-import { siFigma, siPenpot } from 'simple-icons'
-import { Code2, LayoutTemplate, PenTool, Server } from '@lucide/vue'
+import { siDocker, siFigma, siGit, siJavascript, siPenpot, siPhp } from 'simple-icons'
+import { Code2, Coffee, LayoutTemplate, PenTool, Server, Users } from '@lucide/vue'
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
@@ -18,6 +18,9 @@ export const skillGroups = [
     items: [
       { id: 'frontend', icon: LayoutTemplate },
       { id: 'backend', icon: Server },
+      { id: 'javascript', brand: siJavascript },
+      { id: 'php', brand: siPhp },
+      { id: 'java', icon: Coffee },
     ],
   },
   {
@@ -26,6 +29,14 @@ export const skillGroups = [
     items: [
       { id: 'figma', brand: siFigma },
       { id: 'penpot', brand: siPenpot },
+    ],
+  },
+  {
+    id: 'collaboration',
+    icon: Users,
+    items: [
+      { id: 'git', brand: siGit },
+      { id: 'docker', brand: siDocker },
     ],
   },
 ]

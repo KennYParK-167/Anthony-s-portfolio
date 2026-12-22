@@ -259,7 +259,7 @@ async function resetForm() {
         <div class="contact__info">
           <!-- Neutral message — intentionally NOT an "available for work" badge -->
           <p class="contact__notice">
-            <Info :size="18" :stroke-width="1.9" aria-hidden="true" />
+            <span class="contact__notice-rule" aria-hidden="true"></span>
             <span>{{ t('contact.availability') }}</span>
           </p>
 
@@ -493,22 +493,22 @@ async function resetForm() {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid var(--color-border);
-  border-left: 2px solid var(--color-accent);
-  border-radius: 0;
-  background-color: var(--color-surface);
+  max-width: 34ch;
+  margin: 0 0 clamp(1.5rem, 2.8vw, 2rem);
   color: var(--color-text);
-  font-size: 0.9375rem;
-  font-weight: 550;
-  line-height: 1.5;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
 
-  svg {
-    flex: none;
-    margin-top: 2px;
-    color: var(--color-accent);
-  }
+.contact__notice-rule {
+  flex: none;
+  width: 1.75rem;
+  height: 2px;
+  margin-top: 0.6em;
+  background-color: var(--color-accent);
 }
 
 .channels {

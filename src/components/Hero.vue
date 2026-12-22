@@ -120,7 +120,6 @@ const nameWords = computed(() => {
 
     return {
       key: `${wordIndex}-${word}`,
-      text: word,
       isLast: wordIndex === words.length - 1,
       before: hasTarget ? chars.slice(0, targetChar).join('') : word,
       target: hasTarget ? (chars[targetChar] ?? '') : '',
@@ -847,7 +846,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     color-scheme: dark;
 
     --color-bg: #{$ink-bg};
-    --color-bg-subtle: #{$ink-bg-subtle};
     --color-surface: #{$ink-surface};
     --color-surface-muted: #{$ink-surface-muted};
     --color-text: #{$ink-text};
@@ -856,7 +854,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     --color-border: #{$ink-border};
     --color-border-strong: #{$ink-border-strong};
     --color-accent: #{$accent-dark};
-    --color-accent-hover: #{$accent-dark-hover};
     --color-accent-soft: #{$accent-dark-soft};
     --color-accent-contrast: #{$accent-dark-contrast};
     --color-focus: #{$accent-dark};
@@ -869,7 +866,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     color-scheme: light;
 
     --color-bg: #{$paper-bg};
-    --color-bg-subtle: #{$paper-bg-subtle};
     --color-surface: #{$paper-surface};
     --color-surface-muted: #{$paper-surface-muted};
     --color-text: #{$paper-text};
@@ -878,7 +874,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     --color-border: #{$paper-border};
     --color-border-strong: #{$paper-border-strong};
     --color-accent: #{$accent};
-    --color-accent-hover: #{$accent-hover};
     --color-accent-soft: #{$accent-soft};
     --color-accent-contrast: #{$accent-contrast};
     --color-focus: #{$accent};

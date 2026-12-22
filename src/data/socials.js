@@ -7,7 +7,6 @@ import { siGithub, siInstagram, siWhatsapp } from 'simple-icons'
 export const contactDetails = {
   email: 'anthonylockj@gmail.com',
   phoneDisplay: '+261 32 83 181 80',
-  phoneHref: 'tel:+261328318180',
   whatsappUrl: 'https://wa.me/261328318180',
   instagramHandle: 'anthony_s_dev',
   instagramUrl: 'https://www.instagram.com/anthony_s_dev/',

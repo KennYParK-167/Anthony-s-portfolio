@@ -68,7 +68,9 @@ function play() {
   if (!inner.length) return
 
   ctx = gsap.context(() => {
-    gsap.set(inner, { yPercent: 118, rotate: 4 })
+    // The mask has extra padding around the word, so start far enough below
+    // that no glyph sliver peeks out before the reveal.
+    gsap.set(inner, { yPercent: 130, rotate: 4 })
 
     const tween = {
       yPercent: 0,

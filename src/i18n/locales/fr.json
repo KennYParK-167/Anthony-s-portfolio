@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Anthony S. - Portfolio - Développeur & Designer UI/UX",
-    "description": "Anthony S., 18 ans, développeur web et designer UI/UX à Madagascar. Des projets simples, soignés et pensés pour être utiles.",
+    "description": "Anthony S., 20 ans, développeur web et designer UI/UX à Madagascar. Des projets simples, soignés et pensés pour être utiles.",
     "ogImageAlt": "Anthony S. - Portfolio - Développeur & Designer UI/UX"
   },
   "a11y": {
@@ -45,15 +45,15 @@
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
     "role": "Développeur web & Designer UI/UX",
-    "tagline": "Des sites clairs et utiles, tout simplement.",
+    "tagline": "Des sites et applications simples et fonctionnels.",
     "location": "Madagascar",
     "ctaProjects": "Découvrir mes projets",
     "ctaContact": "Me contacter"
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Je crée des choses utiles, simplement.",
-    "bio": "J’ai 18 ans et j’ai commencé le développement en Seconde. Aujourd’hui, je suis en deuxième année de licence en génie logiciel et j’apprends aussi par moi-même, en réalisant de vrais projets. J’aime les interfaces claires, les sites agréables à utiliser et le code bien fait. Mon objectif est simple : créer des outils fiables et utiles, accessibles à tous.",
+    "title": "Je crée simplement, mais utile au maximum.",
+    "bio": "J’ai 20 ans et je suis étudiant en L2 Génie logiciel. Je m’intéresse au développement web et au design UI/UX ; j’apprends en réalisant de vrais projets, avec un objectif simple : créer des outils fiables, clairs et utiles à tous.",
     "factsLabel": "En bref",
     "facts": {
       "location": {
@@ -62,7 +62,7 @@
       },
       "age": {
         "label": "Âge",
-        "value": "18 ans"
+        "value": "20 ans"
       },
       "education": {
         "label": "Formation",
@@ -70,14 +70,14 @@
       },
       "selfTaught": {
         "label": "Parcours",
-        "value": "Autodidacte, début du code en Seconde"
+        "value": "Autodidacte et aime apprendre"
       }
     }
   },
   "projects": {
     "eyebrow": "Projets",
     "title": "Des idées transformées en projets concrets.",
-    "lead": "Cinq projets personnels, chacun né d’une idée simple. Découvrez ce que j’ai appris et créé, du site web à l’application mobile.",
+    "lead": "Voici une sélection de mes projets pour montrer mon évolution et ce que je peux faire.",
     "count": "{count} projets",
     "indexLabel": "Index des projets",
     "scrollHint": "Défilez pour parcourir",
@@ -121,7 +121,7 @@
   },
   "skills": {
     "eyebrow": "Compétences",
-    "title": "Les outils que j’utilise pour créer.",
+    "title": "Les stacks et les outils que j’utilise.",
     "lead": "Pas de chiffres compliqués : voici simplement les outils que j’utilise aujourd’hui pour concevoir et développer.",
     "groups": {
       "development": {
@@ -131,13 +131,22 @@
       "design": {
         "title": "Design",
         "description": "Je conçois des interfaces claires, agréables et faciles à comprendre."
+      },
+      "collaboration": {
+        "title": "Collaboration",
+        "description": "Je versionne mon code et je travaille proprement avec Git et Docker."
       }
     },
     "items": {
       "frontend": "Frontend (interfaces)",
       "backend": "Backend (avec aide de l’IA)",
+      "javascript": "JavaScript",
+      "php": "PHP",
+      "java": "Java",
       "figma": "Figma",
-      "penpot": "Penpot"
+      "penpot": "Penpot",
+      "git": "Git",
+      "docker": "Docker"
     },
     "other": {
       "title": "Autres outils",
@@ -147,7 +156,7 @@
   },
   "journey": {
     "eyebrow": "Parcours",
-    "title": "J’apprends à chaque étape.",
+    "title": "Mon parcours, une étape à la fois.",
     "lead": "Les grandes étapes qui m’ont mené jusqu’ici, des premières lignes de code à mes projets d’aujourd’hui.",
     "timelineLabel": "Frise chronologique du parcours",
     "items": {
@@ -220,7 +229,7 @@
     }
   },
   "footer": {
-    "tagline": "Des sites clairs et utiles, tout simplement.",
+    "tagline": "Des sites et applications simples et fonctionnels.",
     "rights": "Tous droits réservés.",
     "builtWith": "Conçu et développé avec soin par Anthony S.",
     "backToTop": "Haut de page"
