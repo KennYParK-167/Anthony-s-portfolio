@@ -167,8 +167,8 @@
       },
       "baccalaureate": {
         "status": "Obtenu",
-        "title": "Baccalauréat - Mention Assez Bien",
-        "description": "J’ai terminé le lycée avec la mention Assez Bien, tout en continuant à apprendre le développement."
+        "title": "Baccalauréat",
+        "description": "J’ai obtenu mon BACC scientifique de série D, tout en continuant à apprendre le développement."
       },
       "degree": {
         "status": "En cours",

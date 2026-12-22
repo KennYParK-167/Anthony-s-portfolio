@@ -38,13 +38,14 @@ useGsap(root, ({ gsap, root }) => {
     // inline styles on completion, so wrappers must keep their natural opacity.
     const tiles = items.map((item) => item.querySelector('.skill-badge')).filter(Boolean)
 
-    // Each badge gets its own slight random tilt/offset for the settled layout
+    // Each badge gets its own slight random tilt for the settled layout
     // (kept out of near-zero so the composition never looks rigidly straight).
+    // Vertical offsets stay at 0 so badges remain aligned on their rows.
     const settled = items.map(() => {
-      const angle = 1.4 + Math.random() * 2.8
+      const angle = 1.1 + Math.random() * 2.3
       return {
         rotate: Number(((Math.random() < 0.5 ? -angle : angle)).toFixed(2)),
-        y: Number((Math.random() * 5 - 2.5).toFixed(2)),
+        y: 0,
       }
     })
     // Avoid a whole group leaning the same way by chance.
@@ -172,7 +173,12 @@ useGsap(root, ({ gsap, root }) => {
       />
 
       <div class="skills__grid">
-        <article v-for="group in skillGroups" :key="group.id" class="skill-group">
+        <article
+          v-for="group in skillGroups"
+          :key="group.id"
+          class="skill-group"
+          :class="{ 'skill-group--wide': group.id === 'development' }"
+        >
           <div class="skill-group__header">
             <div class="skill-group__text">
               <h3 class="skill-group__title">
@@ -259,6 +265,12 @@ useGsap(root, ({ gsap, root }) => {
   padding-top: clamp(0.875rem, 1.4vw, 1.25rem);
   border-top: 1px solid var(--color-border-strong);
   background-color: transparent;
+
+  @include respond(md) {
+    &--wide {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 .skill-group__header {
@@ -307,7 +319,7 @@ useGsap(root, ({ gsap, root }) => {
 .skill-group__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 1.5rem 1.25rem;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
 
   > li {
