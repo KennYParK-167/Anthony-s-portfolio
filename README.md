@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://anthony-s-portfolio.net-s.workers.dev">
-    <img alt="Site en ligne" src="https://img.shields.io/badge/site%20en%20ligne-anthony--s--portfolio.net--s.workers.dev-5b9bd5?style=flat-square&logo=cloudflare&logoColor=white" />
+  <a href="https://anthony-s-portfolio.app-on.workers.dev">
+    <img alt="Site en ligne" src="https://img.shields.io/badge/site%20en%20ligne-anthony--s--portfolio.app--on.workers.dev-5b9bd5?style=flat-square&logo=cloudflare&logoColor=white" />
   </a>
   <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vuedotjs&logoColor=white" />
   <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white" />
@@ -76,7 +76,7 @@ Vue 3 · Vite · SCSS · GSAP (ScrollTrigger, Flip) · Lenis · vue-i18n · Luci
 
 ## Liens
 
-- **Site en ligne** — [anthony-s-portfolio.net-s.workers.dev](https://anthony-s-portfolio.net-s.workers.dev)
+- **Site en ligne** — [anthony-s-portfolio.app-on.workers.dev](https://anthony-s-portfolio.app-on.workers.dev)
 - **Code source** — [github.com/KennYParK-167/Anthony-s-portfolio](https://github.com/KennYParK-167/Anthony-s-portfolio)
 - **Portfolio v1** — [portfolio-anthony-s.netlify.app](https://portfolio-anthony-s.netlify.app)
 

@@ -33,7 +33,7 @@ export const projects = [
   {
     id: 'remind-task',
     image: '/projects/remind-task.webp',
-    demo: 'https://remind-task.net-s.workers.dev',
+    demo: 'https://remind-task.app-on.workers.dev',
     code: 'https://github.com/KennYParK-167/REMIND-TASK',
     tech: ['HTML', 'CSS', 'JavaScript', 'Capacitor'],
   },

@@ -41,7 +41,7 @@ const NETWORK_IDLE_TIMEOUT = 15_000
 const TARGETS = [
   { id: 'portfolio', url: 'https://portfolio-anthony-s.netlify.app', settleMs: 3000 },
   { id: 'roddotxgram', url: 'https://roddotxgram-fs.netlify.app', settleMs: 3000 },
-  { id: 'remind-task', url: 'https://remind-task.net-s.workers.dev', settleMs: 3000 },
+  { id: 'remind-task', url: 'https://remind-task.app-on.workers.dev', settleMs: 3000 },
   // Raha-Raha is hosted on Render's free tier: allow extra time for a cold start.
   { id: 'raha-raha', url: 'https://raha-raha.onrender.com', settleMs: 5000, navTimeout: 90_000 },
   // GitHub repository page (no live demo for Linux App).
