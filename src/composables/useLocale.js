@@ -93,6 +93,4 @@ export function useLocale() {
     },
     { immediate: true },
   )
-
-  return { locale }
 }

@@ -22,16 +22,6 @@ let rafCallback = null
 let clickHandler = null
 let popHandler = null
 
-/** Current Lenis instance (or null when reduced motion / not initialised). */
-export function getLenis() {
-  return lenis
-}
-
-/** True while the Lenis smoothing loop is driving the page. */
-export function hasSmoothScroll() {
-  return Boolean(lenis)
-}
-
 /** Temporarily pause smooth scrolling (used while the mobile menu locks scroll). */
 export function stopSmoothScroll() {
   lenis?.stop()

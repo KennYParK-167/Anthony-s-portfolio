@@ -84,16 +84,6 @@
     }
   }
 
-  // Ghost: text-only button for tertiary actions.
-  &--ghost {
-    background-color: transparent;
-    color: var(--color-text);
-
-    @include hover {
-      color: var(--color-accent);
-    }
-  }
-
   &--sm {
     min-block-size: 2.75rem;
     padding-inline: 1rem;

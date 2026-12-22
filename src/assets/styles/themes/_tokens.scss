@@ -38,21 +38,14 @@
   --color-error: #{$error-light};
   --color-error-soft: #fdf1ed;
   --color-error-border: #f3c9bc;
-  --color-success: #{$success-light};
-  --color-success-soft: #edf8ef;
-  --color-success-border: #bfe3c6;
 
   // Header, focus & overlays
-  --color-header-bg: rgba(22, 19, 14, 0.9);
   --color-backdrop: rgba(22, 19, 14, 0.48);
   --color-focus: #{$accent};
-  --color-grid-line: rgba(22, 19, 14, 0.06);
 
   // Elevation
-  --shadow-xs: 0 1px 2px rgba(22, 19, 14, 0.06);
   --shadow-card: 0 1px 2px rgba(22, 19, 14, 0.05), 0 18px 40px -26px rgba(22, 19, 14, 0.22);
   --shadow-card-hover: 0 2px 4px rgba(22, 19, 14, 0.07), 0 34px 60px -30px rgba(22, 19, 14, 0.32);
-  --shadow-accent: 0 14px 30px -16px rgba(44, 102, 150, 0.42);
 }
 
 @mixin palette-ink {
@@ -81,21 +74,14 @@
   --color-error: #{$error-dark};
   --color-error-soft: rgba(253, 162, 155, 0.1);
   --color-error-border: rgba(253, 162, 155, 0.32);
-  --color-success: #{$success-dark};
-  --color-success-soft: rgba(108, 233, 166, 0.1);
-  --color-success-border: rgba(108, 233, 166, 0.3);
 
   // Header, focus & overlays
-  --color-header-bg: rgba(10, 10, 10, 0.9);
   --color-backdrop: rgba(0, 0, 0, 0.62);
   --color-focus: #{$accent-dark};
-  --color-grid-line: rgba(255, 255, 255, 0.06);
 
   // Elevation
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 50px -28px rgba(0, 0, 0, 0.9);
   --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 36px 70px -32px rgba(0, 0, 0, 0.95);
-  --shadow-accent: 0 14px 30px -16px rgba(91, 155, 213, 0.34);
 }
 
 @mixin palette-charcoal {
@@ -124,21 +110,14 @@
   --color-error: #{$error-dark};
   --color-error-soft: rgba(253, 162, 155, 0.1);
   --color-error-border: rgba(253, 162, 155, 0.32);
-  --color-success: #{$success-dark};
-  --color-success-soft: rgba(108, 233, 166, 0.1);
-  --color-success-border: rgba(108, 233, 166, 0.3);
 
   // Header, focus & overlays
-  --color-header-bg: rgba(10, 10, 10, 0.9);
   --color-backdrop: rgba(0, 0, 0, 0.62);
   --color-focus: #{$accent-dark};
-  --color-grid-line: rgba(255, 255, 255, 0.06);
 
   // Elevation
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 50px -28px rgba(0, 0, 0, 0.85);
   --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 36px 70px -32px rgba(0, 0, 0, 0.92);
-  --shadow-accent: 0 14px 30px -16px rgba(91, 155, 213, 0.34);
 }
 
 :root {
@@ -147,30 +126,18 @@
   // Typography
   --font-sans: #{$font-sans};
   --font-display: #{$font-display};
-  --font-mono: #{$font-mono};
 
-  // Layout — spacing in multiples of 8px
+  // Layout
   --container-max: #{$container-max};
   --gutter: #{$gutter-mobile};
   --header-height: #{$header-height-mobile};
   --section-space: clamp(5.5rem, 11vw, 10.5rem);
-  --space-1: 0.5rem; //  8px
-  --space-2: 1rem; // 16px
-  --space-3: 1.5rem; // 24px
-  --space-4: 2rem; // 32px
-  --space-5: 3rem; // 48px
-  --space-6: 4rem; // 64px
-  --space-7: 6rem; // 96px
-  --space-8: 8rem; // 128px
 
   // Radii
   --radius-xs: #{$radius-xs};
   --radius-sm: #{$radius-sm};
   --radius-md: #{$radius-md};
   --radius-lg: #{$radius-lg};
-  --radius-xl: #{$radius-xl};
-  --radius-2xl: #{$radius-2xl};
-  --radius-pill: #{$radius-pill};
 
   // Motion
   --ease-out: #{$ease-out};

@@ -5,12 +5,7 @@
 // oversized tight display type and a single soft sky-blue accent (#5b9bd5).
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Brand — one single sky-blue accent (#5b9bd5), no colour variations.
-$warm-brown: #5b9bd5;
-$warm-amber: #5b9bd5;
-$warm-cream: #5b9bd5;
-
-// Every accent state derives from the single sky-blue brand hue.
+// Every accent state derives from the single sky-blue brand hue (#5b9bd5).
 // Light (paper) surfaces use a deeper shade so accent text keeps AA contrast
 // on cream, while ink / dark surfaces keep the original bright sky blue.
 $accent: #2c6696;
@@ -60,13 +55,10 @@ $charcoal-border-strong: #474747;
 // Feedback colours
 $error-light: #b42318;
 $error-dark: #fda29b;
-$success-light: #067647;
-$success-dark: #6ce9a6;
 
 // Typography — Inter for body copy, Inter Tight for oversized display type
 $font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 $font-display: 'Inter Tight Variable', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace;
 
 // Breakpoints (mobile-first)
 $breakpoints: (
@@ -76,8 +68,7 @@ $breakpoints: (
   xl: 1440px,
 );
 
-// Layout — spacing follows an 8px scale (rem-based so the whole UI scales together)
-$space-unit: 0.5rem;
+// Layout
 $container-max: 80rem;
 $header-height-mobile: 4rem;
 $header-height-desktop: 4.5rem;
@@ -89,9 +80,6 @@ $radius-xs: 2px;
 $radius-sm: 2px;
 $radius-md: 3px;
 $radius-lg: 4px;
-$radius-xl: 6px;
-$radius-2xl: 8px;
-$radius-pill: 2px;
 
 // Motion
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -99,6 +87,5 @@ $transition-fast: 160ms ease;
 $transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
 // Layers
-$z-backdrop: 80;
 $z-header: 100;
 $z-skip-link: 200;

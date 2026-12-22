@@ -111,8 +111,7 @@
       "linux-app": {
         "title": "Linux App",
         "description": "A repository of useful Linux software.",
-        "alt": "Screenshot of the Linux App GitHub repository page",
-        "placeholderAlt": "Placeholder illustration for the Linux App project: project name and a Linux terminal icon"
+        "alt": "Screenshot of the Linux App GitHub repository page"
       }
     }
   },

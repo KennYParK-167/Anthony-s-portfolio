@@ -3,8 +3,8 @@ import fr from './locales/fr.json'
 import en from './locales/en.json'
 
 // French is the default language; English is available through the navbar switcher.
-export const SUPPORTED_LOCALES = ['fr', 'en']
-export const DEFAULT_LOCALE = 'fr'
+const SUPPORTED_LOCALES = ['fr', 'en']
+const DEFAULT_LOCALE = 'fr'
 export const LOCALE_STORAGE_KEY = 'anthony-locale'
 
 /** Saved choice → default French. (The anti-flash script in index.html does the same.) */

@@ -24,13 +24,6 @@
     block-size: 0.875rem;
   }
 
-  // Accent-tinted badge (status, highlights).
-  &--accent {
-    border-color: transparent;
-    background-color: var(--color-accent-soft);
-    color: var(--color-accent);
-  }
-
   // Compact badge for technology names.
   &--tech {
     min-block-size: 1.75rem;

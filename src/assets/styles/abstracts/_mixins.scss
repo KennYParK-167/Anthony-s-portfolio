@@ -72,10 +72,3 @@
   border: 1px solid var(--color-border);
   border-radius: $radius;
 }
-
-// Truncate text on a single line.
-@mixin truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}

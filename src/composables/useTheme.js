@@ -101,5 +101,5 @@ export function useTheme() {
     setTheme(theme.value === 'dark' ? 'light' : 'dark')
   }
 
-  return { theme, setTheme, toggleTheme }
+  return { theme, toggleTheme }
 }

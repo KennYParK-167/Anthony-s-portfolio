@@ -111,8 +111,7 @@
       "linux-app": {
         "title": "Linux App",
         "description": "Un dépôt de logiciels Linux utiles.",
-        "alt": "Capture d’écran de la page GitHub du dépôt Linux App",
-        "placeholderAlt": "Illustration de remplacement pour le projet Linux App : nom du projet et icône de terminal Linux"
+        "alt": "Capture d’écran de la page GitHub du dépôt Linux App"
       }
     }
   },
