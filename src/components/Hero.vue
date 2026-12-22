@@ -946,7 +946,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   min-block-size: 0;
 }
 
-// ── Greeting + name ──────────────────────────────────────────────────────────
+// ── Greeting + name
 .hero__content {
   padding-block: clamp(0.75rem, 2.2svh, 2rem) clamp(0.5rem, 1.8svh, 1.75rem);
 }
