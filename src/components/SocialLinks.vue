@@ -70,8 +70,8 @@ const items = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background-color: transparent;

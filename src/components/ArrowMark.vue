@@ -68,8 +68,8 @@ useGsap(root, ({ gsap, root }) => {
 <style scoped lang="scss">
 .arrow-mark {
   display: block;
-  inline-size: clamp(4.5rem, 9vw, 8rem);
-  block-size: auto;
+  width: clamp(4.5rem, 9vw, 8rem);
+  height: auto;
   overflow: visible;
   color: currentColor;
 }

@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: clamp(1.5rem, 3.5vw, 2.75rem);
-  margin-block-end: clamp(3rem, 7vw, 6rem);
+  margin-bottom: clamp(3rem, 7vw, 6rem);
 
   &__eyebrow {
     grid-column: 1 / -1;
@@ -17,8 +17,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block-start: 0.875rem;
-    border-block-start: 1px solid var(--color-border);
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
     font-size: 0.75rem;
     font-weight: 600;
@@ -32,7 +32,7 @@
   }
 
   &__title {
-    max-inline-size: 15ch;
+    max-width: 15ch;
     color: var(--color-text);
     font-family: var(--font-display);
     font-size: clamp(2.4rem, 0.9rem + 7.4vw, 7.5rem);
@@ -46,7 +46,7 @@
     color: var(--color-text-muted);
     font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
     line-height: 1.6;
-    max-inline-size: 42ch;
+    max-width: 42ch;
     text-wrap: pretty;
   }
 
@@ -57,8 +57,8 @@
 
     &__lead {
       justify-self: end;
-      max-inline-size: 32ch;
-      padding-block-end: 0.5rem;
+      max-width: 32ch;
+      padding-bottom: 0.5rem;
     }
   }
 }

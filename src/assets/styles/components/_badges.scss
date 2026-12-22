@@ -7,7 +7,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  min-block-size: 1.875rem;
+  min-height: 1.875rem;
   padding: 0.3125rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
@@ -20,13 +20,13 @@
 
   &__icon {
     flex: none;
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
+    width: 0.875rem;
+    height: 0.875rem;
   }
 
   // Compact badge for technology names.
   &--tech {
-    min-block-size: 1.75rem;
+    min-height: 1.75rem;
     padding: 0.25rem 0.6875rem;
     border-color: var(--color-border-strong);
     color: var(--color-text-muted);

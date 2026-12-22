@@ -276,8 +276,8 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: $z-header;
-  block-size: var(--header-height);
-  border-block-end: 1px solid transparent;
+  height: var(--header-height);
+  border-bottom: 1px solid transparent;
   background-color: var(--color-bg);
   color: var(--color-text);
   transition:
@@ -288,16 +288,17 @@ onBeforeUnmount(() => {
   // Stronger definition once the page is scrolled or the mobile menu is open.
   &.is-scrolled,
   &.is-menu-open {
-    border-block-end-color: var(--color-border);
+    border-bottom-color: var(--color-border);
     box-shadow: var(--shadow-card);
   }
 }
 
 .site-header__progress {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: -1px;
-  block-size: 2px;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
   background-color: var(--color-accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -311,7 +312,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  block-size: 100%;
+  height: 100%;
 }
 
 .navbar__logo {
@@ -346,7 +347,7 @@ onBeforeUnmount(() => {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-block-size: 2.5rem;
+  min-height: 2.5rem;
   padding: 0 0.75rem;
   border-radius: var(--radius-xs);
   color: var(--color-text-muted);
@@ -367,9 +368,10 @@ onBeforeUnmount(() => {
   &::after {
     content: '';
     position: absolute;
-    inset-inline: 0.75rem;
-    inset-block-end: 0.5rem;
-    block-size: 1px;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.5rem;
+    height: 1px;
     background-color: currentColor;
     transform: scaleX(0);
     transform-origin: 0 50%;
@@ -398,7 +400,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 0.5rem;
   flex: none;
-  margin-inline-start: auto;
+  margin-left: auto;
 }
 
 .navbar__burger {
@@ -421,19 +423,20 @@ onBeforeUnmount(() => {
     gap: 0.25rem;
 
     :deep(.icon-button) {
-      inline-size: 2.5rem;
-      block-size: 2.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
     }
 
     :deep(.lang-switch) {
-      block-size: 2.625rem;
+      height: 2.625rem;
       padding: 2px;
     }
 
     :deep(.lang-switch__btn) {
-      min-inline-size: 1.875rem;
-      block-size: 2.25rem;
-      padding-inline: 0.3125rem;
+      min-width: 1.875rem;
+      height: 2.25rem;
+      padding-left: 0.3125rem;
+      padding-right: 0.3125rem;
     }
   }
 }
@@ -441,7 +444,10 @@ onBeforeUnmount(() => {
 // ── Mobile menu ──────────────────────────────────────────────────────────────
 .navbar__backdrop {
   position: fixed;
-  inset: var(--header-height) 0 0 0;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 0;
   background-color: var(--color-backdrop);
 
@@ -452,15 +458,16 @@ onBeforeUnmount(() => {
 
 .mobile-menu {
   position: absolute;
-  inset-inline: 0;
-  inset-block-start: 100%;
+  left: 0;
+  right: 0;
+  top: 100%;
   z-index: 1;
-  max-block-size: calc(100vh - var(--header-height));
-  max-block-size: calc(var(--app-vh, 100vh) - var(--header-height));
-  max-block-size: calc(100dvh - var(--header-height));
+  max-height: calc(100vh - var(--header-height));
+  max-height: calc(var(--app-vh, 100vh) - var(--header-height));
+  max-height: calc(100dvh - var(--header-height));
   padding: 0.5rem var(--gutter) 1.75rem;
   overflow-y: auto;
-  border-block-end: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-card-hover);
 
@@ -478,9 +485,9 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-block-size: 3.75rem;
+  min-height: 3.75rem;
   padding: 0.5rem 0.25rem;
-  border-block-end: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   border-radius: 0;
   color: var(--color-text);
   font-family: var(--font-display);

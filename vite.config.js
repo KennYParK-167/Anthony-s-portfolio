@@ -11,8 +11,19 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // CSS minification only (whitespace): esbuild's syntax minifier would rewrite
+  // physical offsets into `inset` and drop `calc()` wrappers, both of which
+  // break older mobile browsers. Lightning CSS (the default) rewrites logical
+  // properties and drops earlier fallbacks, so esbuild with whitespace-only
+  // minification is the safe choice.
+  esbuild: {
+    minifyIdentifiers: false,
+    minifySyntax: false,
+    minifyWhitespace: true,
+  },
   build: {
     target: 'es2020',
     cssCodeSplit: false,
+    cssMinify: 'esbuild',
   },
 })

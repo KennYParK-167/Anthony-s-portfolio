@@ -163,7 +163,7 @@ useGsap(root, ({ gsap, root }) => {
 
 // Large editorial statement — the exact, approved bio copy.
 .about__bio {
-  max-inline-size: 28ch;
+  max-width: 28ch;
   color: var(--color-text);
   font-size: clamp(1.25rem, 0.95rem + 1.35vw, 2.25rem);
   font-weight: 500;
@@ -172,22 +172,22 @@ useGsap(root, ({ gsap, root }) => {
   text-wrap: pretty;
 
   @include respond(lg) {
-    max-inline-size: 26ch;
+    max-width: 26ch;
   }
 }
 
 .about__facts {
-  min-inline-size: 0;
+  min-width: 0;
 
   @include respond(lg) {
-    padding-block-start: 0.625rem;
+    padding-top: 0.625rem;
   }
 }
 
 .about__facts-title {
-  margin-block-end: 0.5rem;
-  padding-block-end: 0.875rem;
-  border-block-end: 1px solid var(--color-border-strong);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-border-strong);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -200,6 +200,10 @@ useGsap(root, ({ gsap, root }) => {
 .facts {
   display: flex;
   flex-direction: column;
+  // Rows start 34px to the right before scrolling in; keep that offset from
+  // widening the page on browsers where root `overflow-x: clip` is unsupported.
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .fact {
@@ -207,11 +211,12 @@ useGsap(root, ({ gsap, root }) => {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 0.75rem;
-  padding-block: 1.125rem;
-  border-block-end: 1px solid var(--color-border);
+  padding-top: 1.125rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--color-border);
 
   &:last-child {
-    border-block-end: 0;
+    border-bottom: 0;
   }
 }
 
@@ -219,8 +224,8 @@ useGsap(root, ({ gsap, root }) => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.125rem;
-  block-size: 2.125rem;
+  width: 2.125rem;
+  height: 2.125rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);
   color: var(--color-accent);
@@ -230,7 +235,7 @@ useGsap(root, ({ gsap, root }) => {
   display: flex;
   flex-direction: column;
   gap: 0.1875rem;
-  min-inline-size: 0;
+  min-width: 0;
 }
 
 .fact__label {

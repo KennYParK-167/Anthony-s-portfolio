@@ -26,6 +26,9 @@ html {
   // Keep anchor targets clear of the sticky header.
   scroll-padding-top: calc(var(--header-height) + 1rem);
   background-color: var(--color-bg);
+  // Fallback for browsers without `overflow: clip` (Chrome < 90 / old WebView).
+  // Only the root element gets `hidden` so the sticky header keeps sticking.
+  overflow-x: hidden;
   overflow-x: clip;
 
   @include reduced-motion {
@@ -49,11 +52,13 @@ body {
 
 // While the inverted hero acts as a full-bleed opening, match the side
 // letterbox bands to its palette (JS keeps this in sync during the crossfade).
-body:has(.hero.is-intro) {
+// `has-hero-intro` is toggled by Hero.vue so this works without `:has()`
+// (Chrome < 105 / older Android WebViews).
+body.has-hero-intro {
   background-color: $ink-bg;
 }
 
-:root[data-theme='dark'] body:has(.hero.is-intro) {
+:root[data-theme='dark'] body.has-hero-intro {
   background-color: $paper-bg;
 }
 
@@ -62,14 +67,15 @@ body:has(.hero.is-intro) {
 #app {
   display: flex;
   flex-direction: column;
-  inline-size: 100%;
-  max-inline-size: calc(100vh / 0.45);
-  max-inline-size: calc(var(--app-vh, 100vh) / 0.45);
-  max-inline-size: calc(100svh / 0.45);
+  width: 100%;
+  max-width: calc(100vh / 0.45);
+  max-width: calc(var(--app-vh, 100vh) / 0.45);
+  max-width: calc(100svh / 0.45);
   min-height: 100vh;
   min-height: var(--app-vh, 100vh);
   min-height: 100dvh;
-  margin-inline: auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 main {

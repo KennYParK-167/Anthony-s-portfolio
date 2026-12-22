@@ -4,7 +4,8 @@
 // Sections with [data-tone='ink'] pick up the ink palette from the theme tokens.
 .section {
   position: relative;
-  padding-block: var(--section-space);
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
   background-color: var(--color-bg);
   color: var(--color-text);
 }

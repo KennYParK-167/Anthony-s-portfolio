@@ -15,7 +15,7 @@
  * - Under prefers-reduced-motion the pin, zoom and inverted intro are skipped:
  *   the hero stays in the normal theme and every element is immediately visible.
  */
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowDown, ArrowRight, Mail, MapPin } from '@lucide/vue'
 
@@ -41,6 +41,17 @@ const introActive = ref(
     !prefersReducedMotion() &&
     window.matchMedia(PIN_QUERY).matches,
 )
+
+// Mirror the inverted-hero state on <body> as a class: older browsers that do
+// not support `:has()` still get the matching letterbox background.
+if (typeof document !== 'undefined') {
+  watch(
+    introActive,
+    (active) => document.body.classList.toggle('has-hero-intro', active),
+    { immediate: true },
+  )
+  onBeforeUnmount(() => document.body.classList.remove('has-hero-intro'))
+}
 
 function canPlaySiteIntro() {
   if (typeof window === 'undefined' || prefersReducedMotion()) return false
@@ -823,7 +834,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   position: relative;
   // Sits directly under the sticky header (whose height is reserved inside
   // the stage) so the pinned hero can fill the whole viewport behind it.
-  margin-block-start: calc(-1 * var(--header-height));
+  margin-top: calc(-1 * var(--header-height));
   background-color: var(--color-bg);
   color: var(--color-text);
 }
@@ -887,13 +898,16 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-block-size: 100vh;
-  min-block-size: var(--app-vh, 100vh);
-  min-block-size: 100svh;
-  padding-block: calc(var(--header-height) + clamp(0.25rem, 1.2vw, 1rem))
-    clamp(0.875rem, 2.5vh, 2rem);
-  padding-block: calc(var(--header-height) + clamp(0.25rem, 1.2vw, 1rem))
-    clamp(0.875rem, 2.5svh, 2rem);
+  min-height: 100vh;
+  min-height: var(--app-vh, 100vh);
+  min-height: 100svh;
+  // Plain fallback for browsers that do not support clamp().
+  padding-top: var(--header-height);
+  padding-top: calc(var(--header-height) + clamp(0.25rem, 1.2vw, 1rem));
+  padding-bottom: clamp(0.875rem, 2.5vh, 2rem);
+  padding-top: calc(var(--header-height) + clamp(0.25rem, 1.2vw, 1rem));
+  padding-bottom: clamp(0.875rem, 2.5svh, 2rem);
+  overflow: hidden;
   overflow: clip;
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -904,11 +918,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 // and bottom.
 .hero__portrait {
   position: absolute;
-  inset-block-start: clamp(10rem, 30vh, 16rem);
-  inset-block-start: clamp(10rem, 30svh, 16rem);
-  inset-inline-end: clamp(0rem, 5vw, 1.5rem);
+  top: clamp(10rem, 30vh, 16rem);
+  top: clamp(10rem, 30svh, 16rem);
+  right: clamp(0rem, 5vw, 1.5rem);
   z-index: 0;
-  inline-size: min(72vw, 22rem);
+  width: min(72vw, 22rem);
   pointer-events: none;
   user-select: none;
   opacity: 0.3;
@@ -923,16 +937,16 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   img {
     display: block;
-    inline-size: 100%;
-    block-size: auto;
+    width: 100%;
+    height: auto;
     filter: grayscale(1) contrast(1.05);
   }
 
   @include respond(lg) {
-    inset-block-start: calc(var(--header-height) + clamp(2rem, 5vh, 3.5rem));
-    inset-block-start: calc(var(--header-height) + clamp(2rem, 5svh, 3.5rem));
-    inset-inline-end: clamp(3.5rem, 11vw, 11rem);
-    inline-size: clamp(20rem, 38vw, 30rem);
+    top: calc(var(--header-height) + clamp(2rem, 5vh, 3.5rem));
+    top: calc(var(--header-height) + clamp(2rem, 5svh, 3.5rem));
+    right: clamp(3.5rem, 11vw, 11rem);
+    width: clamp(20rem, 38vw, 30rem);
     opacity: 0.4;
   }
 }
@@ -949,21 +963,23 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-block-size: 0;
+  min-height: 0;
 }
 
 // ── Greeting + name
 .hero__content {
-  padding-block: clamp(0.75rem, 2.2vh, 2rem) clamp(0.5rem, 1.8vh, 1.75rem);
-  padding-block: clamp(0.75rem, 2.2svh, 2rem) clamp(0.5rem, 1.8svh, 1.75rem);
+  padding-top: clamp(0.75rem, 2.2vh, 2rem);
+  padding-bottom: clamp(0.5rem, 1.8vh, 1.75rem);
+  padding-top: clamp(0.75rem, 2.2svh, 2rem);
+  padding-bottom: clamp(0.5rem, 1.8svh, 1.75rem);
 }
 
 .hero__greeting {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  margin-block-end: clamp(0.4rem, 1.3vh, 1rem);
-  margin-block-end: clamp(0.4rem, 1.3svh, 1rem);
+  margin-bottom: clamp(0.4rem, 1.3vh, 1rem);
+  margin-bottom: clamp(0.4rem, 1.3svh, 1rem);
   color: var(--color-accent);
   font-size: 0.8125rem;
   font-weight: 650;
@@ -973,8 +989,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   &::before {
     content: '';
-    inline-size: 1.75rem;
-    block-size: 2px;
+    width: 1.75rem;
+    height: 2px;
     background-color: currentColor;
   }
 }
@@ -985,8 +1001,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .hero__surname {
   display: block;
-  margin-block-end: clamp(0.35rem, 1.1vh, 0.85rem);
-  margin-block-end: clamp(0.35rem, 1.1svh, 0.85rem);
+  margin-bottom: clamp(0.35rem, 1.1vh, 0.85rem);
+  margin-bottom: clamp(0.35rem, 1.1svh, 0.85rem);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
@@ -1027,10 +1043,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(0.75rem, 2.4vh, 1.5rem);
   gap: clamp(0.75rem, 2.4svh, 1.5rem);
-  margin-block-start: auto;
-  padding-block-start: clamp(0.6rem, 2vh, 1.75rem);
-  padding-block-start: clamp(0.6rem, 2svh, 1.75rem);
-  border-block-start: 1px solid var(--color-border);
+  margin-top: auto;
+  padding-top: clamp(0.6rem, 2vh, 1.75rem);
+  padding-top: clamp(0.6rem, 2svh, 1.75rem);
+  border-top: 1px solid var(--color-border);
 
   @include respond(lg) {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1052,7 +1068,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 }
 
 .hero__role {
-  max-inline-size: 22ch;
+  max-width: 22ch;
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1rem + 1.15vw, 2.125rem);
@@ -1063,7 +1079,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 }
 
 .hero__tagline {
-  max-inline-size: 34ch;
+  max-width: 34ch;
   color: var(--color-text-muted);
   font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.1875rem);
   line-height: 1.5;
@@ -1077,7 +1093,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   @include respond-below(sm) {
     .btn {
-      inline-size: 100%;
+      width: 100%;
     }
   }
 }
@@ -1089,11 +1105,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  margin-block-start: clamp(0.6rem, 2vh, 2rem);
-  margin-block-start: clamp(0.6rem, 2svh, 2rem);
-  padding-block-start: clamp(0.6rem, 1.8vh, 1.25rem);
-  padding-block-start: clamp(0.6rem, 1.8svh, 1.25rem);
-  border-block-start: 1px solid var(--color-border);
+  margin-top: clamp(0.6rem, 2vh, 2rem);
+  margin-top: clamp(0.6rem, 2svh, 2rem);
+  padding-top: clamp(0.6rem, 1.8vh, 1.25rem);
+  padding-top: clamp(0.6rem, 1.8svh, 1.25rem);
+  border-top: 1px solid var(--color-border);
 }
 
 .hero__meta {
@@ -1119,8 +1135,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 }
 
 .hero__meta-divider {
-  inline-size: 1px;
-  block-size: 1.5rem;
+  width: 1px;
+  height: 1.5rem;
   background-color: var(--color-border-strong);
 }
 
@@ -1128,7 +1144,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  min-block-size: 2.75rem;
+  min-height: 2.75rem;
   color: var(--color-text-muted);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1150,8 +1166,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 }
 
 .hero__scroll-line {
-  inline-size: clamp(1.75rem, 5vw, 4rem);
-  block-size: 1px;
+  width: clamp(1.75rem, 5vw, 4rem);
+  height: 1px;
   background-color: var(--color-border-strong);
 }
 
@@ -1187,20 +1203,21 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 // still fits inside the pinned 100svh stage.
 @media (max-height: 620px) {
   .hero__content {
-    padding-block: 0.4rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
   }
 
   .hero__greeting {
-    margin-block-end: 0.3rem;
+    margin-bottom: 0.3rem;
   }
 
   .hero__surname {
-    margin-block-end: 0.25rem;
+    margin-bottom: 0.25rem;
   }
 
   .hero__lower {
     gap: 0.5rem;
-    padding-block-start: 0.4rem;
+    padding-top: 0.4rem;
   }
 
   .hero__intro {
@@ -1222,8 +1239,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   .hero__meta-row {
     gap: 0.5rem 1rem;
-    margin-block-start: 0.4rem;
-    padding-block-start: 0.5rem;
+    margin-top: 0.4rem;
+    padding-top: 0.5rem;
   }
 
   .hero__meta {
@@ -1231,7 +1248,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__meta-divider {
-    block-size: 1.25rem;
+    height: 1.25rem;
   }
 
   .hero__location {
@@ -1243,13 +1260,13 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 @include respond-below(md) {
   .hero__pin {
     // Exactly one visible viewport: the pinned zoom stage owns the whole screen.
-    min-block-size: 100vh;
-    min-block-size: var(--app-vh, 100vh);
-    min-block-size: 100svh;
+    min-height: 100vh;
+    min-height: var(--app-vh, 100vh);
+    min-height: 100svh;
   }
 
   .hero__inner {
-    min-block-size: 0;
+    min-height: 0;
   }
 
   // The name block sits at the top of the free space, above the portrait,
@@ -1259,8 +1276,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding-block: clamp(0.65rem, 2.6vh, 1.5rem);
-    padding-block: clamp(0.65rem, 2.6svh, 1.5rem);
+    padding-top: clamp(0.65rem, 2.6vh, 1.5rem);
+    padding-bottom: clamp(0.65rem, 2.6vh, 1.5rem);
+    padding-top: clamp(0.65rem, 2.6svh, 1.5rem);
+    padding-bottom: clamp(0.65rem, 2.6svh, 1.5rem);
   }
 
   .hero__greeting {
@@ -1281,8 +1300,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     text-orientation: mixed;
     justify-self: start;
     align-self: center;
-    margin-block-end: 0;
-    padding-block: 2px;
+    margin-bottom: 0;
+    padding-top: 2px;
+    padding-bottom: 2px;
     font-size: 0.6875rem;
     letter-spacing: 0.28em;
     line-height: 1;
@@ -1302,16 +1322,17 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__lower {
-    margin-block-start: 0;
+    margin-top: 0;
   }
 
   @media (max-height: 620px) {
     .hero__content {
-      padding-block: 0.4rem;
+      padding-top: 0.4rem;
+      padding-bottom: 0.4rem;
     }
 
     .hero__surname {
-      margin-block-end: 0;
+      margin-bottom: 0;
       font-size: 0.625rem;
       letter-spacing: 0.2em;
     }
@@ -1322,7 +1343,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     }
 
     .hero__meta-row {
-      margin-block-start: 0.4rem;
+      margin-top: 0.4rem;
     }
   }
 }
@@ -1330,15 +1351,17 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 // ── Short landscape phones: compact single-screen layout (no pin) ────────────
 @media (max-height: 480px) and (orientation: landscape) {
   .hero__pin {
-    padding-block: calc(var(--header-height) + 0.15rem) 0.5rem;
+    padding-top: calc(var(--header-height) + 0.15rem);
+    padding-bottom: 0.5rem;
   }
 
   .hero__content {
-    padding-block: 0.2rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
   }
 
   .hero__greeting {
-    margin-block-end: 0.15rem;
+    margin-bottom: 0.15rem;
     font-size: 0.6875rem;
   }
 
@@ -1351,8 +1374,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.5rem 1.25rem;
-    margin-block-start: auto;
-    padding-block-start: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
   }
 
   .hero__intro {
@@ -1362,13 +1385,13 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   .hero__role {
     font-size: 0.9375rem;
-    max-inline-size: none;
+    max-width: none;
   }
 
   .hero__tagline {
     font-size: 0.8125rem;
     line-height: 1.35;
-    max-inline-size: 46ch;
+    max-width: 46ch;
   }
 
   .hero__actions {
@@ -1376,15 +1399,16 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     gap: 0.375rem 0.5rem;
 
     .btn {
-      min-block-size: 2.625rem;
-      padding-block: 0.5rem;
+      min-height: 2.625rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
       font-size: 0.8125rem;
     }
   }
 
   .hero__meta-row {
-    margin-block-start: 0.3rem;
-    padding-block-start: 0.35rem;
+    margin-top: 0.3rem;
+    padding-top: 0.35rem;
     gap: 0.375rem 1rem;
   }
 
@@ -1393,7 +1417,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__meta-divider {
-    block-size: 1.125rem;
+    height: 1.125rem;
   }
 
   .hero__location {
@@ -1414,7 +1438,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 // revealing the hero as its own type settles in.
 .site-intro {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 300;
   overflow: hidden;
   color: var(--color-text);
@@ -1426,7 +1453,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__third {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 0;
   overflow: hidden;
   color: var(--third-ink);
@@ -1447,23 +1477,27 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__third-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
 }
 
 .site-intro__third-strip {
   position: relative;
   flex: 1 1 0;
-  margin-inline-end: -1px;
+  margin-right: -1px;
   background-color: var(--third-bg);
   will-change: transform;
 
   &::after {
     content: '';
     position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    block-size: 2px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
     background-color: var(--third-edge);
   }
 }
@@ -1471,7 +1505,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .site-intro__third-inner {
   position: relative;
   z-index: 1;
-  block-size: 100%;
+  height: 100%;
   display: flex;
   will-change: transform, opacity;
 }
@@ -1479,9 +1513,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .site-intro__third-frame {
   display: flex;
   flex-direction: column;
-  block-size: 100%;
-  padding-block: clamp(1.1rem, 3.6vh, 2.25rem) clamp(1rem, 3vh, 2rem);
-  padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
+  height: 100%;
+  padding-top: clamp(1.1rem, 3.6vh, 2.25rem);
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+  padding-top: clamp(1.1rem, 3.6svh, 2.25rem);
+  padding-bottom: clamp(1rem, 3svh, 2rem);
 }
 
 .site-intro__third-head {
@@ -1489,9 +1525,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block-end: clamp(0.75rem, 2vh, 1.25rem);
-  padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
-  border-block-end: 1px solid var(--third-line);
+  padding-bottom: clamp(0.75rem, 2vh, 1.25rem);
+  padding-bottom: clamp(0.75rem, 2svh, 1.25rem);
+  border-bottom: 1px solid var(--third-line);
 }
 
 .site-intro__third-brand {
@@ -1529,9 +1565,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   justify-content: center;
   gap: clamp(0.35rem, 1.6vh, 1rem);
   gap: clamp(0.35rem, 1.6svh, 1rem);
-  min-block-size: 0;
-  padding-block: clamp(0.75rem, 2vh, 1.5rem);
-  padding-block: clamp(0.75rem, 2svh, 1.5rem);
+  min-height: 0;
+  padding-top: clamp(0.75rem, 2vh, 1.5rem);
+  padding-bottom: clamp(0.75rem, 2vh, 1.5rem);
+  padding-top: clamp(0.75rem, 2svh, 1.5rem);
+  padding-bottom: clamp(0.75rem, 2svh, 1.5rem);
 }
 
 .site-intro__third-row {
@@ -1542,7 +1580,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__third-track {
   display: flex;
-  inline-size: max-content;
+  width: max-content;
   animation: intro-marquee 24s linear infinite;
 }
 
@@ -1555,7 +1593,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: inline-flex;
   align-items: center;
   gap: clamp(0.75rem, 2.4vw, 2rem);
-  padding-inline-end: clamp(0.75rem, 2.4vw, 2rem);
+  padding-right: clamp(0.75rem, 2.4vw, 2rem);
   color: var(--third-ink);
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 8.4vw, 8rem);
@@ -1581,12 +1619,15 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__third-badge {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 2;
   display: grid;
   place-items: center;
-  inline-size: clamp(8.25rem, 20vw, 14rem);
-  block-size: clamp(8.25rem, 20vw, 14rem);
+  width: clamp(8.25rem, 20vw, 14rem);
+  height: clamp(8.25rem, 20vw, 14rem);
   margin: auto;
   pointer-events: none;
   will-change: transform, opacity;
@@ -1594,7 +1635,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__third-badge-ring {
   position: absolute;
-  inset: -0.875rem;
+  top: -0.875rem;
+  right: -0.875rem;
+  bottom: -0.875rem;
+  left: -0.875rem;
   border: 1.5px dashed var(--third-ink);
   border-radius: 50%;
   background-color: var(--third-bg);
@@ -1633,9 +1677,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding-block-start: clamp(0.75rem, 2vh, 1.25rem);
-  padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
-  border-block-start: 1px solid var(--third-line);
+  padding-top: clamp(0.75rem, 2vh, 1.25rem);
+  padding-top: clamp(0.75rem, 2svh, 1.25rem);
+  border-top: 1px solid var(--third-line);
 }
 
 .site-intro__third-role {
@@ -1647,7 +1691,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   text-transform: uppercase;
 
   @include respond(md) {
-    max-inline-size: 40ch;
+    max-width: 40ch;
     font-size: 0.6875rem;
     letter-spacing: 0.16em;
     line-height: 1.4;
@@ -1656,7 +1700,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__third-tagline {
   display: none;
-  max-inline-size: 32ch;
+  max-width: 32ch;
   color: var(--third-muted);
   font-size: 0.75rem;
   line-height: 1.4;
@@ -1685,7 +1729,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__veil {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 1;
   overflow: hidden;
   color: var(--veil-text);
@@ -1709,25 +1756,27 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__veil-half {
   position: absolute;
-  inset-inline: 0;
-  block-size: calc(50% + 1px);
+  left: 0;
+  right: 0;
+  height: calc(50% + 1px);
   background-color: var(--veil-bg);
   will-change: transform;
 
   &--top {
-    inset-block-start: 0;
+    top: 0;
   }
 
   &--bottom {
-    inset-block-end: 0;
+    bottom: 0;
   }
 }
 
 .site-intro__veil-edge {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 2px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
   background-color: var(--veil-accent);
   will-change: transform;
 }
@@ -1735,7 +1784,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .site-intro__second {
   position: relative;
   z-index: 1;
-  block-size: 100%;
+  height: 100%;
   display: flex;
   will-change: transform, opacity;
 }
@@ -1743,9 +1792,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .site-intro__second-frame {
   display: flex;
   flex-direction: column;
-  block-size: 100%;
-  padding-block: clamp(1.1rem, 3.6vh, 2.25rem) clamp(1rem, 3vh, 2rem);
-  padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
+  height: 100%;
+  padding-top: clamp(1.1rem, 3.6vh, 2.25rem);
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+  padding-top: clamp(1.1rem, 3.6svh, 2.25rem);
+  padding-bottom: clamp(1rem, 3svh, 2rem);
   color: var(--veil-text);
 }
 
@@ -1754,9 +1805,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block-end: clamp(0.75rem, 2vh, 1.25rem);
-  padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
-  border-block-end: 1px solid var(--veil-border);
+  padding-bottom: clamp(0.75rem, 2vh, 1.25rem);
+  padding-bottom: clamp(0.75rem, 2svh, 1.25rem);
+  border-bottom: 1px solid var(--veil-border);
 }
 
 .site-intro__second-brand {
@@ -1794,25 +1845,30 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   justify-content: center;
   gap: clamp(0.85rem, 3vh, 2rem);
   gap: clamp(0.85rem, 3svh, 2rem);
-  min-block-size: 0;
-  padding-block: clamp(1rem, 4vh, 2.5rem);
-  padding-block: clamp(1rem, 4svh, 2.5rem);
+  min-height: 0;
+  padding-top: clamp(1rem, 4vh, 2.5rem);
+  padding-bottom: clamp(1rem, 4vh, 2.5rem);
+  padding-top: clamp(1rem, 4svh, 2.5rem);
+  padding-bottom: clamp(1rem, 4svh, 2.5rem);
 }
 
 .site-intro__second-rule {
   display: block;
-  inline-size: 100%;
-  block-size: 1px;
+  width: 100%;
+  height: 1px;
   background-color: var(--veil-accent);
   will-change: transform;
 }
 
 .site-intro__showcase-mask {
   display: block;
-  max-inline-size: 100%;
+  max-width: 100%;
+  overflow: hidden;
   overflow: clip;
-  padding-block: 0.05em 0.16em;
-  margin-block: -0.05em -0.16em;
+  padding-top: 0.05em;
+  padding-bottom: 0.16em;
+  margin-top: -0.05em;
+  margin-bottom: -0.16em;
 }
 
 .site-intro__showcase {
@@ -1839,7 +1895,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__showcase-space {
   display: inline-block;
-  inline-size: 0.28em;
+  width: 0.28em;
 }
 
 .site-intro__second-foot {
@@ -1847,9 +1903,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding-block-start: clamp(0.75rem, 2vh, 1.25rem);
-  padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
-  border-block-start: 1px solid var(--veil-border);
+  padding-top: clamp(0.75rem, 2vh, 1.25rem);
+  padding-top: clamp(0.75rem, 2svh, 1.25rem);
+  border-top: 1px solid var(--veil-border);
 }
 
 .site-intro__second-role {
@@ -1861,7 +1917,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   text-transform: uppercase;
 
   @include respond(md) {
-    max-inline-size: 40ch;
+    max-width: 40ch;
     font-size: 0.6875rem;
     letter-spacing: 0.16em;
     line-height: 1.4;
@@ -1870,7 +1926,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .site-intro__second-tagline {
   display: none;
-  max-inline-size: 32ch;
+  max-width: 32ch;
   color: var(--veil-muted);
   font-size: 0.75rem;
   line-height: 1.4;
@@ -1884,8 +1940,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .site-intro__panel {
   position: absolute;
   z-index: 2;
-  inset-block: 0;
-  inline-size: calc(33.3334% + 2px);
+  top: 0;
+  bottom: 0;
+  width: calc(33.3334% + 2px);
   background-color: var(--color-bg);
   will-change: transform;
 
@@ -1893,29 +1950,30 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   &::after {
     content: '';
     position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    block-size: 2px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
     background-color: var(--color-accent);
   }
 
   &--1 {
-    inset-inline-start: 0;
+    left: 0;
   }
 
   &--2 {
-    inset-inline-start: 33.3333%;
+    left: 33.3333%;
   }
 
   &--3 {
-    inset-inline-start: 66.6666%;
+    left: 66.6666%;
   }
 }
 
 .site-intro__content {
   position: relative;
   z-index: 3;
-  block-size: 100%;
+  height: 100%;
   display: flex;
   will-change: transform, opacity;
 }
@@ -1923,9 +1981,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .site-intro__frame {
   display: flex;
   flex-direction: column;
-  block-size: 100%;
-  padding-block: clamp(1.1rem, 3.6vh, 2.25rem) clamp(1rem, 3vh, 2rem);
-  padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
+  height: 100%;
+  padding-top: clamp(1.1rem, 3.6vh, 2.25rem);
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+  padding-top: clamp(1.1rem, 3.6svh, 2.25rem);
+  padding-bottom: clamp(1rem, 3svh, 2rem);
 }
 
 .site-intro__head {
@@ -1933,9 +1993,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block-end: clamp(0.75rem, 2vh, 1.25rem);
-  padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
-  border-block-end: 1px solid var(--color-border);
+  padding-bottom: clamp(0.75rem, 2vh, 1.25rem);
+  padding-bottom: clamp(0.75rem, 2svh, 1.25rem);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .site-intro__brand {
@@ -1969,19 +2029,24 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-block-size: 0;
-  padding-block: clamp(1rem, 4vh, 2.5rem);
-  padding-block: clamp(1rem, 4svh, 2.5rem);
+  min-height: 0;
+  padding-top: clamp(1rem, 4vh, 2.5rem);
+  padding-bottom: clamp(1rem, 4vh, 2.5rem);
+  padding-top: clamp(1rem, 4svh, 2.5rem);
+  padding-bottom: clamp(1rem, 4svh, 2.5rem);
 }
 
 .site-intro__mask {
   display: block;
+  overflow: hidden;
   overflow: clip;
-  padding-block: 0.04em 0.16em;
-  margin-block: -0.04em -0.16em;
+  padding-top: 0.04em;
+  padding-bottom: 0.16em;
+  margin-top: -0.04em;
+  margin-bottom: -0.16em;
 
   &--offset {
-    padding-inline-start: clamp(1.25rem, 10vw, 9.5rem);
+    padding-left: clamp(1.25rem, 10vw, 9.5rem);
   }
 }
 
@@ -2006,9 +2071,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0.75rem 1.25rem;
-  padding-block-start: clamp(0.75rem, 2vh, 1.25rem);
-  padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
-  border-block-start: 1px solid var(--color-border);
+  padding-top: clamp(0.75rem, 2vh, 1.25rem);
+  padding-top: clamp(0.75rem, 2svh, 1.25rem);
+  border-top: 1px solid var(--color-border);
 
   @include respond(md) {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -2028,21 +2093,24 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .site-intro__track {
   position: relative;
   display: block;
-  block-size: 2px;
+  height: 2px;
   overflow: hidden;
   background-color: var(--color-border);
 }
 
 .site-intro__bar {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background-color: var(--color-accent);
   transform-origin: left center;
 }
 
 .site-intro__tagline {
   display: none;
-  max-inline-size: 30ch;
+  max-width: 30ch;
   color: var(--color-text-muted);
   font-size: 0.75rem;
   line-height: 1.4;

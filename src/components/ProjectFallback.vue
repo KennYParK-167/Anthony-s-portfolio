@@ -50,8 +50,8 @@ defineProps({
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  inline-size: 100%;
-  block-size: 100%;
+  width: 100%;
+  height: 100%;
   padding: 1.5rem;
   background:
     radial-gradient(circle at 20% 15%, var(--color-accent-soft), transparent 55%),
@@ -63,9 +63,9 @@ defineProps({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  margin-block-end: 0.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.25rem;
   border-radius: var(--radius-sm);
   background-color: var(--color-accent);
   color: var(--color-accent-contrast);

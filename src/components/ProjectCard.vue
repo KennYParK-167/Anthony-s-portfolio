@@ -159,8 +159,8 @@ watch(
 .project-card {
   display: flex;
   flex-direction: column;
-  inline-size: 100%;
-  min-inline-size: 0;
+  width: 100%;
+  min-width: 0;
   scroll-margin-top: calc(var(--header-height) + 1.5rem);
 
   @include hover {
@@ -185,17 +185,35 @@ watch(
   background-color: var(--color-surface-muted);
 }
 
+// Browsers without aspect-ratio (Chrome < 88, older WebViews) keep the same
+// 16:10 preview box using the classic padding-ratio trick.
+@supports not (aspect-ratio: 16 / 10) {
+  .project-card__media::before {
+    content: '';
+    display: block;
+    padding-top: 62.5%;
+  }
+
+  .project-card__frame {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
+
 .project-card__frame {
   display: block;
-  inline-size: 100%;
-  block-size: 100%;
+  width: 100%;
+  height: 100%;
   transform-origin: 50% 50%;
   will-change: transform;
 }
 
 .project-card__image {
-  inline-size: 100%;
-  block-size: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
   opacity: 0;
@@ -213,7 +231,7 @@ watch(
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding-block-start: clamp(1.125rem, 2.4vw, 1.75rem);
+  padding-top: clamp(1.125rem, 2.4vw, 1.75rem);
 }
 
 .project-card__title {
@@ -227,8 +245,8 @@ watch(
 }
 
 .project-card__description {
-  margin-block-start: 0.625rem;
-  max-inline-size: 46ch;
+  margin-top: 0.625rem;
+  max-width: 46ch;
   color: var(--color-text-muted);
   font-size: 1rem;
   line-height: 1.65;
@@ -238,14 +256,14 @@ watch(
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-block-start: 1rem;
+  margin-top: 1rem;
 }
 
 .project-card__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.625rem;
-  margin-block-start: 1.5rem;
+  margin-top: 1.5rem;
 }
 
 @include reduced-motion {

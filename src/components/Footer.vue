@@ -129,8 +129,10 @@ useGsap(root, ({ gsap, root }) => {
 @use '../assets/styles/abstracts' as *;
 
 .site-footer {
+  overflow: hidden;
   overflow: clip;
-  padding-block: clamp(3.5rem, 8vw, 7rem) 1.75rem;
+  padding-top: clamp(3.5rem, 8vw, 7rem);
+  padding-bottom: 1.75rem;
   background-color: var(--color-bg);
   color: var(--color-text);
 }
@@ -167,7 +169,7 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .site-footer__tagline {
-  max-inline-size: 18ch;
+  max-width: 18ch;
   color: var(--color-text-muted);
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
@@ -177,7 +179,7 @@ useGsap(root, ({ gsap, root }) => {
 
   @include respond(lg) {
     align-self: flex-end;
-    max-inline-size: 24ch;
+    max-width: 24ch;
     text-align: end;
   }
 }
@@ -188,10 +190,11 @@ useGsap(root, ({ gsap, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem 1.5rem;
-  margin-block-start: clamp(2.25rem, 5vw, 4rem);
-  padding-block: 1.5rem;
-  border-block-start: 1px solid var(--color-border);
-  border-block-end: 1px solid var(--color-border);
+  margin-top: clamp(2.25rem, 5vw, 4rem);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .site-footer__socials {
@@ -216,7 +219,7 @@ useGsap(root, ({ gsap, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding-block-start: 1.5rem;
+  padding-top: 1.5rem;
 }
 
 .site-footer__legal {
@@ -242,7 +245,7 @@ useGsap(root, ({ gsap, root }) => {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-block-size: 2.75rem;
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);

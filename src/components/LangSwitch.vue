@@ -45,7 +45,7 @@ function setLocale(code) {
   align-items: center;
   gap: 2px;
   flex: none;
-  block-size: 2.75rem;
+  height: 2.75rem;
   padding: 0.1875rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
@@ -56,9 +56,10 @@ function setLocale(code) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 2.25rem;
-  block-size: 2.25rem;
-  padding-inline: 0.5rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
   border-radius: var(--radius-xs);
   color: var(--color-text-muted);
   font-size: 0.75rem;
