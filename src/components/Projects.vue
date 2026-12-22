@@ -520,6 +520,8 @@ useGsap(root, ({ gsap, root }) => {
   .projects.is-pinned .projects__pin {
     display: flex;
     flex-direction: column;
+    block-size: 100vh;
+    block-size: var(--app-vh, 100vh);
     block-size: 100svh;
     padding-block: calc(var(--header-height) + 0.875rem) 1.125rem;
   }

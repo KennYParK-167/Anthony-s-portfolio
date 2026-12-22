@@ -64,8 +64,10 @@ body:has(.hero.is-intro) {
   flex-direction: column;
   inline-size: 100%;
   max-inline-size: calc(100vh / 0.45);
+  max-inline-size: calc(var(--app-vh, 100vh) / 0.45);
   max-inline-size: calc(100svh / 0.45);
   min-height: 100vh;
+  min-height: var(--app-vh, 100vh);
   min-height: 100dvh;
   margin-inline: auto;
 }

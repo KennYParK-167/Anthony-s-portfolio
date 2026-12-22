@@ -455,6 +455,8 @@ onBeforeUnmount(() => {
   inset-inline: 0;
   inset-block-start: 100%;
   z-index: 1;
+  max-block-size: calc(100vh - var(--header-height));
+  max-block-size: calc(var(--app-vh, 100vh) - var(--header-height));
   max-block-size: calc(100dvh - var(--header-height));
   padding: 0.5rem var(--gutter) 1.75rem;
   overflow-y: auto;

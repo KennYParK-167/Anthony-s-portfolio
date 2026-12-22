@@ -79,10 +79,15 @@ textarea.form-control {
 }
 
 // Honeypot field: invisible to humans, tempting to bots.
+// Kept inside the viewport with clipping (instead of a huge negative offset)
+// so it can never widen the scrollable area on small phones.
 .form-honeypot {
   position: absolute !important;
-  inset-inline-start: -9999px;
+  inset-block-start: -1px;
+  inset-inline-start: -1px;
   inline-size: 1px;
   block-size: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

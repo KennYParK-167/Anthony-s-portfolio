@@ -182,11 +182,16 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .timeline {
-  --stack-top: calc(var(--header-height) + clamp(0.75rem, 2.4svh, 1.75rem));
+  --stack-top: calc(var(--header-height) + clamp(0.75rem, 2.4vh, 1.75rem));
   --stack-step: clamp(0.75rem, 1.8vw, 1.5rem);
+
+  @supports (height: 1svh) {
+    --stack-top: calc(var(--header-height) + clamp(0.75rem, 2.4svh, 1.75rem));
+  }
 
   display: flex;
   flex-direction: column;
+  gap: clamp(1.25rem, 4vh, 2.5rem);
   gap: clamp(1.25rem, 4svh, 2.5rem);
   margin: 0;
   padding: 0;
@@ -197,6 +202,7 @@ useGsap(root, ({ gsap, root }) => {
   &::after {
     content: '';
     flex: 0 0 auto;
+    block-size: clamp(3rem, 24vh, 12rem);
     block-size: clamp(3rem, 24svh, 12rem);
   }
 }
@@ -225,7 +231,13 @@ useGsap(root, ({ gsap, root }) => {
   position: relative;
   display: flex;
   flex-direction: column;
+  gap: clamp(2rem, 8vh, 4.5rem);
   gap: clamp(2rem, 8svh, 4.5rem);
+  min-block-size: min(80vh, calc(100vh - var(--header-height) - 4.5rem));
+  min-block-size: min(
+    calc(var(--app-vh, 100vh) * 0.8),
+    calc(var(--app-vh, 100vh) - var(--header-height) - 4.5rem)
+  );
   min-block-size: min(80svh, calc(100svh - var(--header-height) - 4.5rem));
   padding: clamp(1.35rem, 3vw, 2.75rem);
   overflow: hidden;

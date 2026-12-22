@@ -887,7 +887,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: var(--app-vh, 100vh);
   min-block-size: 100svh;
+  padding-block: calc(var(--header-height) + clamp(0.25rem, 1.2vw, 1rem))
+    clamp(0.875rem, 2.5vh, 2rem);
   padding-block: calc(var(--header-height) + clamp(0.25rem, 1.2vw, 1rem))
     clamp(0.875rem, 2.5svh, 2rem);
   overflow: clip;
@@ -900,6 +904,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 // and bottom.
 .hero__portrait {
   position: absolute;
+  inset-block-start: clamp(10rem, 30vh, 16rem);
   inset-block-start: clamp(10rem, 30svh, 16rem);
   inset-inline-end: clamp(0rem, 5vw, 1.5rem);
   z-index: 0;
@@ -924,6 +929,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   @include respond(lg) {
+    inset-block-start: calc(var(--header-height) + clamp(2rem, 5vh, 3.5rem));
     inset-block-start: calc(var(--header-height) + clamp(2rem, 5svh, 3.5rem));
     inset-inline-end: clamp(3.5rem, 11vw, 11rem);
     inline-size: clamp(20rem, 38vw, 30rem);
@@ -948,6 +954,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 // ── Greeting + name
 .hero__content {
+  padding-block: clamp(0.75rem, 2.2vh, 2rem) clamp(0.5rem, 1.8vh, 1.75rem);
   padding-block: clamp(0.75rem, 2.2svh, 2rem) clamp(0.5rem, 1.8svh, 1.75rem);
 }
 
@@ -955,6 +962,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  margin-block-end: clamp(0.4rem, 1.3vh, 1rem);
   margin-block-end: clamp(0.4rem, 1.3svh, 1rem);
   color: var(--color-accent);
   font-size: 0.8125rem;
@@ -977,6 +985,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
 .hero__surname {
   display: block;
+  margin-block-end: clamp(0.35rem, 1.1vh, 0.85rem);
   margin-block-end: clamp(0.35rem, 1.1svh, 0.85rem);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
@@ -994,6 +1003,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: block;
   color: var(--color-text);
   font-family: var(--font-display);
+  font-size: clamp(3.1rem, min(17.6vw, 23vh), 15rem);
   font-size: clamp(3.1rem, min(17.6vw, 23svh), 15rem);
   font-weight: 800;
   line-height: 0.84;
@@ -1015,8 +1025,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__lower {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.75rem, 2.4vh, 1.5rem);
   gap: clamp(0.75rem, 2.4svh, 1.5rem);
   margin-block-start: auto;
+  padding-block-start: clamp(0.6rem, 2vh, 1.75rem);
   padding-block-start: clamp(0.6rem, 2svh, 1.75rem);
   border-block-start: 1px solid var(--color-border);
 
@@ -1030,6 +1042,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.375rem, 1.4vh, 0.875rem) 2rem;
   gap: clamp(0.375rem, 1.4svh, 0.875rem) 2rem;
 
   @include respond(md) {
@@ -1076,7 +1089,9 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
+  margin-block-start: clamp(0.6rem, 2vh, 2rem);
   margin-block-start: clamp(0.6rem, 2svh, 2rem);
+  padding-block-start: clamp(0.6rem, 1.8vh, 1.25rem);
   padding-block-start: clamp(0.6rem, 1.8svh, 1.25rem);
   border-block-start: 1px solid var(--color-border);
 }
@@ -1228,6 +1243,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 @include respond-below(md) {
   .hero__pin {
     // Exactly one visible viewport: the pinned zoom stage owns the whole screen.
+    min-block-size: 100vh;
+    min-block-size: var(--app-vh, 100vh);
     min-block-size: 100svh;
   }
 
@@ -1242,6 +1259,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    padding-block: clamp(0.65rem, 2.6vh, 1.5rem);
     padding-block: clamp(0.65rem, 2.6svh, 1.5rem);
   }
 
@@ -1273,6 +1291,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   .hero__name {
     align-self: center;
+    font-size: clamp(3.15rem, min(19vw, 16vh), 10rem);
     font-size: clamp(3.15rem, min(19vw, 16svh), 10rem);
     line-height: 0.82;
     letter-spacing: -0.065em;
@@ -1298,6 +1317,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     }
 
     .hero__name {
+      font-size: clamp(2.9rem, min(18.6vw, 16.5vh), 10rem);
       font-size: clamp(2.9rem, min(18.6vw, 16.5svh), 10rem);
     }
 
@@ -1323,6 +1343,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__name {
+    font-size: clamp(2.5rem, min(16.5vw, 19vh), 6.5rem);
     font-size: clamp(2.5rem, min(16.5vw, 19svh), 6.5rem);
   }
 
@@ -1459,6 +1480,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   flex-direction: column;
   block-size: 100%;
+  padding-block: clamp(1.1rem, 3.6vh, 2.25rem) clamp(1rem, 3vh, 2rem);
   padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
 }
 
@@ -1467,6 +1489,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-block-end: clamp(0.75rem, 2vh, 1.25rem);
   padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
   border-block-end: 1px solid var(--third-line);
 }
@@ -1504,8 +1527,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: clamp(0.35rem, 1.6vh, 1rem);
   gap: clamp(0.35rem, 1.6svh, 1rem);
   min-block-size: 0;
+  padding-block: clamp(0.75rem, 2vh, 1.5rem);
   padding-block: clamp(0.75rem, 2svh, 1.5rem);
 }
 
@@ -1608,6 +1633,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
+  padding-block-start: clamp(0.75rem, 2vh, 1.25rem);
   padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
   border-block-start: 1px solid var(--third-line);
 }
@@ -1718,6 +1744,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   flex-direction: column;
   block-size: 100%;
+  padding-block: clamp(1.1rem, 3.6vh, 2.25rem) clamp(1rem, 3vh, 2rem);
   padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
   color: var(--veil-text);
 }
@@ -1727,6 +1754,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-block-end: clamp(0.75rem, 2vh, 1.25rem);
   padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
   border-block-end: 1px solid var(--veil-border);
 }
@@ -1764,8 +1792,10 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: clamp(0.85rem, 3vh, 2rem);
   gap: clamp(0.85rem, 3svh, 2rem);
   min-block-size: 0;
+  padding-block: clamp(1rem, 4vh, 2.5rem);
   padding-block: clamp(1rem, 4svh, 2.5rem);
 }
 
@@ -1817,6 +1847,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
+  padding-block-start: clamp(0.75rem, 2vh, 1.25rem);
   padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
   border-block-start: 1px solid var(--veil-border);
 }
@@ -1893,6 +1924,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   display: flex;
   flex-direction: column;
   block-size: 100%;
+  padding-block: clamp(1.1rem, 3.6vh, 2.25rem) clamp(1rem, 3vh, 2rem);
   padding-block: clamp(1.1rem, 3.6svh, 2.25rem) clamp(1rem, 3svh, 2rem);
 }
 
@@ -1901,6 +1933,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-block-end: clamp(0.75rem, 2vh, 1.25rem);
   padding-block-end: clamp(0.75rem, 2svh, 1.25rem);
   border-block-end: 1px solid var(--color-border);
 }
@@ -1937,6 +1970,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   flex-direction: column;
   justify-content: center;
   min-block-size: 0;
+  padding-block: clamp(1rem, 4vh, 2.5rem);
   padding-block: clamp(1rem, 4svh, 2.5rem);
 }
 
@@ -1972,6 +2006,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0.75rem 1.25rem;
+  padding-block-start: clamp(0.75rem, 2vh, 1.25rem);
   padding-block-start: clamp(0.75rem, 2svh, 1.25rem);
   border-block-start: 1px solid var(--color-border);
 
