@@ -8,18 +8,12 @@ import { gsap, prefersReducedMotion } from '@/motion/gsap'
  *   <div v-reveal="{ delay: 120 }">…</div>   // delay in milliseconds
  *   <div v-reveal="{ y: 64, scale: 0.94 }">…</div>
  *
- * The CSS class `reveal` is always added; content stays visible by default and
- * is only hidden once GSAP takes over — and never when the visitor prefers
- * reduced motion.
+ * Content stays visible by default and is only hidden once GSAP takes over —
+ * and never when the visitor prefers reduced motion.
  */
 export const reveal = {
   mounted(el, binding) {
-    el.classList.add('reveal')
-
-    if (prefersReducedMotion()) {
-      el.classList.add('is-visible')
-      return
-    }
+    if (prefersReducedMotion()) return
 
     const { delay = 0, y = 44, scale = 0.985, blur = 5, duration = 0.9 } = binding.value || {}
 
@@ -40,7 +34,6 @@ export const reveal = {
           once: true,
         },
         onComplete() {
-          el.classList.add('is-visible')
           el.style.removeProperty('filter')
         },
       },

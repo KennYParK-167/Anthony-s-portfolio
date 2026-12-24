@@ -14,6 +14,14 @@ export const contactDetails = {
   githubUrl: 'https://github.com/KennYParK-167',
 }
 
+/** Append a pre-filled message to the WhatsApp click-to-chat URL. */
+export function buildWhatsappUrl(message = '') {
+  const text = message.trim()
+  return text
+    ? `${contactDetails.whatsappUrl}?text=${encodeURIComponent(text)}`
+    : contactDetails.whatsappUrl
+}
+
 /**
  * Social profiles shown in the Hero and Footer.
  * `brand` is a Simple Icons object; the email icon (Lucide) is added in SocialLinks.vue.

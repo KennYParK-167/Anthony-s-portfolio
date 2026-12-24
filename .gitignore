@@ -29,9 +29,6 @@ pnpm-debug.log*
 *.sln
 *.sw?
 
-# Capture cache
-.capture-cache/
-
 # Cloudflare Wrangler local state & secrets
 .wrangler/
 .dev.vars

@@ -187,6 +187,7 @@
     "title": "Discutons de votre projet.",
     "lead": "Une idée, une question ou simplement envie d’échanger ? Écrivez-moi : je lis chaque message avec attention et je vous réponds dès que possible.",
     "availability": "Ouvert aux échanges et aux collaborations futures",
+    "whatsappMessage": "Bonjour Anthony, je vous contacte depuis votre portfolio. J’aimerais échanger avec vous.",
     "channelsLabel": "Coordonnées",
     "channels": {
       "email": {
@@ -213,18 +214,27 @@
       "messagePlaceholder": "Bonjour Anthony, je souhaitais vous parler de…",
       "required": "obligatoire",
       "submit": "Envoyer le message",
+      "whatsapp": "Envoyer via WhatsApp",
+      "whatsappBody": "Bonjour Anthony,\n\n{message}",
       "sending": "Envoi en cours…",
       "successTitle": "Merci, c’est envoyé !",
       "success": "Votre message m’est bien parvenu. Je vous réponds dès que possible.",
       "sendAnother": "Envoyer un autre message",
       "errorTitle": "Le message n’a pas pu être envoyé",
       "error": "Réessayez dans quelques instants ou écrivez-moi directement à anthonylockj{'@'}gmail.com.",
-      "unconfiguredTitle": "Le formulaire n’est pas encore actif",
-      "unconfigured": "En attendant, écrivez-moi directement :",
+      "rateLimitedTitle": "Envoi trop rapide",
+      "rateLimited": "Merci de patienter quelques secondes avant d’envoyer un nouveau message.",
+      "mailSubject": "Message depuis votre portfolio — {name}",
+      "mailBody": "Bonjour Anthony,\n\n{message}\n\n— {name}\n{email}",
+      "mailtoTitle": "Votre messagerie est prête",
+      "mailto": "Le message prérempli s’ouvre dans votre application d’e-mail. Il ne reste plus qu’à l’envoyer.",
+      "openMailApp": "Ouvrir la messagerie",
       "errors": {
-        "name": "Merci d’indiquer votre nom.",
+        "name": "Merci d’indiquer un nom valide (2 à 80 caractères).",
         "email": "Merci d’indiquer une adresse e-mail valide.",
-        "message": "Merci d’écrire un message d’au moins 10 caractères."
+        "message": "Merci d’écrire un message d’au moins 10 caractères.",
+        "messageTooLong": "Votre message ne doit pas dépasser 3 000 caractères.",
+        "messageLinks": "Merci de limiter les liens dans votre message (3 maximum)."
       }
     }
   },

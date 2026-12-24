@@ -33,9 +33,13 @@ const facts = [
 // fully visible with no reading animation.
 let bioCtx = null
 
-function setupBio() {
+function revertBio() {
   bioCtx?.revert()
   bioCtx = null
+}
+
+function setupBio() {
+  revertBio()
 
   if (!root.value || prefersReducedMotion()) return
 
@@ -68,17 +72,13 @@ onMounted(setupBio)
 watch(
   () => t('about.bio'),
   async () => {
-    bioCtx?.revert()
-    bioCtx = null
+    revertBio()
     await nextTick()
     setupBio()
   },
 )
 
-onBeforeUnmount(() => {
-  bioCtx?.revert()
-  bioCtx = null
-})
+onBeforeUnmount(revertBio)
 
 useGsap(root, ({ gsap, root }) => {
   // Facts panel: title drops in, then rows slide from the right one by one.

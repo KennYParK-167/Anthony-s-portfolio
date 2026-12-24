@@ -177,7 +177,7 @@
     <!--
       Anti-flash bootstrap: applies the saved (or system) theme and language
       before the first paint. Keep the localStorage keys in sync with
-      src/composables/useTheme.js and src/composables/useLocale.js.
+      src/composables/useTheme.js and src/i18n/index.js.
     -->
     <script>
       ;(function () {
@@ -191,7 +191,7 @@
           root.dataset.theme = theme
           root.style.colorScheme = theme
           var themeMeta = document.querySelector('meta[name="theme-color"]')
-          if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0b0b0a' : '#f2efe7')
+          if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#131313' : '#f2efe7')
           var storedLocale = localStorage.getItem(LOCALE_KEY)
           if (storedLocale === 'fr' || storedLocale === 'en') root.lang = storedLocale
         } catch (error) {

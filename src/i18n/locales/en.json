@@ -187,6 +187,7 @@
     "title": "Let's talk about your project.",
     "lead": "An idea, a question, or just want to say hello? Send me a message: I read every one carefully and get back to you as soon as I can.",
     "availability": "Open to conversations and future collaborations",
+    "whatsappMessage": "Hello Anthony, I'm reaching out from your portfolio. I'd like to get in touch.",
     "channelsLabel": "Contact details",
     "channels": {
       "email": {
@@ -213,18 +214,27 @@
       "messagePlaceholder": "Hi Anthony, I'd like to talk to you about…",
       "required": "required",
       "submit": "Send message",
+      "whatsapp": "Send via WhatsApp",
+      "whatsappBody": "Hello Anthony,\n\n{message}",
       "sending": "Sending…",
       "successTitle": "Thanks, it's sent!",
       "success": "Your message has reached me. I'll get back to you as soon as I can.",
       "sendAnother": "Send another message",
       "errorTitle": "Your message couldn't be sent",
       "error": "Try again in a moment or email me directly at anthonylockj{'@'}gmail.com.",
-      "unconfiguredTitle": "The form isn't active yet",
-      "unconfigured": "In the meantime, email me directly:",
+      "rateLimitedTitle": "Sending too fast",
+      "rateLimited": "Please wait a few seconds before sending another message.",
+      "mailSubject": "Message from your portfolio — {name}",
+      "mailBody": "Hello Anthony,\n\n{message}\n\n— {name}\n{email}",
+      "mailtoTitle": "Your email app is ready",
+      "mailto": "Your pre-filled message opens in your email app. All you have to do is send it.",
+      "openMailApp": "Open email app",
       "errors": {
-        "name": "Please enter your name.",
+        "name": "Please enter a valid name (2 to 80 characters).",
         "email": "Please enter a valid email address.",
-        "message": "Your message must be at least 10 characters long."
+        "message": "Your message must be at least 10 characters long.",
+        "messageTooLong": "Your message must not exceed 3,000 characters.",
+        "messageLinks": "Please limit links in your message (3 maximum)."
       }
     }
   },

@@ -26,6 +26,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import sharp from 'sharp'
+import { projects } from '../src/data/projects.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUTPUT_DIR = path.join(ROOT, 'public', 'projects')
@@ -37,16 +38,18 @@ const MAX_BYTES = 150 * 1024
 const NAV_TIMEOUT = 60_000
 const NETWORK_IDLE_TIMEOUT = 15_000
 
-/** Project pages to capture — keep ids in sync with src/data/projects.js */
-const TARGETS = [
-  { id: 'portfolio', url: 'https://portfolio-anthony-s.netlify.app', settleMs: 3000 },
-  { id: 'roddotxgram', url: 'https://roddotxgram-fs.netlify.app', settleMs: 3000 },
-  { id: 'remind-task', url: 'https://remind-task.app-on.workers.dev', settleMs: 3000 },
-  // Raha-Raha is hosted on Render's free tier: allow extra time for a cold start.
-  { id: 'raha-raha', url: 'https://raha-raha.onrender.com', settleMs: 5000, navTimeout: 90_000 },
-  // GitHub repository page (no live demo for Linux App).
-  { id: 'linux-app', url: 'https://github.com/KennYParK-167/Linux_App', settleMs: 3000 },
-]
+/** Per-project capture timings, keyed by the ids in src/data/projects.js. */
+const CAPTURE_OPTIONS = {
+  'raha-raha': { settleMs: 5000, navTimeout: 90_000 }, // Render free tier: allow a cold start
+}
+
+/** Project pages to capture, derived from the single source of truth in src/data/projects.js */
+const TARGETS = projects.map((project) => ({
+  id: project.id,
+  url: project.demo ?? project.code,
+  settleMs: 3000,
+  ...CAPTURE_OPTIONS[project.id],
+}))
 
 /* ── CLI arguments ──────────────────────────────────────────────────────────── */
 function parseOnlyArgument(argv) {

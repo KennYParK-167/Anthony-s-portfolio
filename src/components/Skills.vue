@@ -44,7 +44,7 @@ useGsap(root, ({ gsap, root }) => {
     const settled = items.map(() => {
       const angle = 1.1 + Math.random() * 2.3
       return {
-        rotate: Number(((Math.random() < 0.5 ? -angle : angle)).toFixed(2)),
+        rotate: Number((Math.random() < 0.5 ? -angle : angle).toFixed(2)),
         y: 0,
       }
     })
@@ -179,17 +179,13 @@ useGsap(root, ({ gsap, root }) => {
           class="skill-group"
           :class="{ 'skill-group--wide': group.id === 'development' }"
         >
-          <div class="skill-group__header">
-            <div class="skill-group__text">
-              <h3 class="skill-group__title">
-                <span class="skill-group__icon">
-                  <component :is="group.icon" :size="22" :stroke-width="1.8" aria-hidden="true" />
-                </span>
-                {{ t(`skills.groups.${group.id}.title`) }}
-              </h3>
-              <p class="skill-group__description">{{ t(`skills.groups.${group.id}.description`) }}</p>
-            </div>
-          </div>
+          <h3 class="skill-group__title">
+            <span class="skill-group__icon">
+              <component :is="group.icon" :size="22" :stroke-width="1.8" aria-hidden="true" />
+            </span>
+            {{ t(`skills.groups.${group.id}.title`) }}
+          </h3>
+          <p class="skill-group__description">{{ t(`skills.groups.${group.id}.description`) }}</p>
 
           <ul class="skill-group__badges" role="list">
             <li v-for="item in group.items" :key="item.id">
@@ -271,14 +267,6 @@ useGsap(root, ({ gsap, root }) => {
       grid-column: 1 / -1;
     }
   }
-}
-
-.skill-group__header {
-  min-width: 0;
-}
-
-.skill-group__text {
-  min-width: 0;
 }
 
 .skill-group__title {

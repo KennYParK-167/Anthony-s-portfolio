@@ -68,7 +68,7 @@ Le site est **bilingue français / anglais**, s'adapte au **thème clair ou somb
 - **Bilingue FR / EN** — changement de langue instantané, métadonnées SEO et `<html lang>` mis à jour.
 - **Thème clair / sombre** — préférence système suivie en direct, choix mémorisé localement, sans flash au chargement.
 - **Responsive & accessible** — navigation clavier, lien d'évitement, focus visibles, contrastes AA et support complet de `prefers-reduced-motion`.
-- **Formulaire de contact** — validation côté client, états de succès/erreur et envoi via Formspree.
+- **Formulaire de contact** — validation et assainissement côté client, anti-spam (honeypot, piège temporel, limitation de fréquence et des liens), envoi via Formspree si configuré, sinon ouverture d’un e-mail prérempli ; envoi WhatsApp prérempli depuis le formulaire et les liens de contact.
 
 ## Stack
 

@@ -36,18 +36,18 @@ export function startSmoothScroll() {
  * Scroll smoothly to a section id or element.
  * Falls back to native scrolling when Lenis is disabled (reduced motion).
  */
-export function scrollToSection(target, { immediate = false } = {}) {
+export function scrollToSection(target) {
   const element = typeof target === 'string' ? document.getElementById(target) : target
   if (!element) return
 
   if (lenis) {
     // Lenis reads scroll-padding-top from <html>, matching native anchors.
-    lenis.scrollTo(element, { duration: 1.15, immediate })
+    lenis.scrollTo(element, { duration: 1.15 })
     return
   }
 
   element.scrollIntoView({
-    behavior: prefersReducedMotion() || immediate ? 'auto' : 'smooth',
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     block: 'start',
   })
 }
@@ -87,14 +87,7 @@ function handleAnchorClick(event) {
     target.focus({ preventScroll: true })
   }
 
-  if (lenis) {
-    lenis.scrollTo(target, { duration: 1.15 })
-  } else {
-    target.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'start',
-    })
-  }
+  scrollToSection(target)
 
   if (window.location.hash !== url.hash) {
     try {
@@ -135,10 +128,8 @@ function handlePopState() {
  * visitor prefers reduced motion, in which case nothing is created).
  */
 export function initSmoothScroll() {
-  if (initialized || typeof window === 'undefined') return null
+  if (initialized || typeof window === 'undefined' || prefersReducedMotion()) return null
   initialized = true
-
-  if (prefersReducedMotion()) return null
 
   lenis = new Lenis({
     lerp: 0.09,

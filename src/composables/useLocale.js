@@ -1,7 +1,7 @@
 import { nextTick, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LOCALE_STORAGE_KEY } from '@/i18n'
-import { ScrollTrigger } from '../motion/gsap'
+import { ScrollTrigger } from '@/motion/gsap'
 
 const OG_LOCALES = { fr: 'fr_FR', en: 'en_US' }
 

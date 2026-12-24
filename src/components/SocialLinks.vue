@@ -8,7 +8,7 @@ import { useI18n } from 'vue-i18n'
 import { Mail } from '@lucide/vue'
 
 import BrandIcon from './BrandIcon.vue'
-import { contactDetails, socials } from '@/data/socials'
+import { buildWhatsappUrl, contactDetails, socials } from '@/data/socials'
 
 const props = defineProps({
   /** Also show the email icon (used in the footer). */
@@ -21,10 +21,16 @@ const props = defineProps({
 const { t } = useI18n()
 
 const items = computed(() => {
-  if (!props.includeEmail) return socials
+  const localizedSocials = socials.map((social) =>
+    social.id === 'whatsapp'
+      ? { ...social, href: buildWhatsappUrl(t('contact.whatsappMessage')) }
+      : social,
+  )
+
+  if (!props.includeEmail) return localizedSocials
 
   return [
-    ...socials,
+    ...localizedSocials,
     {
       id: 'email',
       href: `mailto:${contactDetails.email}`,

@@ -51,7 +51,18 @@ const props = defineProps({
 const root = ref(null)
 
 // Split on whitespace but keep the exact words (including punctuation).
-const words = computed(() => props.text.split(/\s+/).filter(Boolean))
+// Include the full text in each key: when the locale changes, words that happen
+// to be identical at the same index (e.g. "stacks" in FR and EN) must still be
+// recreated so GSAP never stacks a new transform on a reused node.
+const words = computed(() =>
+  props.text
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word, index) => ({
+      text: word,
+      key: `${props.text}|${index}|${word}`,
+    })),
+)
 
 let ctx = null
 
@@ -115,8 +126,8 @@ onBeforeUnmount(revert)
 
 <template>
   <component :is="tag" ref="root" class="split-text">
-    <template v-for="(word, index) in words" :key="`${index}-${word}`">
-      <span class="split-text__word"><span class="split-text__inner">{{ word }}</span></span>{{ ' ' }}
+    <template v-for="word in words" :key="word.key">
+      <span class="split-text__word"><span class="split-text__inner">{{ word.text }}</span></span>{{ ' ' }}
     </template>
   </component>
 </template>

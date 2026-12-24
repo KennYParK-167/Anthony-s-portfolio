@@ -2,17 +2,12 @@
 /**
  * Contact — direct contact channels + message form.
  *
- * ── Form delivery (Formspree) ────────────────────────────────────────────────
- * The form posts JSON to the endpoint stored in VITE_FORMSPREE_ENDPOINT.
- * 1. Create a free form at https://formspree.io
- * 2. Copy `.env.example` to `.env` and paste your endpoint:
- *      VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxxxxx
- * 3. Add the same variable in Cloudflare → Workers & Pages → your Worker →
- *    Settings → Build → Build variables and secrets, then redeploy (Workers
- *    Builds runs the build in CI). Vite inlines the value at build time.
- * Without an endpoint, submissions show a clear "form not connected" notice
- * with a direct mailto link — nothing is silently lost or faked.
- * Full guide: README.md → "Contact form".
+ * ── Form delivery ────────────────────────────────────────────────────────────
+ * If VITE_FORMSPREE_ENDPOINT is set, the form posts JSON to that endpoint
+ * (https://formspree.io/f/xxxxxxxx — see .env.example).
+ * Otherwise it opens the visitor's mail app with a complete pre-filled email
+ * addressed to contactDetails.email, so the form works with no backend.
+ * The WhatsApp action also pre-fills the chat with the typed message.
  */
 import { computed, nextTick, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -30,7 +25,7 @@ import { siGithub, siInstagram, siWhatsapp } from 'simple-icons'
 
 import BrandIcon from './BrandIcon.vue'
 import SectionHeading from './SectionHeading.vue'
-import { contactDetails } from '@/data/socials'
+import { buildWhatsappUrl, contactDetails } from '@/data/socials'
 import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
@@ -87,7 +82,7 @@ useGsap(root, ({ gsap, root }) => {
 })
 
 /* ── Direct contact channels (data lives in src/data/socials.js) ───────────── */
-const channels = [
+const channels = computed(() => [
   {
     id: 'email',
     href: `mailto:${contactDetails.email}`,
@@ -97,7 +92,7 @@ const channels = [
   },
   {
     id: 'whatsapp',
-    href: contactDetails.whatsappUrl,
+    href: buildWhatsappUrl(t('contact.whatsappMessage')),
     value: contactDetails.phoneDisplay,
     brand: siWhatsapp,
     external: true,
@@ -116,10 +111,34 @@ const channels = [
     brand: siGithub,
     external: true,
   },
-]
+])
 
 /* ── Contact form state & validation ───────────────────────────────────────── */
-const formEndpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim()
+const NAME_MAX = 80
+const EMAIL_MAX = 254
+const MESSAGE_MIN = 10
+const MESSAGE_MAX = 3000
+const MAX_LINKS = 3
+const MIN_FILL_MS = 2000
+const SUBMIT_COOLDOWN_MS = 30_000
+const LAST_SUBMIT_KEY = 'anthony-contact-last-submit'
+
+/** Only accept HTTPS endpoints without embedded credentials. */
+function resolveFormEndpoint(raw) {
+  if (!raw) return ''
+  try {
+    const url = new URL(raw)
+    if (url.protocol !== 'https:' || url.username || url.password) return ''
+    return url.href
+  } catch {
+    return ''
+  }
+}
+
+const formEndpoint = resolveFormEndpoint((import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim())
+
+// Timestamp set when the component mounts; used to reject instant bot submits.
+const mountedAt = Date.now()
 
 const form = reactive({
   name: '',
@@ -128,18 +147,20 @@ const form = reactive({
   company: '', // honeypot — must stay empty
 })
 
+// Each field stores the i18n key of its current error, or '' when valid.
 const errors = reactive({
-  name: false,
-  email: false,
-  message: false,
+  name: '',
+  email: '',
+  message: '',
 })
 
-// 'idle' | 'sending' | 'success' | 'error' | 'unconfigured'
+// 'idle' | 'sending' | 'success' | 'error' | 'mailto' | 'rate-limited'
 const status = ref('idle')
 
 const formEl = ref(null)
 const nameInput = ref(null)
 const successPanel = ref(null)
+const mailtoHref = ref('')
 
 // The form and the success panel are swapped with a <Transition mode="out-in">,
 // so focus is moved in @after-enter (the target element only exists by then).
@@ -154,37 +175,128 @@ function handleStateEntered() {
   }
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/
+const NAME_PATTERN = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u
+const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g
+const LINK_PATTERN = /(?:https?:\/\/|www\.)\S+/gi
 
-function validateField(field) {
-  const value = form[field].trim()
+/** Strip control characters and collapse whitespace on single-line inputs. */
+function cleanSingleLine(value) {
+  return value
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(CONTROL_CHARS, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
 
-  if (field === 'name') errors.name = value.length < 2
-  else if (field === 'email') errors.email = !EMAIL_PATTERN.test(value)
-  else if (field === 'message') errors.message = value.length < 10
+/** Normalise line endings, drop control characters and cap blank lines. */
+function cleanMessage(value) {
+  return value
+    .replace(/\r\n?/g, '\n')
+    .replace(CONTROL_CHARS, '')
+    .replace(/\t/g, '  ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+function sanitizedValues() {
+  return {
+    name: cleanSingleLine(form.name),
+    email: cleanSingleLine(form.email),
+    message: cleanMessage(form.message),
+  }
+}
+
+function validateField(field, values = sanitizedValues()) {
+  const value = values[field]
+
+  if (field === 'name') {
+    errors.name =
+      value.length < 2 || value.length > NAME_MAX || !NAME_PATTERN.test(value)
+        ? 'contact.form.errors.name'
+        : ''
+  } else if (field === 'email') {
+    errors.email =
+      value.length > EMAIL_MAX || value.includes('..') || !EMAIL_PATTERN.test(value)
+        ? 'contact.form.errors.email'
+        : ''
+  } else if (field === 'message') {
+    if (value.length < MESSAGE_MIN) errors.message = 'contact.form.errors.message'
+    else if (value.length > MESSAGE_MAX) errors.message = 'contact.form.errors.messageTooLong'
+    else if ((value.match(LINK_PATTERN)?.length ?? 0) > MAX_LINKS) {
+      errors.message = 'contact.form.errors.messageLinks'
+    } else errors.message = ''
+  }
 
   return !errors[field]
 }
 
 function clearError(field) {
-  errors[field] = false
+  errors[field] = ''
 }
 
 /** Announce form state changes to screen readers through a persistent live region. */
 const announcement = computed(() => {
   if (status.value === 'success') return `${t('contact.form.successTitle')} ${t('contact.form.success')}`
   if (status.value === 'error') return `${t('contact.form.errorTitle')}. ${t('contact.form.error')}`
-  if (status.value === 'unconfigured') {
-    return `${t('contact.form.unconfiguredTitle')}. ${t('contact.form.unconfigured')}`
+  if (status.value === 'mailto') {
+    return `${t('contact.form.mailtoTitle')}. ${t('contact.form.mailto')}`
+  }
+  if (status.value === 'rate-limited') {
+    return `${t('contact.form.rateLimitedTitle')}. ${t('contact.form.rateLimited')}`
   }
   return ''
 })
 
+function buildMailtoUrl({ name, email, message }) {
+  const subject = t('contact.form.mailSubject', { name })
+  const body = t('contact.form.mailBody', { name, email, message })
+  return `mailto:${contactDetails.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+// WhatsApp action: reuse the typed fields when present, otherwise the generic
+// greeting so the visitor never has to start from an empty chat.
+const whatsappFormUrl = computed(() => {
+  const name = cleanSingleLine(form.name)
+  const email = cleanSingleLine(form.email)
+  const message = cleanMessage(form.message)
+
+  if (!message) return buildWhatsappUrl(t('contact.whatsappMessage'))
+
+  const signature = [name, email].filter(Boolean).join(' — ')
+  const intro = t('contact.form.whatsappBody', { message })
+  const body = signature ? `${intro}\n\n— ${signature}` : intro
+  return buildWhatsappUrl(body)
+})
+
+function readLastSubmit() {
+  try {
+    return Number(window.localStorage.getItem(LAST_SUBMIT_KEY)) || 0
+  } catch {
+    return 0
+  }
+}
+
+function rememberSubmit(timestamp) {
+  try {
+    window.localStorage.setItem(LAST_SUBMIT_KEY, String(timestamp))
+  } catch {
+    /* localStorage unavailable: cooldown is simply skipped */
+  }
+}
+
+function isRateLimited(now) {
+  const elapsed = now - readLastSubmit()
+  return elapsed >= 0 && elapsed < SUBMIT_COOLDOWN_MS
+}
+
 async function handleSubmit() {
   if (status.value === 'sending') return
 
+  const values = sanitizedValues()
+
   // Re-validate every field (no short-circuit, so all errors show at once).
-  const validity = ['name', 'email', 'message'].map(validateField)
+  const validity = ['name', 'email', 'message'].map((field) => validateField(field, values))
 
   if (validity.includes(false)) {
     await nextTick()
@@ -192,15 +304,29 @@ async function handleSubmit() {
     return
   }
 
-  // Honeypot filled → silently pretend success, never send.
-  if (form.company) {
+  // Reflect sanitised values in the fields before any action.
+  form.name = values.name
+  form.email = values.email
+  form.message = values.message
+
+  // Honeypot filled or form submitted instantly → silently pretend success.
+  if (form.company || Date.now() - mountedAt < MIN_FILL_MS) {
     status.value = 'success'
     return
   }
 
-  // No endpoint configured yet → explain clearly, keep the message in the fields.
+  const now = Date.now()
+  if (isRateLimited(now)) {
+    status.value = 'rate-limited'
+    return
+  }
+
+  // No Formspree endpoint → compose a pre-filled email in the visitor's mail app.
   if (!formEndpoint) {
-    status.value = 'unconfigured'
+    mailtoHref.value = buildMailtoUrl(values)
+    status.value = 'mailto'
+    rememberSubmit(now)
+    window.location.href = mailtoHref.value
     return
   }
 
@@ -213,20 +339,24 @@ async function handleSubmit() {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
       body: JSON.stringify({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        message: form.message.trim(),
+        name: values.name,
+        email: values.email,
+        message: values.message,
+        _subject: t('contact.form.mailSubject', { name: values.name }),
       }),
     })
 
     if (!response.ok) throw new Error(`Formspree responded with ${response.status}`)
 
+    rememberSubmit(now)
     status.value = 'success'
     form.name = ''
     form.email = ''
     form.message = ''
-    errors.name = errors.email = errors.message = false
+    errors.name = errors.email = errors.message = ''
   } catch (error) {
     console.error('[contact] Message could not be sent:', error)
     status.value = 'error'
@@ -238,7 +368,8 @@ async function resetForm() {
   form.email = ''
   form.message = ''
   form.company = ''
-  errors.name = errors.email = errors.message = false
+  errors.name = errors.email = errors.message = ''
+  mailtoHref.value = ''
   focusNameAfterReset = true
   status.value = 'idle'
 }
@@ -324,15 +455,12 @@ async function resetForm() {
               v-else
               key="form"
               ref="formEl"
-              class="contact-form"
               novalidate
               :aria-busy="status === 'sending'"
               @submit.prevent="handleSubmit"
             >
-              <div class="contact-form__header">
-                <h3 class="contact-form__title">{{ t('contact.form.title') }}</h3>
-                <p class="contact-form__subtitle">{{ t('contact.form.subtitle') }}</p>
-              </div>
+              <h3 class="contact-form__title">{{ t('contact.form.title') }}</h3>
+              <p class="contact-form__subtitle">{{ t('contact.form.subtitle') }}</p>
 
               <div class="contact-form__fields">
                 <div class="contact-form__row">
@@ -351,6 +479,11 @@ async function resetForm() {
                       type="text"
                       name="name"
                       autocomplete="name"
+                      autocapitalize="words"
+                      spellcheck="false"
+                      required
+                      :minlength="2"
+                      :maxlength="NAME_MAX"
                       :placeholder="t('contact.form.namePlaceholder')"
                       :aria-invalid="errors.name ? 'true' : undefined"
                       :aria-describedby="errors.name ? 'contact-name-error' : undefined"
@@ -358,7 +491,7 @@ async function resetForm() {
                     />
                     <p v-if="errors.name" id="contact-name-error" class="form-error">
                       <AlertCircle aria-hidden="true" />
-                      <span>{{ t('contact.form.errors.name') }}</span>
+                      <span>{{ t(errors.name) }}</span>
                     </p>
                   </div>
 
@@ -377,6 +510,10 @@ async function resetForm() {
                       name="email"
                       inputmode="email"
                       autocomplete="email"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      required
+                      :maxlength="EMAIL_MAX"
                       :placeholder="t('contact.form.emailPlaceholder')"
                       :aria-invalid="errors.email ? 'true' : undefined"
                       :aria-describedby="errors.email ? 'contact-email-error' : undefined"
@@ -384,7 +521,7 @@ async function resetForm() {
                     />
                     <p v-if="errors.email" id="contact-email-error" class="form-error">
                       <AlertCircle aria-hidden="true" />
-                      <span>{{ t('contact.form.errors.email') }}</span>
+                      <span>{{ t(errors.email) }}</span>
                     </p>
                   </div>
                 </div>
@@ -402,6 +539,9 @@ async function resetForm() {
                     class="form-control"
                     name="message"
                     rows="6"
+                    required
+                    :minlength="MESSAGE_MIN"
+                    :maxlength="MESSAGE_MAX"
                     :placeholder="t('contact.form.messagePlaceholder')"
                     :aria-invalid="errors.message ? 'true' : undefined"
                     :aria-describedby="errors.message ? 'contact-message-error' : undefined"
@@ -409,7 +549,7 @@ async function resetForm() {
                   ></textarea>
                   <p v-if="errors.message" id="contact-message-error" class="form-error">
                     <AlertCircle aria-hidden="true" />
-                    <span>{{ t('contact.form.errors.message') }}</span>
+                    <span>{{ t(errors.message) }}</span>
                   </p>
                 </div>
               </div>
@@ -436,30 +576,51 @@ async function resetForm() {
                 </span>
               </p>
 
-              <p v-else-if="status === 'unconfigured'" class="form-alert form-alert--info">
+              <p v-else-if="status === 'mailto'" class="form-alert form-alert--info">
                 <Info :size="18" :stroke-width="1.9" aria-hidden="true" />
                 <span>
-                  <strong>{{ t('contact.form.unconfiguredTitle') }}.</strong>
-                  {{ t('contact.form.unconfigured') }}
-                  <a class="form-alert__link" :href="`mailto:${contactDetails.email}`">{{ contactDetails.email }}</a>
+                  <strong>{{ t('contact.form.mailtoTitle') }}.</strong>
+                  {{ t('contact.form.mailto') }}
+                  <a class="form-alert__link" :href="mailtoHref">{{ t('contact.form.openMailApp') }}</a>
                 </span>
               </p>
 
-              <button
-                type="submit"
-                class="btn btn--primary btn--block contact-form__submit"
-                :disabled="status === 'sending'"
-              >
-                <LoaderCircle
-                  v-if="status === 'sending'"
-                  class="contact-form__spinner"
-                  :size="18"
-                  :stroke-width="2"
-                  aria-hidden="true"
-                />
-                <Send v-else :size="17" :stroke-width="1.9" aria-hidden="true" />
-                {{ status === 'sending' ? t('contact.form.sending') : t('contact.form.submit') }}
-              </button>
+              <p v-else-if="status === 'rate-limited'" class="form-alert form-alert--info">
+                <Info :size="18" :stroke-width="1.9" aria-hidden="true" />
+                <span>
+                  <strong>{{ t('contact.form.rateLimitedTitle') }}.</strong>
+                  {{ t('contact.form.rateLimited') }}
+                </span>
+              </p>
+
+              <div class="contact-form__actions">
+                <button
+                  type="submit"
+                  class="btn btn--primary btn--block"
+                  :disabled="status === 'sending'"
+                >
+                  <LoaderCircle
+                    v-if="status === 'sending'"
+                    class="contact-form__spinner"
+                    :size="18"
+                    :stroke-width="2"
+                    aria-hidden="true"
+                  />
+                  <Send v-else :size="17" :stroke-width="1.9" aria-hidden="true" />
+                  {{ status === 'sending' ? t('contact.form.sending') : t('contact.form.submit') }}
+                </button>
+
+                <a
+                  class="btn btn--secondary btn--block"
+                  :href="whatsappFormUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <BrandIcon :icon="siWhatsapp" :size="17" />
+                  {{ t('contact.form.whatsapp') }}
+                  <span class="sr-only"> - {{ t('a11y.newTab') }}</span>
+                </a>
+              </div>
             </form>
           </Transition>
         </div>
@@ -634,7 +795,10 @@ async function resetForm() {
   }
 }
 
-.contact-form__submit {
+.contact-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-top: 1.5rem;
 }
 

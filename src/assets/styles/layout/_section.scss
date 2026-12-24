@@ -1,5 +1,3 @@
-@use '../abstracts' as *;
-
 // Vertical rhythm shared by every section (80px mobile → 144px desktop).
 // Sections with [data-tone='ink'] pick up the ink palette from the theme tokens.
 .section {

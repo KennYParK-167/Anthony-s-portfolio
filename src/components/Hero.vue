@@ -162,9 +162,9 @@ const PALETTES = {
   },
 }
 
-const mixChannel = (from, to, t) => Math.round(from + (to - from) * t)
-const mixColor = (from, to, t) =>
-  `rgb(${mixChannel(from[0], to[0], t)}, ${mixChannel(from[1], to[1], t)}, ${mixChannel(from[2], to[2], t)})`
+const mixChannel = (from, to, ratio) => Math.round(from + (to - from) * ratio)
+const mixColor = (from, to, ratio) =>
+  `rgb(${mixChannel(from[0], to[0], ratio)}, ${mixChannel(from[1], to[1], ratio)}, ${mixChannel(from[2], to[2], ratio)})`
 
 useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   const greeting = root.querySelector('.hero__greeting')
@@ -352,7 +352,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     introTimeline = null
     heroIntroTimeline = null
     releaseIntroLock()
-    window.removeEventListener('keydown', handleIntroKeydown)
   }
 
   /* ── Pinned zoom into the final "o" ───────────────────────────────────── */
@@ -589,7 +588,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
             </div>
 
             <div class="site-intro__third-stage">
-              <div class="site-intro__third-row site-intro__third-row--1" data-intro-third-row>
+              <div class="site-intro__third-row" data-intro-third-row>
                 <div class="site-intro__third-track">
                   <span class="site-intro__third-seq">
                     WEB DESIGN <i>-</i> UI/UX <i>-</i> FRONT-END <i>-</i>
@@ -753,7 +752,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
                     v-for="ch in word.chars"
                     :key="ch.key"
                     class="hero__char"
-                    :class="{ 'hero__char--o': ch.isTarget }"
                     :data-hero-o="ch.isTarget ? '' : undefined"
                     >{{ ch.char }}</span
                   >
@@ -816,7 +814,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
           </div>
 
           <a class="hero__scroll" href="#about">
-            <span class="hero__scroll-label">{{ t('hero.scroll') }}</span>
+            <span>{{ t('hero.scroll') }}</span>
             <span class="hero__scroll-line" aria-hidden="true"></span>
             <ArrowDown class="hero__scroll-icon" :size="16" :stroke-width="2" aria-hidden="true" />
           </a>

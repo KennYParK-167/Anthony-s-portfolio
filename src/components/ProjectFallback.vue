@@ -42,8 +42,6 @@ defineProps({
 </template>
 
 <style scoped lang="scss">
-@use '../assets/styles/abstracts' as *;
-
 .project-fallback {
   display: flex;
   flex-direction: column;

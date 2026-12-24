@@ -19,7 +19,7 @@ const label = computed(() => (isDark.value ? t('theme.toLight') : t('theme.toDar
 <template>
   <button
     type="button"
-    class="icon-button theme-toggle"
+    class="icon-button"
     :aria-label="label"
     :title="label"
     @click="toggleTheme"

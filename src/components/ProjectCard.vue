@@ -102,9 +102,7 @@ watch(
 
     <!-- Text content -->
     <div class="project-card__body">
-      <div class="project-card__heading">
-        <h3 class="project-card__title">{{ title }}</h3>
-      </div>
+      <h3 class="project-card__title">{{ title }}</h3>
 
       <p class="project-card__description">{{ description }}</p>
 

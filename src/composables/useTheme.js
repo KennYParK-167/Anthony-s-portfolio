@@ -2,7 +2,7 @@ import { ref } from 'vue'
 
 // Keep these keys in sync with the inline bootstrap script in index.html.
 const THEME_STORAGE_KEY = 'anthony-theme'
-const THEME_COLORS = { light: '#f2efe7', dark: '#0b0b0a' }
+const THEME_COLORS = { light: '#f2efe7', dark: '#131313' }
 
 const isBrowser = typeof window !== 'undefined'
 
