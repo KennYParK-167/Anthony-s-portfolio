@@ -7,7 +7,6 @@
  * (https://formspree.io/f/xxxxxxxx — see .env.example).
  * Otherwise it opens the visitor's mail app with a complete pre-filled email
  * addressed to contactDetails.email, so the form works with no backend.
- * The WhatsApp action also pre-fills the chat with the typed message.
  */
 import { computed, nextTick, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -253,21 +252,6 @@ function buildMailtoUrl({ name, email, message }) {
   const body = t('contact.form.mailBody', { name, email, message })
   return `mailto:${contactDetails.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
-
-// WhatsApp action: reuse the typed fields when present, otherwise the generic
-// greeting so the visitor never has to start from an empty chat.
-const whatsappFormUrl = computed(() => {
-  const name = cleanSingleLine(form.name)
-  const email = cleanSingleLine(form.email)
-  const message = cleanMessage(form.message)
-
-  if (!message) return buildWhatsappUrl(t('contact.whatsappMessage'))
-
-  const signature = [name, email].filter(Boolean).join(' — ')
-  const intro = t('contact.form.whatsappBody', { message })
-  const body = signature ? `${intro}\n\n— ${signature}` : intro
-  return buildWhatsappUrl(body)
-})
 
 function readLastSubmit() {
   try {
@@ -593,34 +577,21 @@ async function resetForm() {
                 </span>
               </p>
 
-              <div class="contact-form__actions">
-                <button
-                  type="submit"
-                  class="btn btn--primary btn--block"
-                  :disabled="status === 'sending'"
-                >
-                  <LoaderCircle
-                    v-if="status === 'sending'"
-                    class="contact-form__spinner"
-                    :size="18"
-                    :stroke-width="2"
-                    aria-hidden="true"
-                  />
-                  <Send v-else :size="17" :stroke-width="1.9" aria-hidden="true" />
-                  {{ status === 'sending' ? t('contact.form.sending') : t('contact.form.submit') }}
-                </button>
-
-                <a
-                  class="btn btn--secondary btn--block"
-                  :href="whatsappFormUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <BrandIcon :icon="siWhatsapp" :size="17" />
-                  {{ t('contact.form.whatsapp') }}
-                  <span class="sr-only"> - {{ t('a11y.newTab') }}</span>
-                </a>
-              </div>
+              <button
+                type="submit"
+                class="btn btn--primary btn--block contact-form__submit"
+                :disabled="status === 'sending'"
+              >
+                <LoaderCircle
+                  v-if="status === 'sending'"
+                  class="contact-form__spinner"
+                  :size="18"
+                  :stroke-width="2"
+                  aria-hidden="true"
+                />
+                <Send v-else :size="17" :stroke-width="1.9" aria-hidden="true" />
+                {{ status === 'sending' ? t('contact.form.sending') : t('contact.form.submit') }}
+              </button>
             </form>
           </Transition>
         </div>
@@ -795,10 +766,7 @@ async function resetForm() {
   }
 }
 
-.contact-form__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.contact-form__submit {
   margin-top: 1.5rem;
 }
 

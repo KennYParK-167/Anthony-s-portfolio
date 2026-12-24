@@ -214,8 +214,6 @@
       "messagePlaceholder": "Bonjour Anthony, je souhaitais vous parler de…",
       "required": "obligatoire",
       "submit": "Envoyer le message",
-      "whatsapp": "Envoyer via WhatsApp",
-      "whatsappBody": "Bonjour Anthony,\n\n{message}",
       "sending": "Envoi en cours…",
       "successTitle": "Merci, c’est envoyé !",
       "success": "Votre message m’est bien parvenu. Je vous réponds dès que possible.",

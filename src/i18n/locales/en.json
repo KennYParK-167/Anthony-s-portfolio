@@ -214,8 +214,6 @@
       "messagePlaceholder": "Hi Anthony, I'd like to talk to you about…",
       "required": "required",
       "submit": "Send message",
-      "whatsapp": "Send via WhatsApp",
-      "whatsappBody": "Hello Anthony,\n\n{message}",
       "sending": "Sending…",
       "successTitle": "Thanks, it's sent!",
       "success": "Your message has reached me. I'll get back to you as soon as I can.",
