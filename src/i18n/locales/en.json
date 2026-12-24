@@ -122,7 +122,7 @@
   "skills": {
     "eyebrow": "Skills",
     "title": "The stacks and tools I use.",
-    "lead": "No complicated numbers: just the tools I use today to design and build.",
+    "lead": "Here are a few tools and stacks I use to design and build my projects.",
     "groups": {
       "development": {
         "title": "Development",
@@ -157,7 +157,7 @@
   "journey": {
     "eyebrow": "Journey",
     "title": "My journey, one step at a time.",
-    "lead": "The key milestones that brought me here, from my first lines of code to the projects I build today.",
+    "lead": "My journey so far, from my very first lines of code to where I am today.",
     "timelineLabel": "Journey timeline",
     "items": {
       "start": {

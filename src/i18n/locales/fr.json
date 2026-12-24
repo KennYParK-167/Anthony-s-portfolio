@@ -122,7 +122,7 @@
   "skills": {
     "eyebrow": "Compétences",
     "title": "Les stacks et les outils que j’utilise.",
-    "lead": "Pas de chiffres compliqués : voici simplement les outils que j’utilise aujourd’hui pour concevoir et développer.",
+    "lead": "Voici quelques outils et stacks que j’utilise pour concevoir et développer mes projets.",
     "groups": {
       "development": {
         "title": "Développement",
@@ -157,7 +157,7 @@
   "journey": {
     "eyebrow": "Parcours",
     "title": "Mon parcours, une étape à la fois.",
-    "lead": "Les grandes étapes qui m’ont mené jusqu’ici, des premières lignes de code à mes projets d’aujourd’hui.",
+    "lead": "Mes parcours de vie depuis mes premières lignes de code jusqu’à aujourd’hui.",
     "timelineLabel": "Frise chronologique du parcours",
     "items": {
       "start": {
@@ -205,7 +205,7 @@
     },
     "form": {
       "title": "Écrivez-moi un message",
-      "subtitle": "Les champs avec * sont obligatoires. Je vous réponds dès que possible.",
+      "subtitle": "Les champs avec * sont obligatoires. Je vous répondrais dès que possible.",
       "name": "Nom",
       "namePlaceholder": "Votre nom",
       "email": "E-mail",
