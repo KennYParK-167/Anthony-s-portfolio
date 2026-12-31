@@ -260,7 +260,6 @@ useGsap(root, ({ gsap, root }) => {
   >
     <div class="container">
       <SectionHeading
-        :eyebrow="t('projects.eyebrow')"
         :title="t('projects.title')"
         :lead="t('projects.lead')"
         title-id="projects-title"

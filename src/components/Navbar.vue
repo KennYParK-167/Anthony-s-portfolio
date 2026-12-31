@@ -4,7 +4,6 @@
  * - "Anthony S." wordmark
  * - anchor links + scroll-spy highlight
  * - FR/EN switcher and light/dark toggle
- * - a thin scroll-progress line animated with GSAP ScrollTrigger
  * - accessible burger menu below 1024px (Escape, backdrop click, scroll lock)
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -13,7 +12,6 @@ import { ArrowRight, Menu, X } from '@lucide/vue'
 
 import LangSwitch from './LangSwitch.vue'
 import ThemeToggle from './ThemeToggle.vue'
-import { useGsap } from '@/motion/useGsap'
 import { scrollToSection, startSmoothScroll, stopSmoothScroll } from '@/motion/smoothScroll'
 
 const { t } = useI18n()
@@ -29,7 +27,6 @@ const isScrolled = ref(false)
 const isMenuOpen = ref(false)
 const menuToggle = ref(null)
 const menuPanel = ref(null)
-const headerRef = ref(null)
 
 const headerClass = computed(() => ({
   'is-scrolled': isScrolled.value,
@@ -37,27 +34,6 @@ const headerClass = computed(() => ({
 }))
 
 const menuLabel = computed(() => (isMenuOpen.value ? t('nav.closeMenu') : t('nav.openMenu')))
-
-// Thin scroll-progress line at the bottom of the header.
-useGsap(headerRef, ({ gsap, root }) => {
-  const progress = root.querySelector('.site-header__progress')
-  if (!progress) return
-
-  gsap.fromTo(
-    progress,
-    { scaleX: 0 },
-    {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-      },
-    },
-  )
-})
 
 /* ── Scroll spy + header elevation ─────────────────────────────────────────── */
 let ticking = false
@@ -184,7 +160,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header ref="headerRef" class="site-header" :class="headerClass" data-tone="ink">
+  <header class="site-header" :class="headerClass" data-tone="ink">
     <nav class="navbar container" :aria-label="t('nav.label')">
       <!-- Wordmark -->
       <a href="#home" class="navbar__logo" :aria-label="t('nav.logoLabel')" @click="handleNavClick('home')">
@@ -226,9 +202,6 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </nav>
-
-    <!-- Scroll progress (decorative) -->
-    <span class="site-header__progress" aria-hidden="true"></span>
 
     <!-- Mobile menu backdrop -->
     <Transition name="backdrop">
@@ -291,18 +264,6 @@ onBeforeUnmount(() => {
     border-bottom-color: var(--color-border);
     box-shadow: var(--shadow-card);
   }
-}
-
-.site-header__progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background-color: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  pointer-events: none;
 }
 
 .navbar {

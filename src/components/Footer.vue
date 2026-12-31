@@ -193,8 +193,6 @@ useGsap(root, ({ gsap, root }) => {
   margin-top: clamp(2.25rem, 5vw, 4rem);
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .site-footer__socials {

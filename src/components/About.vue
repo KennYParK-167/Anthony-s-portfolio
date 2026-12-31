@@ -108,7 +108,6 @@ useGsap(root, ({ gsap, root }) => {
   <section id="about" ref="root" class="section about" aria-labelledby="about-title">
     <div class="container">
       <SectionHeading
-        :eyebrow="t('about.eyebrow')"
         :title="t('about.title')"
         title-id="about-title"
       />
@@ -187,7 +186,6 @@ useGsap(root, ({ gsap, root }) => {
 .about__facts-title {
   margin-bottom: 0.5rem;
   padding-bottom: 0.875rem;
-  border-bottom: 1px solid var(--color-border-strong);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: 0.75rem;

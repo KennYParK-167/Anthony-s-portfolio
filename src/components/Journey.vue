@@ -95,7 +95,6 @@ useGsap(root, ({ gsap, root }) => {
   >
     <div class="container">
       <SectionHeading
-        :eyebrow="t('journey.eyebrow')"
         :title="t('journey.title')"
         :lead="t('journey.lead')"
         title-id="journey-title"
@@ -161,14 +160,6 @@ useGsap(root, ({ gsap, root }) => {
 
   background-color: var(--color-bg);
   color: var(--color-text);
-
-  :deep(.section-heading__eyebrow) {
-    border-top-color: var(--color-border-strong);
-  }
-
-  :deep(.section-heading__label) {
-    color: var(--color-accent);
-  }
 }
 
 .journey__mark {

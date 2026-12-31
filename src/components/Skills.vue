@@ -166,7 +166,6 @@ useGsap(root, ({ gsap, root }) => {
   <section id="skills" ref="root" class="section skills" aria-labelledby="skills-title">
     <div class="container">
       <SectionHeading
-        :eyebrow="t('skills.eyebrow')"
         :title="t('skills.title')"
         :lead="t('skills.lead')"
         title-id="skills-title"
@@ -259,7 +258,6 @@ useGsap(root, ({ gsap, root }) => {
 .skill-group {
   min-width: 0;
   padding-top: clamp(0.875rem, 1.4vw, 1.25rem);
-  border-top: 1px solid var(--color-border-strong);
   background-color: transparent;
 
   @include respond(md) {

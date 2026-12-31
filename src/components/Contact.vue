@@ -363,7 +363,6 @@ async function resetForm() {
   <section id="contact" ref="root" class="section contact" aria-labelledby="contact-title">
     <div class="container">
       <SectionHeading
-        :eyebrow="t('contact.eyebrow')"
         :title="t('contact.title')"
         :lead="t('contact.lead')"
         title-id="contact-title"
@@ -644,7 +643,6 @@ async function resetForm() {
 }
 
 .channels {
-  border-top: 1px solid var(--color-border-strong);
   // Rows start offset horizontally before sliding in; keep that offset from
   // widening the page on browsers where root `overflow-x: clip` is unsupported.
   overflow-x: hidden;
