@@ -190,9 +190,9 @@ useGsap(root, ({ gsap, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem 1.5rem;
-  margin-top: clamp(2.25rem, 5vw, 4rem);
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
+  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
 }
 
 .site-footer__socials {
@@ -217,7 +217,7 @@ useGsap(root, ({ gsap, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding-top: 1.5rem;
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 .site-footer__legal {

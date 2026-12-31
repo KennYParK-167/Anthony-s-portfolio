@@ -217,28 +217,22 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     const panels = introRoot.querySelectorAll('.site-intro__panel')
     const veilTop = introRoot.querySelector('.site-intro__veil-half--top')
     const veilBottom = introRoot.querySelector('.site-intro__veil-half--bottom')
-    const veilEdge = introRoot.querySelector('.site-intro__veil-edge')
     const content = introRoot.querySelector('.site-intro__content')
     const second = introRoot.querySelector('.site-intro__second')
     const secondItems = introRoot.querySelectorAll('[data-intro-second]')
     const showcaseChars = introRoot.querySelectorAll('.site-intro__showcase-char')
-    const secondRule = introRoot.querySelector('.site-intro__second-rule')
     const headItems = introRoot.querySelectorAll('[data-intro-head]')
     const nameLines = introRoot.querySelectorAll('.site-intro__name')
     const footItems = introRoot.querySelectorAll('[data-intro-foot]')
-    const bar = introRoot.querySelector('.site-intro__bar')
 
     gsap.set(panels, { yPercent: 0 })
     gsap.set([veilTop, veilBottom], { yPercent: 0 })
-    if (veilEdge) gsap.set(veilEdge, { scaleX: 0, transformOrigin: 'left center' })
     gsap.set(headItems, { opacity: 0, y: -16 })
     gsap.set(nameLines, { yPercent: 130, rotate: 2.5 })
     gsap.set(footItems, { opacity: 0, y: 12 })
-    if (bar) gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' })
 
     gsap.set(secondItems, { opacity: 0, y: 14 })
     gsap.set(showcaseChars, { yPercent: 120 })
-    if (secondRule) gsap.set(secondRule, { scaleX: 0, transformOrigin: 'left center' })
 
     gsap.set(thirdStrips, { yPercent: 0 })
     gsap.set(thirdHeadItems, { opacity: 0, y: -14 })
@@ -269,15 +263,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     })
     introTimeline = revealTimeline
 
-    // 1. Scene one: name, role and progress line settle in.
+    // 1. Scene one: name and role settle in.
     revealTimeline
       .to(headItems, { opacity: 1, y: 0, duration: 0.65, stagger: 0.06 }, 0.05)
       .to(nameLines, { yPercent: 0, rotate: 0, duration: 0.85, stagger: 0.08 }, 0.1)
       .to(footItems, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06 }, 0.26)
-
-    if (bar) {
-      revealTimeline.to(bar, { scaleX: 1, duration: 0.85, ease: 'power2.inOut' }, 0.05)
-    }
 
     // 2. Scene one lifts away; three vertical panels sweep up to reveal scene two.
     revealTimeline
@@ -289,10 +279,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
       )
 
     // 3. Scene two: "PORTFOLIO V2" rises letter by letter on the inverted veil.
-    if (secondRule) {
-      revealTimeline.to(secondRule, { scaleX: 1, duration: 0.7 }, 1.62)
-    }
-
     revealTimeline
       .to(showcaseChars, { yPercent: 0, duration: 0.78, stagger: 0.022 }, 1.66)
       .to(secondItems, { opacity: 1, y: 0, duration: 0.52, stagger: 0.05 }, 1.86)
@@ -300,9 +286,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     // 4. Scene two exits, then the veil splits horizontally into scene three.
     revealTimeline
       .to(second, { y: -36, opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.15)
-      .to(veilEdge, { scaleX: 1, duration: 0.28, ease: 'power2.out' }, 3.32)
-
-    revealTimeline
       .to(veilTop, { yPercent: -100, duration: 0.82, ease: 'expo.inOut' }, 3.42)
       .to(veilBottom, { yPercent: 100, duration: 0.82, ease: 'expo.inOut' }, 3.48)
 
@@ -632,9 +615,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
       </div>
 
       <div class="site-intro__veil">
-        <span class="site-intro__veil-half site-intro__veil-half--top">
-          <span class="site-intro__veil-edge" aria-hidden="true"></span>
-        </span>
+        <span class="site-intro__veil-half site-intro__veil-half--top"></span>
         <span class="site-intro__veil-half site-intro__veil-half--bottom"></span>
 
         <div class="site-intro__second">
@@ -647,7 +628,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
             </div>
 
             <div class="site-intro__second-stage">
-              <span class="site-intro__second-rule" aria-hidden="true"></span>
               <span class="site-intro__showcase-mask">
                 <span class="site-intro__showcase">
                   <template v-for="ch in introShowcaseChars" :key="ch.key">
@@ -708,9 +688,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
           <div class="site-intro__foot">
             <span class="site-intro__meta" data-intro-foot>{{ t('hero.location') }}</span>
-            <span class="site-intro__track" data-intro-foot aria-hidden="true">
-              <span class="site-intro__bar"></span>
-            </span>
             <span class="site-intro__tagline" data-intro-foot>{{ t('hero.tagline') }}</span>
           </div>
         </div>
@@ -808,14 +785,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
               <span>{{ t('hero.location') }}</span>
             </p>
 
-            <span class="hero__meta-divider" aria-hidden="true"></span>
-
             <SocialLinks />
           </div>
 
           <a class="hero__scroll" href="#about">
             <span>{{ t('hero.scroll') }}</span>
-            <span class="hero__scroll-line" aria-hidden="true"></span>
             <ArrowDown class="hero__scroll-icon" :size="16" :stroke-width="2" aria-hidden="true" />
           </a>
         </div>
@@ -979,13 +953,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   letter-spacing: 0.18em;
   line-height: 1.4;
   text-transform: uppercase;
-
-  &::before {
-    content: '';
-    width: 1.75rem;
-    height: 2px;
-    background-color: currentColor;
-  }
 }
 
 .hero__title {
@@ -1034,12 +1001,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 .hero__lower {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(0.75rem, 2.4vh, 1.5rem);
-  gap: clamp(0.75rem, 2.4svh, 1.5rem);
+  gap: clamp(1rem, 2.8vh, 2rem);
+  gap: clamp(1rem, 2.8svh, 2rem);
   margin-top: auto;
-  padding-top: clamp(0.6rem, 2vh, 1.75rem);
-  padding-top: clamp(0.6rem, 2svh, 1.75rem);
-  border-top: 1px solid var(--color-border);
+  padding-top: clamp(1rem, 3vh, 2.5rem);
+  padding-top: clamp(1rem, 3svh, 2.5rem);
 
   @include respond(lg) {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1098,18 +1064,15 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  margin-top: clamp(0.6rem, 2vh, 2rem);
-  margin-top: clamp(0.6rem, 2svh, 2rem);
-  padding-top: clamp(0.6rem, 1.8vh, 1.25rem);
-  padding-top: clamp(0.6rem, 1.8svh, 1.25rem);
-  border-top: 1px solid var(--color-border);
+  margin-top: clamp(1rem, 2.8vh, 2.5rem);
+  margin-top: clamp(1rem, 2.8svh, 2.5rem);
 }
 
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
+  gap: 0.75rem 1.25rem;
 }
 
 .hero__location {
@@ -1125,12 +1088,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     flex: none;
     color: var(--color-accent);
   }
-}
-
-.hero__meta-divider {
-  width: 1px;
-  height: 1.5rem;
-  background-color: var(--color-border-strong);
 }
 
 .hero__scroll {
@@ -1156,12 +1113,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   @include respond-below(md) {
     display: none;
   }
-}
-
-.hero__scroll-line {
-  width: clamp(1.75rem, 5vw, 4rem);
-  height: 1px;
-  background-color: var(--color-border-strong);
 }
 
 .hero__scroll-icon {
@@ -1209,8 +1160,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__lower {
-    gap: 0.5rem;
-    padding-top: 0.4rem;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
   }
 
   .hero__intro {
@@ -1232,16 +1183,11 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   .hero__meta-row {
     gap: 0.5rem 1rem;
-    margin-top: 0.4rem;
-    padding-top: 0.5rem;
+    margin-top: 0.75rem;
   }
 
   .hero__meta {
-    gap: 0.5rem 0.625rem;
-  }
-
-  .hero__meta-divider {
-    height: 1.25rem;
+    gap: 0.5rem 0.75rem;
   }
 
   .hero__location {
@@ -1400,17 +1346,12 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 
   .hero__meta-row {
-    margin-top: 0.3rem;
-    padding-top: 0.35rem;
-    gap: 0.375rem 1rem;
+    margin-top: 0.75rem;
+    gap: 0.5rem 1rem;
   }
 
   .hero__meta {
-    gap: 0.375rem 0.625rem;
-  }
-
-  .hero__meta-divider {
-    height: 1.125rem;
+    gap: 0.5rem 0.75rem;
   }
 
   .hero__location {
@@ -1483,16 +1424,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   margin-right: -1px;
   background-color: var(--third-bg);
   will-change: transform;
-
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background-color: var(--third-edge);
-  }
 }
 
 .site-intro__third-inner {
@@ -1520,7 +1451,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   gap: 1rem;
   padding-bottom: clamp(0.75rem, 2vh, 1.25rem);
   padding-bottom: clamp(0.75rem, 2svh, 1.25rem);
-  border-bottom: 1px solid var(--third-line);
 }
 
 .site-intro__third-brand {
@@ -1670,9 +1600,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding-top: clamp(0.75rem, 2vh, 1.25rem);
-  padding-top: clamp(0.75rem, 2svh, 1.25rem);
-  border-top: 1px solid var(--third-line);
+  padding-top: clamp(1rem, 2.4vh, 1.5rem);
+  padding-top: clamp(1rem, 2.4svh, 1.5rem);
 }
 
 .site-intro__third-role {
@@ -1764,16 +1693,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 }
 
-.site-intro__veil-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background-color: var(--veil-accent);
-  will-change: transform;
-}
-
 .site-intro__second {
   position: relative;
   z-index: 1;
@@ -1800,7 +1719,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   gap: 1rem;
   padding-bottom: clamp(0.75rem, 2vh, 1.25rem);
   padding-bottom: clamp(0.75rem, 2svh, 1.25rem);
-  border-bottom: 1px solid var(--veil-border);
 }
 
 .site-intro__second-brand {
@@ -1843,14 +1761,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   padding-bottom: clamp(1rem, 4vh, 2.5rem);
   padding-top: clamp(1rem, 4svh, 2.5rem);
   padding-bottom: clamp(1rem, 4svh, 2.5rem);
-}
-
-.site-intro__second-rule {
-  display: block;
-  width: 100%;
-  height: 1px;
-  background-color: var(--veil-accent);
-  will-change: transform;
 }
 
 .site-intro__showcase-mask {
@@ -1896,9 +1806,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  padding-top: clamp(0.75rem, 2vh, 1.25rem);
-  padding-top: clamp(0.75rem, 2svh, 1.25rem);
-  border-top: 1px solid var(--veil-border);
+  padding-top: clamp(1rem, 2.4vh, 1.5rem);
+  padding-top: clamp(1rem, 2.4svh, 1.5rem);
 }
 
 .site-intro__second-role {
@@ -1939,17 +1848,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   background-color: var(--color-bg);
   will-change: transform;
 
-  // Thin accent edge riding with the curtain.
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background-color: var(--color-accent);
-  }
-
   &--1 {
     left: 0;
   }
@@ -1988,7 +1886,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   gap: 1rem;
   padding-bottom: clamp(0.75rem, 2vh, 1.25rem);
   padding-bottom: clamp(0.75rem, 2svh, 1.25rem);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .site-intro__brand {
@@ -2060,17 +1957,12 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 }
 
 .site-intro__foot {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
   align-items: center;
-  gap: 0.75rem 1.25rem;
-  padding-top: clamp(0.75rem, 2vh, 1.25rem);
-  padding-top: clamp(0.75rem, 2svh, 1.25rem);
-  border-top: 1px solid var(--color-border);
-
-  @include respond(md) {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-top: clamp(1rem, 2.4vh, 1.5rem);
+  padding-top: clamp(1rem, 2.4svh, 1.5rem);
 }
 
 .site-intro__meta {
@@ -2081,24 +1973,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   line-height: 1.4;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.site-intro__track {
-  position: relative;
-  display: block;
-  height: 2px;
-  overflow: hidden;
-  background-color: var(--color-border);
-}
-
-.site-intro__bar {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background-color: var(--color-accent);
-  transform-origin: left center;
 }
 
 .site-intro__tagline {

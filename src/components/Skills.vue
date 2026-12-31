@@ -245,19 +245,18 @@ useGsap(root, ({ gsap, root }) => {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   column-gap: clamp(2rem, 4.5vw, 4.5rem);
-  row-gap: clamp(3.25rem, 11vw, 4.25rem);
+  row-gap: clamp(3.5rem, 11vw, 5rem);
   align-items: start;
 
   @include respond(md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: clamp(2.25rem, 4vw, 3.25rem);
+    row-gap: clamp(2.75rem, 5vw, 4rem);
   }
 }
 
 // ── Toolbox rows (editorial, no framed cards) ────────────────────────────────
 .skill-group {
   min-width: 0;
-  padding-top: clamp(0.875rem, 1.4vw, 1.25rem);
   background-color: transparent;
 
   @include respond(md) {

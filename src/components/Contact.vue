@@ -373,7 +373,6 @@ async function resetForm() {
         <div class="contact__info">
           <!-- Neutral message — intentionally NOT an "available for work" badge -->
           <p class="contact__notice">
-            <span class="contact__notice-rule" aria-hidden="true"></span>
             <span>{{ t('contact.availability') }}</span>
           </p>
 
@@ -610,22 +609,19 @@ async function resetForm() {
 .contact__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 5vw, 4rem);
+  row-gap: clamp(3rem, 6vw, 4.5rem);
 
   @include respond(lg) {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: start;
-    column-gap: clamp(3rem, 6vw, 6rem);
+    column-gap: clamp(3.5rem, 7vw, 7rem);
   }
 }
 
 // ── Left column: notice + channels ───────────────────────────────────────────
 .contact__notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
   max-width: 34ch;
-  margin: 0 0 clamp(1.5rem, 2.8vw, 2rem);
+  margin: 0 0 clamp(2rem, 3.5vw, 2.75rem);
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
@@ -634,15 +630,10 @@ async function resetForm() {
   letter-spacing: -0.025em;
 }
 
-.contact__notice-rule {
-  flex: none;
-  width: 1.75rem;
-  height: 2px;
-  margin-top: 0.6em;
-  background-color: var(--color-accent);
-}
-
 .channels {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.4vw, 1.5rem);
   // Rows start offset horizontally before sliding in; keep that offset from
   // widening the page on browsers where root `overflow-x: clip` is unsupported.
   overflow-x: hidden;
@@ -653,10 +644,9 @@ async function resetForm() {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.875rem;
+  gap: 1rem;
   min-height: 4.75rem;
-  padding: 0.875rem 0.25rem;
-  border-bottom: 1px solid var(--color-border);
+  padding: 0.5rem 0.25rem;
   color: var(--color-text);
   transition: color var(--transition-fast);
 

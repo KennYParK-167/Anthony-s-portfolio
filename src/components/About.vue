@@ -184,8 +184,7 @@ useGsap(root, ({ gsap, root }) => {
 }
 
 .about__facts-title {
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.875rem;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -198,6 +197,7 @@ useGsap(root, ({ gsap, root }) => {
 .facts {
   display: flex;
   flex-direction: column;
+  gap: clamp(1.125rem, 2.4vw, 1.75rem);
   // Rows start 34px to the right before scrolling in; keep that offset from
   // widening the page on browsers where root `overflow-x: clip` is unsupported.
   overflow-x: hidden;
@@ -208,14 +208,7 @@ useGsap(root, ({ gsap, root }) => {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 0.75rem;
-  padding-top: 1.125rem;
-  padding-bottom: 1.125rem;
-  border-bottom: 1px solid var(--color-border);
-
-  &:last-child {
-    border-bottom: 0;
-  }
+  gap: 0.875rem;
 }
 
 .fact__icon {

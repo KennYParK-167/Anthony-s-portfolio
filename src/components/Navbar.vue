@@ -250,18 +250,15 @@ onBeforeUnmount(() => {
   top: 0;
   z-index: $z-header;
   height: var(--header-height);
-  border-bottom: 1px solid transparent;
   background-color: var(--color-bg);
   color: var(--color-text);
   transition:
     background-color var(--transition-base),
-    border-color var(--transition-base),
     box-shadow var(--transition-base);
 
   // Stronger definition once the page is scrolled or the mobile menu is open.
   &.is-scrolled,
   &.is-menu-open {
-    border-bottom-color: var(--color-border);
     box-shadow: var(--shadow-card);
   }
 }
@@ -426,9 +423,8 @@ onBeforeUnmount(() => {
   max-height: calc(100vh - var(--header-height));
   max-height: calc(var(--app-vh, 100vh) - var(--header-height));
   max-height: calc(100dvh - var(--header-height));
-  padding: 0.5rem var(--gutter) 1.75rem;
+  padding: 0.75rem var(--gutter) 2rem;
   overflow-y: auto;
-  border-bottom: 1px solid var(--color-border);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-card-hover);
 
@@ -440,6 +436,7 @@ onBeforeUnmount(() => {
 .mobile-menu__list {
   display: flex;
   flex-direction: column;
+  gap: 0.375rem;
 }
 
 .mobile-menu__link {
@@ -447,8 +444,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 1rem;
   min-height: 3.75rem;
-  padding: 0.5rem 0.25rem;
-  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0.5rem;
   border-radius: 0;
   color: var(--color-text);
   font-family: var(--font-display);
