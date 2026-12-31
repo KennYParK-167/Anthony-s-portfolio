@@ -11,7 +11,6 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowUpRight, Award, BookOpenCheck, Code2, GraduationCap } from '@lucide/vue'
 
-import ArrowMark from './ArrowMark.vue'
 import SectionHeading from './SectionHeading.vue'
 import { useGsap } from '@/motion/useGsap'
 
@@ -100,10 +99,6 @@ useGsap(root, ({ gsap, root }) => {
         title-id="journey-title"
       />
 
-      <div class="journey__mark" aria-hidden="true">
-        <ArrowMark />
-      </div>
-
       <ol class="timeline" :aria-label="t('journey.timelineLabel')">
         <li
           v-for="(item, index) in timelineItems"
@@ -160,14 +155,6 @@ useGsap(root, ({ gsap, root }) => {
 
   background-color: var(--color-bg);
   color: var(--color-text);
-}
-
-.journey__mark {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: clamp(-2rem, -2vw, -1rem);
-  margin-bottom: 1.25rem;
-  color: var(--journey-accent);
 }
 
 .timeline {
