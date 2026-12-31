@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Anthony S. - Portfolio - Développeur & Designer UI/UX",
-    "description": "Anthony S., 20 ans, développeur web et designer UI/UX à Madagascar. Des projets simples, soignés et pensés pour être utiles.",
+    "description": "Anthony S., 20 ans, développeur web et designer UI/UX. Des projets simples, soignés et pensés pour être utiles.",
     "ogImageAlt": "Anthony S. - Portfolio - Développeur & Designer UI/UX"
   },
   "a11y": {
@@ -41,43 +41,38 @@
   },
   "hero": {
     "greeting": "Bonjour, je suis",
-    "scroll": "Défiler",
+    "scroll": "Défiler doucement",
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
     "role": "Développeur web & Designer UI/UX",
-    "tagline": "Je fait des sites et applications simples et fonctionnels.",
-    "location": "Madagascar",
+    "tagline": "Je fais des sites et applications simples mais fonctionnelles.",
     "ctaProjects": "Découvrir mes projets",
     "ctaContact": "Me contacter"
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Je crée simplement, mais utile au maximum.",
-    "bio": "J’ai 20 ans et je suis étudiant en L2 Génie logiciel. Je m’intéresse au développement web et au design UI/UX ; j’apprends en réalisant de vrais projets, avec un objectif simple : créer des outils fiables, clairs et utiles à tous.",
+    "title": "Le minimalisme et la fluidité, c'est la clé...",
+    "bio": "Je m'appelle RINDRANIRINA Anthony Stephano, j'ai 20 ans, je suis étudiant en génie logiciel et je suis là si vous voulez transformer vos rêves ou vos visions en un projet concret.",
     "factsLabel": "En bref",
     "facts": {
-      "location": {
-        "label": "Localisation",
-        "value": "Madagascar"
-      },
-      "age": {
-        "label": "Âge",
-        "value": "20 ans"
-      },
       "education": {
         "label": "Formation",
         "value": "Étudiant en L2 Génie logiciel"
       },
       "selfTaught": {
         "label": "Parcours",
-        "value": "Autodidacte et aime apprendre"
+        "value": "Autodidacte"
+      },
+      "strength": {
+        "label": "Point fort",
+        "value": "Apprend vite, curieux et persévérant"
       }
     }
   },
   "projects": {
     "eyebrow": "Projets",
-    "title": "Des idées transformées en projets concrets.",
-    "lead": "Voici une sélection de mes projets pour montrer mon évolution et ce que je peux faire.",
+    "title": "Mes idées transformées en projet.",
+    "lead": "Voici quelques-uns de mes projets pour montrer une partie de mon savoir-faire.",
     "count": "{count} projets",
     "indexLabel": "Index des projets",
     "scrollHint": "Défilez pour parcourir",
@@ -121,20 +116,20 @@
   },
   "skills": {
     "eyebrow": "Compétences",
-    "title": "Les stacks et les outils que j’utilise.",
-    "lead": "Voici quelques outils et stacks que j’utilise pour concevoir et développer mes projets.",
+    "title": "Les technos que j'utilise majoritairement.",
+    "lead": "Voici les technos que j'utilise majoritairement pour mes créations et le développement de projets.",
     "groups": {
       "development": {
         "title": "Développement",
-        "description": "Je crée des sites et des applications, de l’interface jusqu’à la partie technique."
+        "description": "Je crée des sites et des applications..."
       },
       "design": {
         "title": "Design",
-        "description": "Je conçois des interfaces claires, agréables et faciles à comprendre."
+        "description": "Je conçois des interfaces claires, agréables et faciles à comprendre..."
       },
       "collaboration": {
         "title": "Collaboration",
-        "description": "Je versionne mon code et je travaille proprement avec Git et Docker."
+        "description": "Je maîtrise les outils de collaboration pour le travail en équipe..."
       }
     },
     "items": {
@@ -156,8 +151,8 @@
   },
   "journey": {
     "eyebrow": "Parcours",
-    "title": "Mon parcours, une étape à la fois.",
-    "lead": "Mes parcours de vie depuis mes premières lignes de code jusqu’à aujourd’hui.",
+    "title": "Mon parcours et mes choix de vie.",
+    "lead": "Le reflet de ce que j'ai traversé dans ma vie jusqu'à aujourd'hui.",
     "timelineLabel": "Frise chronologique du parcours",
     "items": {
       "start": {
@@ -168,24 +163,24 @@
       "baccalaureate": {
         "status": "Obtenu",
         "title": "Baccalauréat",
-        "description": "J’ai obtenu mon BACC scientifique de série D, tout en continuant à apprendre le développement."
+        "description": "J'ai obtenu mon bac série D, tout en continuant à apprendre l'informatique (création de sites web et applications)."
       },
       "degree": {
         "status": "En cours",
-        "title": "Licence 2 (L2) en Génie logiciel",
-        "description": "Je suis aujourd’hui en deuxième année pour consolider mes bases et apprendre à travailler proprement."
+        "title": "Génie logiciel L2",
+        "description": "Je suis aujourd'hui encore en L2 pour approfondir mes connaissances et me donner encore plus de compétences."
       },
       "selfTaught": {
         "status": "En continu",
-        "title": "J’apprends aussi par moi-même",
-        "description": "Je réalise des projets concrets en développement web, mobile et design UI/UX pour progresser à mon rythme."
+        "title": "Autodidactie",
+        "description": "J'apprends de moi-même. J'adore apprendre, découvrir de nouvelles choses et explorer de nouveaux horizons. Je suis flexible sur tous les types de langages."
       }
     }
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Discutons de votre projet.",
-    "lead": "Une idée, une question ou simplement envie d’échanger ? Écrivez-moi : je lis chaque message avec attention et je vous réponds dès que possible.",
+    "lead": "Une idée, une question ou simplement envie d'échanger ? Écrivez-moi, je vous répondrai dès que possible.",
     "availability": "Ouvert aux échanges et aux collaborations futures",
     "whatsappMessage": "Bonjour Anthony, je vous contacte depuis votre portfolio. J’aimerais échanger avec vous.",
     "channelsLabel": "Coordonnées",
@@ -204,16 +199,16 @@
       }
     },
     "form": {
-      "title": "Écrivez-moi un message",
-      "subtitle": "Les champs avec * sont obligatoires. Je vous répondrais dès que possible.",
+      "title": "Envoyez-moi un email",
+      "subtitle": "Les champs avec * sont obligatoires. Je vous répondrai dès que possible.",
       "name": "Nom",
       "namePlaceholder": "Votre nom",
       "email": "E-mail",
-      "emailPlaceholder": "vous{'@'}exemple.com",
+      "emailPlaceholder": "vous{'@'}gmail.com",
       "message": "Message",
       "messagePlaceholder": "Bonjour Anthony, je souhaitais vous parler de…",
       "required": "obligatoire",
-      "submit": "Envoyer le message",
+      "submit": "Envoyer l'email",
       "sending": "Envoi en cours…",
       "successTitle": "Merci, c’est envoyé !",
       "success": "Votre message m’est bien parvenu. Je vous réponds dès que possible.",
@@ -228,8 +223,8 @@
       "mailto": "Le message prérempli s’ouvre dans votre application d’e-mail. Il ne reste plus qu’à l’envoyer.",
       "openMailApp": "Ouvrir la messagerie",
       "errors": {
-        "name": "Merci d’indiquer un nom valide (2 à 80 caractères).",
-        "email": "Merci d’indiquer une adresse e-mail valide.",
+        "name": "Merci d’indiquer un nom valide (3 à 80 caractères).",
+        "email": "Merci d’indiquer une adresse Gmail valide (se terminant par @gmail.com).",
         "message": "Merci d’écrire un message d’au moins 10 caractères.",
         "messageTooLong": "Votre message ne doit pas dépasser 3 000 caractères.",
         "messageLinks": "Merci de limiter les liens dans votre message (3 maximum)."
@@ -237,9 +232,9 @@
     }
   },
   "footer": {
-    "tagline": "Des sites et applications simples et fonctionnels.",
+    "tagline": "Des sites et applications simples mais fonctionnelles.",
     "rights": "Tous droits réservés.",
-    "builtWith": "Conçu et développé avec soin par Anthony S.",
+    "builtWith": "Conçu et développé avec soin par Anthony Stephano.",
     "backToTop": "Haut de page"
   }
 }

@@ -17,7 +17,7 @@
  */
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowDown, ArrowRight, Mail, MapPin } from '@lucide/vue'
+import { ArrowDown, ArrowRight, Mail } from '@lucide/vue'
 
 import SocialLinks from './SocialLinks.vue'
 import { prefersReducedMotion } from '@/motion/gsap'
@@ -218,6 +218,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     const veilTop = introRoot.querySelector('.site-intro__veil-half--top')
     const veilBottom = introRoot.querySelector('.site-intro__veil-half--bottom')
     const content = introRoot.querySelector('.site-intro__content')
+    const loader = introRoot.querySelector('.site-intro__loader')
+    const loaderBar = introRoot.querySelector('.site-intro__loader-bar')
     const second = introRoot.querySelector('.site-intro__second')
     const secondItems = introRoot.querySelectorAll('[data-intro-second]')
     const showcaseChars = introRoot.querySelectorAll('.site-intro__showcase-char')
@@ -227,6 +229,8 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
     gsap.set(panels, { yPercent: 0 })
     gsap.set([veilTop, veilBottom], { yPercent: 0 })
+    if (loader) gsap.set(loader, { autoAlpha: 1 })
+    if (loaderBar) gsap.set(loaderBar, { scaleX: 0, transformOrigin: 'left center' })
     gsap.set(headItems, { opacity: 0, y: -16 })
     gsap.set(nameLines, { yPercent: 130, rotate: 2.5 })
     gsap.set(footItems, { opacity: 0, y: 12 })
@@ -254,23 +258,18 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
       if (introLocked) stopSmoothScroll()
     })
 
-    const revealTimeline = gsap.timeline({
+    const sceneTimeline = gsap.timeline({
       defaults: { ease: 'expo.out' },
-      onComplete: () => {
-        finishSiteIntro()
-        ScrollTrigger.refresh()
-      },
     })
-    introTimeline = revealTimeline
 
     // 1. Scene one: name and role settle in.
-    revealTimeline
+    sceneTimeline
       .to(headItems, { opacity: 1, y: 0, duration: 0.65, stagger: 0.06 }, 0.05)
       .to(nameLines, { yPercent: 0, rotate: 0, duration: 0.85, stagger: 0.08 }, 0.1)
       .to(footItems, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06 }, 0.26)
 
     // 2. Scene one lifts away; three vertical panels sweep up to reveal scene two.
-    revealTimeline
+    sceneTimeline
       .to(content, { y: -48, opacity: 0, duration: 0.34, ease: 'power2.in' }, 1.15)
       .to(
         panels,
@@ -279,18 +278,18 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
       )
 
     // 3. Scene two: "PORTFOLIO V2" rises letter by letter on the inverted veil.
-    revealTimeline
+    sceneTimeline
       .to(showcaseChars, { yPercent: 0, duration: 0.78, stagger: 0.022 }, 1.66)
       .to(secondItems, { opacity: 1, y: 0, duration: 0.52, stagger: 0.05 }, 1.86)
 
     // 4. Scene two exits, then the veil splits horizontally into scene three.
-    revealTimeline
+    sceneTimeline
       .to(second, { y: -36, opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.15)
       .to(veilTop, { yPercent: -100, duration: 0.82, ease: 'expo.inOut' }, 3.42)
       .to(veilBottom, { yPercent: 100, duration: 0.82, ease: 'expo.inOut' }, 3.48)
 
     // 5. Scene three: accent kinetic marquee with a rotating emblem.
-    revealTimeline
+    sceneTimeline
       .to(thirdHeadItems, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 }, 3.55)
       .to(
         thirdRows,
@@ -312,7 +311,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
       .to(thirdFootItems, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 }, 3.86)
 
     // 6. Scene three exits through five accent shutters, revealing the hero.
-    revealTimeline
+    sceneTimeline
       .to(thirdInner, { y: -44, opacity: 0, duration: 0.3, ease: 'power2.in' }, 4.78)
       .to(
         thirdStrips,
@@ -327,6 +326,24 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
         null,
         4.96,
       )
+
+    // 1.5s loading screen with a blue progress bar at the bottom, then the
+    // intro scenes play as usual.
+    const revealTimeline = gsap.timeline({
+      onComplete: () => {
+        finishSiteIntro()
+        ScrollTrigger.refresh()
+      },
+    })
+    introTimeline = revealTimeline
+
+    if (loader && loaderBar) {
+      revealTimeline
+        .to(loaderBar, { scaleX: 1, duration: 1.5, ease: 'none' }, 0)
+        .to(loader, { autoAlpha: 0, duration: 0.35, ease: 'power2.out' }, 1.5)
+    }
+
+    revealTimeline.add(sceneTimeline, 1.5)
   } else {
     heroIntro.play()
   }
@@ -624,7 +641,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
               <p class="site-intro__second-brand" data-intro-second>
                 Anthony&nbsp;<span class="site-intro__second-brand-accent">S.</span>
               </p>
-              <p class="site-intro__second-meta" data-intro-second>{{ t('hero.location') }}</p>
             </div>
 
             <div class="site-intro__second-stage">
@@ -687,10 +703,13 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
           </div>
 
           <div class="site-intro__foot">
-            <span class="site-intro__meta" data-intro-foot>{{ t('hero.location') }}</span>
             <span class="site-intro__tagline" data-intro-foot>{{ t('hero.tagline') }}</span>
           </div>
         </div>
+      </div>
+
+      <div class="site-intro__loader" aria-hidden="true">
+        <span class="site-intro__loader-bar"></span>
       </div>
     </div>
   </Teleport>
@@ -780,12 +799,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
         <div class="hero__meta-row">
           <div class="hero__meta">
-            <p class="hero__location">
-              <MapPin :size="16" :stroke-width="2" aria-hidden="true" />
-              <span>{{ t('hero.location') }}</span>
-            </p>
-
-            <SocialLinks />
+            <SocialLinks include-email />
           </div>
 
           <a class="hero__scroll" href="#about">
@@ -1057,7 +1071,7 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   }
 }
 
-// ── Bottom meta row: location + socials, scroll cue ──────────────────────────
+// ── Bottom meta row: socials + scroll cue ────────────────────────────────────
 .hero__meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -1073,21 +1087,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.25rem;
-}
-
-.hero__location {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.4;
-
-  svg {
-    flex: none;
-    color: var(--color-accent);
-  }
 }
 
 .hero__scroll {
@@ -1188,10 +1187,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
 
   .hero__meta {
     gap: 0.5rem 0.75rem;
-  }
-
-  .hero__location {
-    font-size: 0.8125rem;
   }
 }
 
@@ -1354,10 +1349,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
     gap: 0.5rem 0.75rem;
   }
 
-  .hero__location {
-    font-size: 0.8125rem;
-  }
-
   .hero__scroll {
     display: none;
   }
@@ -1383,6 +1374,27 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: none;
+}
+
+.site-intro__loader {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  background-color: var(--color-bg);
+}
+
+.site-intro__loader-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(4px, 0.6vw, 6px);
+  background-color: var(--color-accent);
+  transform-origin: 0 50%;
+  will-change: transform;
 }
 
 .site-intro__third {
@@ -1734,20 +1746,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   color: var(--veil-accent);
 }
 
-.site-intro__second-meta {
-  color: var(--veil-muted);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  white-space: nowrap;
-
-  @include respond(md) {
-    font-size: 0.6875rem;
-  }
-}
-
 .site-intro__second-stage {
   flex: 1;
   display: flex;
@@ -1963,16 +1961,6 @@ useGsap(root, ({ gsap, ScrollTrigger, root }) => {
   gap: 1rem 1.5rem;
   padding-top: clamp(1rem, 2.4vh, 1.5rem);
   padding-top: clamp(1rem, 2.4svh, 1.5rem);
-}
-
-.site-intro__meta {
-  color: var(--color-text);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .site-intro__tagline {

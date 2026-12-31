@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Anthony S. - Portfolio - Web Developer & UI/UX Designer",
-    "description": "Anthony S., 20, web developer and UI/UX designer based in Madagascar. Simple, thoughtful projects built to be useful.",
+    "description": "Anthony S., 20, web developer and UI/UX designer. Simple, well-made projects designed to be useful.",
     "ogImageAlt": "Anthony S. - Portfolio - Web Developer & UI/UX Designer"
   },
   "a11y": {
@@ -41,51 +41,46 @@
   },
   "hero": {
     "greeting": "Hello, I'm",
-    "scroll": "Scroll down",
+    "scroll": "Scroll slowly",
     "surname": "RINDRANIRINA",
     "name": "Anthony Stephano",
     "role": "Web Developer & UI/UX Designer",
-    "tagline": "I make Simple and functional websites and applications.",
-    "location": "Madagascar",
-    "ctaProjects": "Explore my projects",
-    "ctaContact": "Get in touch"
+    "tagline": "I make simple websites and apps but work well.",
+    "ctaProjects": "See my projects",
+    "ctaContact": "Contact me"
   },
   "about": {
     "eyebrow": "About",
-    "title": "I build simply, but as useful as possible.",
-    "bio": "I'm 20 and a second-year Software Engineering student. I'm interested in web development and UI/UX design, and I learn by building real projects with one simple goal: creating reliable, clear tools that are useful to everyone.",
+    "title": "The minimalism & smoothy things are the top...",
+    "bio": "My name is RINDRANIRINA Anthony Stephano. I'm 20, studying Software Engineering, I'm here if you want to turn your dreams or ideas into a real project.",
     "factsLabel": "At a glance",
     "facts": {
-      "location": {
-        "label": "Location",
-        "value": "Madagascar"
-      },
-      "age": {
-        "label": "Age",
-        "value": "20"
-      },
       "education": {
         "label": "Education",
-        "value": "Second-year Software Engineering student (L2)"
+        "value": "2nd-year Software Engineering student (L2)"
       },
       "selfTaught": {
         "label": "Journey",
-        "value": "Self-taught and loves learning"
+        "value": "Self-taught"
+      },
+      "strength": {
+        "label": "Strength",
+        "value": "Fast learner, curious, and never gives up"
       }
     }
   },
   "projects": {
     "eyebrow": "Projects",
-    "title": "Ideas turned into real projects.",
-    "lead": "Here are a few of my projects to show my progress and what I can do.",
+    "title": "My ideas turned into projects.",
+    "lead": "Here are a few of my projects to show some of my skills.",
     "count": "{count} projects",
     "indexLabel": "Project index",
-    "scrollHint": "Scroll to explore",
+    "scrollHint": "Scroll to browse",
     "indexAria": "Project index",
     "prev": "Previous project",
     "next": "Next project",
     "techLabel": "Technologies used",
-    "techPlaceholder": "Tech stack to be added",
+    "techPlaceholder": "Technologies to be added",
     "demo": "View demo",
     "code": "View code",
     "demoAria": "View the {project} demo (opens in a new tab)",
@@ -94,7 +89,7 @@
     "items": {
       "portfolio": {
         "title": "Portfolio (first version)",
-        "description": "My very first portfolio, designed to introduce myself simply.",
+        "description": "My very first portfolio, made simply to introduce myself.",
         "alt": "Screenshot of the first version of my portfolio website"
       },
       "roddotxgram": {
@@ -121,20 +116,20 @@
   },
   "skills": {
     "eyebrow": "Skills",
-    "title": "The stacks and tools I use.",
-    "lead": "Here are a few tools and stacks I use to design and build my projects.",
+    "title": "The technologies I use most often.",
+    "lead": "Here are the main technologies I use to create and build my projects.",
     "groups": {
       "development": {
         "title": "Development",
-        "description": "I build websites and apps, from the interface to the technical side."
+        "description": "I build websites and applications..."
       },
       "design": {
         "title": "Design",
-        "description": "I design clear, pleasant interfaces that are easy to understand."
+        "description": "I design clear, nice-looking interfaces that are easy to use..."
       },
       "collaboration": {
         "title": "Collaboration",
-        "description": "I version my code and work cleanly with Git and Docker."
+        "description": "I know how to use collaboration tools to work well in a team..."
       }
     },
     "items": {
@@ -156,38 +151,38 @@
   },
   "journey": {
     "eyebrow": "Journey",
-    "title": "My journey, one step at a time.",
-    "lead": "My journey so far, from my very first lines of code to where I am today.",
+    "title": "My journey and my life choices.",
+    "lead": "A look back at what I've been through in my life to this day.",
     "timelineLabel": "Journey timeline",
     "items": {
       "start": {
         "status": "First step",
         "title": "My first lines of code, in 10th grade",
-        "description": "I discovered programming in 10th grade (Seconde). It clicked right away and made me want to keep learning."
+        "description": "I discovered programming in 10th grade. I loved it right away and wanted to keep learning."
       },
       "baccalaureate": {
         "status": "Completed",
-        "title": "Baccalaureate",
-        "description": "I earned my scientific baccalaureate (series D) while continuing to learn development."
+        "title": "High school diploma",
+        "description": "I got my high school diploma (series D) while continuing to learn about tech (creating websites and apps)."
       },
       "degree": {
         "status": "Ongoing",
-        "title": "Second-year Software Engineering student (L2)",
-        "description": "I'm now in my second year, strengthening my basics and learning to work cleanly."
+        "title": "Software Engineering, Year 2 (L2)",
+        "description": "I'm still in my second year (L2) to learn more and build more skills."
       },
       "selfTaught": {
         "status": "Always learning",
-        "title": "I also learn on my own",
-        "description": "I build real projects in web development, mobile development and UI/UX design to keep improving at my own pace."
+        "title": "Self-taught",
+        "description": "I learn on my own. I love learning, discovering new things and exploring new horizons. I'm open to working with all kinds of languages."
       }
     }
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's talk about your project.",
-    "lead": "An idea, a question, or just want to say hello? Send me a message: I read every one carefully and get back to you as soon as I can.",
-    "availability": "Open to conversations and future collaborations",
-    "whatsappMessage": "Hello Anthony, I'm reaching out from your portfolio. I'd like to get in touch.",
+    "lead": "An idea, a question, or just want to say hello? Send me a message, I'll get back to you as soon as I can.",
+    "availability": "Open to chatting and working together in the future",
+    "whatsappMessage": "Hi Anthony, I'm writing to you from your portfolio. I'd like to get in touch.",
     "channelsLabel": "Contact details",
     "channels": {
       "email": {
@@ -204,32 +199,32 @@
       }
     },
     "form": {
-      "title": "Send me a message",
+      "title": "Send me an email",
       "subtitle": "Fields marked with * are required. I'll get back to you as soon as I can.",
       "name": "Name",
       "namePlaceholder": "Your name",
       "email": "Email",
-      "emailPlaceholder": "you{'@'}example.com",
+      "emailPlaceholder": "you{'@'}gmail.com",
       "message": "Message",
       "messagePlaceholder": "Hi Anthony, I'd like to talk to you about…",
       "required": "required",
-      "submit": "Send message",
+      "submit": "Send email",
       "sending": "Sending…",
       "successTitle": "Thanks, it's sent!",
-      "success": "Your message has reached me. I'll get back to you as soon as I can.",
+      "success": "I've received your message. I'll get back to you as soon as I can.",
       "sendAnother": "Send another message",
       "errorTitle": "Your message couldn't be sent",
       "error": "Try again in a moment or email me directly at anthonylockj{'@'}gmail.com.",
-      "rateLimitedTitle": "Sending too fast",
+      "rateLimitedTitle": "You're sending too fast",
       "rateLimited": "Please wait a few seconds before sending another message.",
       "mailSubject": "Message from your portfolio — {name}",
       "mailBody": "Hello Anthony,\n\n{message}\n\n— {name}\n{email}",
       "mailtoTitle": "Your email app is ready",
       "mailto": "Your pre-filled message opens in your email app. All you have to do is send it.",
-      "openMailApp": "Open email app",
+      "openMailApp": "Open your email app",
       "errors": {
-        "name": "Please enter a valid name (2 to 80 characters).",
-        "email": "Please enter a valid email address.",
+        "name": "Please enter a valid name (3 to 80 characters).",
+        "email": "Please enter a valid Gmail address (ending in @gmail.com).",
         "message": "Your message must be at least 10 characters long.",
         "messageTooLong": "Your message must not exceed 3,000 characters.",
         "messageLinks": "Please limit links in your message (3 maximum)."
@@ -237,9 +232,9 @@
     }
   },
   "footer": {
-    "tagline": "Simple and functional websites and applications.",
+    "tagline": "Simple websites and apps that work well.",
     "rights": "All rights reserved.",
-    "builtWith": "Designed and built with care by Anthony S.",
+    "builtWith": "Designed and built with care by Anthony Stephano.",
     "backToTop": "Back to top"
   }
 }

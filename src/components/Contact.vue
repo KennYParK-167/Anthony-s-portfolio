@@ -113,6 +113,7 @@ const channels = computed(() => [
 ])
 
 /* ── Contact form state & validation ───────────────────────────────────────── */
+const NAME_MIN = 3
 const NAME_MAX = 80
 const EMAIL_MAX = 254
 const MESSAGE_MIN = 10
@@ -174,7 +175,7 @@ function handleStateEntered() {
   }
 }
 
-const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/
+const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@gmail\.com$/i
 const NAME_PATTERN = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u
 const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g
 const LINK_PATTERN = /(?:https?:\/\/|www\.)\S+/gi
@@ -211,12 +212,16 @@ function validateField(field, values = sanitizedValues()) {
 
   if (field === 'name') {
     errors.name =
-      value.length < 2 || value.length > NAME_MAX || !NAME_PATTERN.test(value)
+      value.length < NAME_MIN || value.length > NAME_MAX || !NAME_PATTERN.test(value)
         ? 'contact.form.errors.name'
         : ''
   } else if (field === 'email') {
     errors.email =
-      value.length > EMAIL_MAX || value.includes('..') || !EMAIL_PATTERN.test(value)
+      value.length > EMAIL_MAX ||
+      value.includes('..') ||
+      value.startsWith('.') ||
+      value.includes('.@') ||
+      !EMAIL_PATTERN.test(value)
         ? 'contact.form.errors.email'
         : ''
   } else if (field === 'message') {
@@ -464,7 +469,7 @@ async function resetForm() {
                       autocapitalize="words"
                       spellcheck="false"
                       required
-                      :minlength="2"
+                      :minlength="NAME_MIN"
                       :maxlength="NAME_MAX"
                       :placeholder="t('contact.form.namePlaceholder')"
                       :aria-invalid="errors.name ? 'true' : undefined"

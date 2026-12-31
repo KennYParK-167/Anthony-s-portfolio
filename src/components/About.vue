@@ -7,7 +7,7 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { BookOpenCheck, GraduationCap, MapPin, UserRound } from '@lucide/vue'
+import { BookOpenCheck, GraduationCap, Sparkles } from '@lucide/vue'
 
 import SectionHeading from './SectionHeading.vue'
 import { gsap, prefersReducedMotion } from '@/motion/gsap'
@@ -22,10 +22,9 @@ const bioWords = computed(() => t('about.bio').split(/\s+/).filter(Boolean))
 
 // Labels and values are translated through about.facts.<id>.*
 const facts = [
-  { id: 'location', icon: MapPin },
-  { id: 'age', icon: UserRound },
   { id: 'education', icon: GraduationCap },
   { id: 'selfTaught', icon: BookOpenCheck },
+  { id: 'strength', icon: Sparkles },
 ]
 
 // The bio words are re-rendered when the language changes, so their GSAP

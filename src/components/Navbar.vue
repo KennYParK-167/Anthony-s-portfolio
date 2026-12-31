@@ -8,7 +8,7 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowRight, Menu, X } from '@lucide/vue'
+import { Menu, X } from '@lucide/vue'
 
 import LangSwitch from './LangSwitch.vue'
 import ThemeToggle from './ThemeToggle.vue'
@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
         :aria-label="t('nav.mobileLabel')"
       >
         <ul class="mobile-menu__list" role="list">
-          <li v-for="item in navItems" :key="item.id">
+          <li v-for="(item, index) in navItems" :key="item.id">
             <a
               :href="`#${item.id}`"
               class="mobile-menu__link"
@@ -233,7 +233,9 @@ onBeforeUnmount(() => {
               @click="handleNavClick(item.id, $event)"
             >
               <span class="mobile-menu__label">{{ item.label }}</span>
-              <ArrowRight class="mobile-menu__arrow" :size="20" :stroke-width="1.8" aria-hidden="true" />
+              <span class="mobile-menu__index" aria-hidden="true">
+                {{ String(index + 1).padStart(2, '0') }}
+              </span>
             </a>
           </li>
         </ul>
@@ -328,8 +330,8 @@ onBeforeUnmount(() => {
     position: absolute;
     left: 0.75rem;
     right: 0.75rem;
-    bottom: 0.5rem;
-    height: 1px;
+    bottom: 0.375rem;
+    height: 2px;
     background-color: currentColor;
     transform: scaleX(0);
     transform-origin: 0 50%;
@@ -468,15 +470,21 @@ onBeforeUnmount(() => {
   flex: 1;
 }
 
-.mobile-menu__arrow {
+.mobile-menu__index {
   flex: none;
   color: var(--color-text-muted);
-  transition: transform var(--transition-base);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  transition: color var(--transition-fast);
 }
 
-.mobile-menu__link:hover .mobile-menu__arrow,
-.mobile-menu__link:focus-visible .mobile-menu__arrow {
-  transform: translateX(0.25rem);
+.mobile-menu__link:hover .mobile-menu__index,
+.mobile-menu__link:focus-visible .mobile-menu__index,
+.mobile-menu__link.is-active .mobile-menu__index {
+  color: var(--color-accent);
 }
 
 // ── Transitions ──────────────────────────────────────────────────────────────

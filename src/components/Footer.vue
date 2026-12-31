@@ -3,7 +3,7 @@
  * Footer — closing editorial block on the ink background: giant wordmark,
  * tagline, social links, dynamic copyright year and a "back to top" link.
  */
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowUp } from '@lucide/vue'
 
@@ -12,9 +12,66 @@ import { useGsap } from '@/motion/useGsap'
 
 const { t } = useI18n()
 const root = ref(null)
+const topLink = ref(null)
+const topDock = ref(null)
 
 // Always shows the current year, e.g. "© 2026 RINDRANIRINA Anthony Stephano".
 const year = new Date().getFullYear()
+
+/* ── Floating "back to top": appears past 200px, follows the viewport,
+       then docks into its original footer slot as the footer arrives. ─────── */
+let topTicking = false
+
+function updateTopLink() {
+  const link = topLink.value
+  const dock = topDock.value
+  if (!link || !dock) return
+
+  const shouldFloat = window.scrollY > 200
+  link.classList.toggle('is-floating', shouldFloat)
+
+  if (!shouldFloat) {
+    link.classList.remove('is-docked')
+    link.style.removeProperty('--dock-x')
+    link.style.removeProperty('--dock-y')
+    return
+  }
+
+  const styles = window.getComputedStyle(link)
+  const right = parseFloat(styles.right) || 0
+  const bottom = parseFloat(styles.bottom) || 0
+  const fixedLeft = window.innerWidth - right - link.offsetWidth
+  const fixedTop = window.innerHeight - bottom - link.offsetHeight
+  const dockRect = dock.getBoundingClientRect()
+  const isDocking = dockRect.top < fixedTop
+
+  link.classList.toggle('is-docked', isDocking)
+  link.style.setProperty(
+    '--dock-x',
+    isDocking ? `${Math.min(0, dockRect.left - fixedLeft)}px` : '0px',
+  )
+  link.style.setProperty('--dock-y', isDocking ? `${Math.min(0, dockRect.top - fixedTop)}px` : '0px')
+}
+
+function handleTopScroll() {
+  if (topTicking) return
+  topTicking = true
+  window.requestAnimationFrame(() => {
+    updateTopLink()
+    topTicking = false
+  })
+}
+
+onMounted(() => {
+  updateTopLink()
+  window.addEventListener('scroll', handleTopScroll, { passive: true })
+  window.addEventListener('resize', handleTopScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', handleTopScroll)
+  window.removeEventListener('resize', handleTopScroll)
+})
 
 useGsap(root, ({ gsap, root }) => {
   const logo = root.querySelector('.site-footer__logo')
@@ -22,7 +79,6 @@ useGsap(root, ({ gsap, root }) => {
   const socialItems = root.querySelectorAll(
     '.site-footer__socials-label, .site-footer__socials .social-link',
   )
-  const topLink = root.querySelector('.site-footer__top-link')
   const bottom = root.querySelector('.site-footer__bottom')
 
   // Every start position is wrapped in clamp(): on very tall viewports the
@@ -65,20 +121,6 @@ useGsap(root, ({ gsap, root }) => {
     },
   })
 
-  if (topLink) {
-    gsap.from(topLink, {
-      scale: 0.82,
-      opacity: 0,
-      duration: 0.65,
-      ease: 'back.out(1.8)',
-      scrollTrigger: {
-        trigger: root.querySelector('.site-footer__middle'),
-        start: 'clamp(top 92%)',
-        once: true,
-      },
-    })
-  }
-
   if (bottom) {
     gsap.from(bottom, {
       y: 22,
@@ -109,10 +151,17 @@ useGsap(root, ({ gsap, root }) => {
           <SocialLinks include-email />
         </div>
 
-        <a class="site-footer__top-link" href="#home">
-          {{ t('footer.backToTop') }}
-          <ArrowUp :size="16" :stroke-width="2" aria-hidden="true" />
-        </a>
+        <div ref="topDock" class="site-footer__top-dock">
+          <a
+            ref="topLink"
+            class="site-footer__top-link"
+            href="#home"
+            :aria-label="t('footer.backToTop')"
+            :title="t('footer.backToTop')"
+          >
+            <ArrowUp :size="18" :stroke-width="2" aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       <div class="site-footer__bottom">
@@ -239,20 +288,25 @@ useGsap(root, ({ gsap, root }) => {
   line-height: 1.6;
 }
 
+.site-footer__top-dock {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
 .site-footer__top-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xs);
   color: var(--color-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-transform: uppercase;
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
@@ -273,6 +327,23 @@ useGsap(root, ({ gsap, root }) => {
     }
   }
 
+  &.is-floating {
+    position: fixed;
+    right: var(--gutter);
+    bottom: clamp(1rem, 3vh, 1.75rem);
+    z-index: calc(#{$z-header} - 1);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card-hover);
+    transform: translate3d(var(--dock-x, 0px), var(--dock-y, 0px), 0);
+    will-change: transform;
+    animation: footer-top-in 220ms ease both;
+
+    &.is-docked {
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+
   @include reduced-motion {
     transition: none;
 
@@ -283,6 +354,20 @@ useGsap(root, ({ gsap, root }) => {
     &:hover svg {
       transform: none;
     }
+
+    &.is-floating {
+      animation: none;
+    }
+  }
+}
+
+@keyframes footer-top-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 </style>
